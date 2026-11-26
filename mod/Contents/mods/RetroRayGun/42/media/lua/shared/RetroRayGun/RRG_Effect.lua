@@ -17,6 +17,13 @@ local RRG = RetroRayGun
 
 RRG.WEAPON = "RetroRayGun.RayGun"
 
+-- Lignes de test dans ~/Zomboid/console.txt, seulement quand le jeu est lancé avec -debug.
+local function debugLog(msg)
+    if getDebug() then
+        print("[RetroRayGun] " .. msg .. " (isClient=" .. tostring(isClient()) .. " isServer=" .. tostring(isServer()) .. ")")
+    end
+end
+
 -- Lit une option de partie (page « Retro Ray Gun »), avec une valeur par défaut.
 function RRG.sandbox(name, default)
     local vars = SandboxVars and SandboxVars.RetroRayGun
@@ -54,11 +61,15 @@ local function onWeaponHitCharacter(attacker, target, weapon, damage)
     md.RRG_rayHit = true
 
     local chance = tonumber(RRG.sandbox("DisintegrateChance", 10)) or 10
-    if chance > 0 and rollPercent(target, damage) < chance then
+    local roll = rollPercent(target, damage)
+    debugLog(string.format("hit zombie %d: health %.2f, damage %.2f, roll %d/%d",
+        target:getOnlineID() or -1, target:getHealth(), damage or 0, roll, chance))
+    if chance > 0 and roll < chance then
         -- Désintégration : santé à zéro. Le jeu applique ensuite les dégâts de ce coup, voit que le
         -- zombie n'a plus de santé et le tue normalement (crédit du kill, expérience, animation).
         md.RRG_disintegrated = true
         target:setHealth(0)
+        debugLog("disintegrate")
     end
 end
 
@@ -73,6 +84,7 @@ local function onZombieDead(zombie)
 
     zombie:releaseBallisticsTarget()
     zombie:setSkeleton(true) -- le cadavre, créé juste après, copie cet état
+    debugLog("zombie dead -> skeleton=" .. tostring(zombie:isSkeleton()) .. " disintegrated=" .. tostring(disintegrated))
 
     if RRG.onSkeletonized then -- effets visuels et sonores, seulement chez les joueurs
         RRG.onSkeletonized(zombie, disintegrated)

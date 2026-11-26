@@ -4,6 +4,21 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.2.1 — 26/11/2026
+
+Corrections après le test en jeu de la 0.2.0.
+
+- Option de partie « Chance de désintégration (%) » : le `%` est écrit `%%`, comme dans les traductions du jeu. Sans ça, le titre provoquait une erreur de formatage.
+- Lignes de test dans `console.txt`, seulement en mode `-debug` :
+  - `hit zombie … health … damage … roll …` à chaque coup du pistolet ;
+  - `disintegrate` quand la désintégration réussit ;
+  - `zombie dead -> skeleton=…` quand un zombie tué par le rayon se transforme.
+
+**Test en jeu** : ⏳ à faire. Points à vérifier :
+- le titre de l'option s'affiche ;
+- les tirs touchent (lignes `hit zombie`) et les zombies tués deviennent des squelettes ;
+- aucun plantage en visant des cadavres et d'autres zombies.
+
 ## 0.2.0 — 26/11/2026
 
 Refonte après la revue par quatre agents (plantage, équilibrage, présentation, code et compatibilité 42.22).
@@ -39,7 +54,7 @@ Refonte après la revue par quatre agents (plantage, équilibrage, présentation
 - ✅ le mod se charge, ainsi que les traductions FR/EN et la page d'options ;
 - ✅ aucun plantage : pas de nouveau rapport macOS ni de `hs_err` ;
 - ✅ le pistolet est bien tenu en main ;
-- ❌ le titre de l'option « Chance de désintégration (%) » provoque une erreur de formatage (à corriger) ;
+- ❌ le titre de l'option « Chance de désintégration (%) » provoque une erreur de formatage (corrigé en 0.2.1) ;
 - ❌ sur un groupe de zombies en train de manger un cadavre, environ 8 tirs sans qu'aucun ne tombe. La cause reste inconnue : les tirs ratent-ils ou ne font-ils pas assez de dégâts ? La partie avait la résistance des zombies sur « Aléatoire » et un multiplicateur de dégâts à 1,0 ;
 - ⏳ pas encore vu en jeu :
   - la transformation en squelette à la mort et la désintégration ;
