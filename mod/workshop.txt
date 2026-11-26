@@ -1,0 +1,12 @@
+version=1
+title=Retro Ray Gun
+description=[h1]Retro Ray Gun[/h1]
+description=A 1950s sci-fi ray gun for Build 42. Zombies it hits turn into skeletons.
+description=
+description=[b]Craft it[/b] (Electrical 4, screwdriver): any handgun, 10 electronics scrap, 2 amplifiers, 1 light bulb and 2 batteries.
+description=[b]Energy cells[/b] (Electrical 2, screwdriver): 1 battery and 2 electronics scrap make 4 cells. They also come in boxes of 16.
+description=[b]Find it[/b]: rarely in laboratories, army armouries, police evidence rooms and pawn shops. Cells turn up in labs, army electronics storage, radio factories and electronics stores.
+description=
+description=Quieter than a firearm, never jams, 8 shots per load.
+tags=Build 42;Weapons;Items;Silly/Fun
+visibility=private

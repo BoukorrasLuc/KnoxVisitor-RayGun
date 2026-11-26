@@ -1,0 +1,39 @@
+/*
+    Retro Ray Gun : le modèle 3D du pistolet.
+    Fichiers générés par make_model.py (dossier du projet) :
+      media/models_X/RetroRayGun/RayGun.x      (le maillage, nommé sans extension ci-dessous)
+      media/textures/RetroRayGun/RayGun.png    (la texture, nommée sans extension)
+    Le modèle est construit dans le même repère que le pistolet 9 mm du jeu (Base.Handgun03,
+    fichier M9_Pistol.x), crosse au même endroit : ses points d'attache sont repris tels quels.
+      Bip01_Prop2 : position dans la main du personnage.
+      world       : position quand l'arme est posée au sol.
+      muzzle      : bout du canon (d'où part la flamme du tir), ici au centre de la boule verte.
+*/
+module RayGun
+{
+    imports { Base }
+
+    model RayGun
+    {
+        mesh = RetroRayGun/RayGun,
+        texture = RetroRayGun/RayGun,
+
+        attachment muzzle
+        {
+            offset = 0.0 0.147 -0.026,
+            rotate = -90.0 0.0 0.0,
+        }
+
+        attachment world
+        {
+            offset = -0.009 0.062 0.0,
+            rotate = 0.0 0.0 0.0,
+        }
+
+        attachment Bip01_Prop2
+        {
+            offset = -0.0338 0.0424 0.0,
+            rotate = 90.0008 1.1964 -90.0396,
+        }
+    }
+}
