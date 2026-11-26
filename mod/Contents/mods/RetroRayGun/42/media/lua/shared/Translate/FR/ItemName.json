@@ -1,5 +1,6 @@
 {
-    "RayGun.RayGun": "Pistolet à rayons rétro",
-    "RayGun.EnergyCell": "Cellule d'énergie",
-    "RayGun.EnergyCellBox": "Boîte de cellules d'énergie"
+    "RetroRayGun.RayGun": "Pistolet à rayons rétro",
+    "RetroRayGun.EnergyCell": "Cellule d'énergie",
+    "RetroRayGun.EnergyCellBox": "Boîte de cellules d'énergie",
+    "RetroRayGun.RayGunMagazine": "Récits palpitants du pistolet à rayons, vol. 1"
 }

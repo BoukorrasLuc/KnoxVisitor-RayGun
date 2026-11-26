@@ -1,0 +1,19 @@
+VERSION = 1,
+/* Retro Ray Gun : options de partie (page « Retro Ray Gun » dans les réglages de la sauvegarde).
+   Lues en Lua par RetroRayGun.sandbox("Nom", défaut) (lua/shared/RetroRayGun/RRG_Effect.lua). */
+
+/* Chance (en %) qu'un tir désintègre le zombie d'un coup, quels que soient les dégâts. */
+option RetroRayGun.DisintegrateChance {
+    page = RetroRayGun, translation = RetroRayGun_DisintegrateChance,
+    type = integer, min = 0, max = 100, default = 10,
+}
+/* Multiplie les dégâts du pistolet (1 = normal). */
+option RetroRayGun.DamageMultiplier {
+    page = RetroRayGun, translation = RetroRayGun_DamageMultiplier,
+    type = double, min = 0.25, max = 3.0, default = 1.0,
+}
+/* Multiplie la fréquence du pistolet, des cellules et de la revue dans le butin (0 = jamais). */
+option RetroRayGun.LootMultiplier {
+    page = RetroRayGun, translation = RetroRayGun_LootMultiplier,
+    type = double, min = 0.0, max = 5.0, default = 1.0,
+}

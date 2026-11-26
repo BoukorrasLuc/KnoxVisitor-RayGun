@@ -1,6 +1,7 @@
 {
     "RRG_AssembleRayGun": "Assemble Ray Gun",
     "RRG_MakeEnergyCells": "Make Energy Cells",
+    "RRG_MakeEnergyCellsCarBattery": "Make Energy Cells (Car Battery)",
     "RRG_OpenEnergyCellBox": "Open Box of Energy Cells",
     "RRG_PackEnergyCellBox": "Put Energy Cells in Box"
 }

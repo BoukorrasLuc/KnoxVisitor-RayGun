@@ -1,0 +1,119 @@
+-- Retro Ray Gun : l'effet du rayon et les réglages de la partie.
+--
+-- 1. Un zombie TUÉ par le rayon devient un squelette (son cadavre reste squelette).
+-- 2. Chaque tir a une petite chance de le désintégrer d'un coup (option de partie, 10 % par défaut).
+--
+-- Pourquoi jamais de squelette vivant : quand un joueur vise avec une arme à feu, le moteur suit
+-- les os du zombie visé (35 os). Le modèle squelette du jeu en a 45 : viser un squelette vivant fait
+-- lire le moteur hors de son tableau et planter le jeu. Le jeu lui-même ne crée des squelettes
+-- qu'au moment de la mort. Un zombie mort n'est plus jamais visé, donc plus de plantage.
+--
+-- Ce fichier est dans shared/ : en multijoueur, l'événement de coup arrive chez le tireur, sur le
+-- serveur et chez les joueurs proches ; chacun applique le même effet. Le cadavre garde l'état
+-- squelette (le jeu le sauvegarde).
+
+RetroRayGun = RetroRayGun or {}
+local RRG = RetroRayGun
+
+RRG.WEAPON = "RetroRayGun.RayGun"
+
+-- Lit une option de partie (page « Retro Ray Gun »), avec une valeur par défaut.
+function RRG.sandbox(name, default)
+    local vars = SandboxVars and SandboxVars.RetroRayGun
+    if vars and vars[name] ~= nil then return vars[name] end
+    return default
+end
+
+-- Tirage sur 100. En solo : vraiment au hasard. En multijoueur, chaque côté doit tomber sur le
+-- même résultat : on le calcule à partir de l'identifiant réseau du zombie et des dégâts du coup,
+-- qui sont les mêmes partout.
+local function rollPercent(zombie, damage)
+    if not isClient() and not isServer() then
+        return ZombRand(100)
+    end
+    local id = zombie:getOnlineID() or 0
+    local d = math.floor((damage or 0) * 100000)
+    local h = (id * 7919 + d * 104729) % 2147483647
+    h = (h * 48271) % 2147483647
+    return h % 100
+end
+
+-- Appelé AVANT que le jeu applique les dégâts du coup.
+local function onWeaponHitCharacter(attacker, target, weapon, damage)
+    if not instanceof(target, "IsoZombie") or target:isDead() then return end
+    local isRay = weapon ~= nil and weapon:getFullType() == RRG.WEAPON
+    if not isRay then
+        -- Touché ensuite par une autre arme : ce ne sera pas un « kill » du rayon.
+        if target:hasModData() and target:getModData().RRG_rayHit then
+            target:getModData().RRG_rayHit = nil
+        end
+        return
+    end
+
+    local md = target:getModData()
+    md.RRG_rayHit = true
+
+    local chance = tonumber(RRG.sandbox("DisintegrateChance", 10)) or 10
+    if chance > 0 and rollPercent(target, damage) < chance then
+        -- Désintégration : santé à zéro. Le jeu applique ensuite les dégâts de ce coup, voit que le
+        -- zombie n'a plus de santé et le tue normalement (crédit du kill, expérience, animation).
+        md.RRG_disintegrated = true
+        target:setHealth(0)
+    end
+end
+
+-- Appelé au moment où le zombie meurt, avant que son cadavre soit créé.
+local function onZombieDead(zombie)
+    if not zombie:hasModData() then return end
+    local md = zombie:getModData()
+    if not md.RRG_rayHit then return end
+    local disintegrated = md.RRG_disintegrated == true
+    md.RRG_rayHit = nil
+    md.RRG_disintegrated = nil
+
+    zombie:releaseBallisticsTarget()
+    zombie:setSkeleton(true) -- le cadavre, créé juste après, copie cet état
+
+    if RRG.onSkeletonized then -- effets visuels et sonores, seulement chez les joueurs
+        RRG.onSkeletonized(zombie, disintegrated)
+    end
+end
+
+Events.OnWeaponHitCharacter.Add(onWeaponHitCharacter)
+Events.OnZombieDead.Add(onZombieDead)
+
+---------------------------------------------------------------------------------------------------
+-- Option de partie « multiplicateur de dégâts ».
+-- Le script de l'arme est modifié au démarrage (pour les pistolets créés ensuite), et chaque
+-- pistolet existant est mis à jour quand on le prend en main (un pistolet sauvegardé garde ses
+-- propres dégâts).
+
+local baseMin, baseMax
+
+local function damageMultiplier()
+    local m = tonumber(RRG.sandbox("DamageMultiplier", 1.0)) or 1.0
+    if m < 0.1 then m = 0.1 end
+    return m
+end
+
+local function applyScriptDamage()
+    local item = ScriptManager.instance:getItem(RRG.WEAPON)
+    if not item then return end
+    if not baseMin then
+        baseMin, baseMax = item:getMinDamage(), item:getMaxDamage()
+    end
+    local m = damageMultiplier()
+    item:DoParam("MinDamage = " .. string.format("%.3f", baseMin * m))
+    item:DoParam("MaxDamage = " .. string.format("%.3f", baseMax * m))
+end
+
+local function onEquipPrimary(character, item)
+    if not item or item:getFullType() ~= RRG.WEAPON or not baseMin then return end
+    local m = damageMultiplier()
+    item:setMinDamage(baseMin * m)
+    item:setMaxDamage(baseMax * m)
+end
+
+Events.OnInitGlobalModData.Add(applyScriptDamage)
+Events.OnGameStart.Add(applyScriptDamage)
+Events.OnEquipPrimary.Add(onEquipPrimary)

@@ -1,5 +1,6 @@
 {
-    "Tooltip_RayGun": "Zombies it hits turn into skeletons.",
-    "Tooltip_EnergyCell": "Ammunition for the ray gun.",
-    "Tooltip_EnergyCellBox": "Contains 16 energy cells."
+    "Tooltip_RRG_RayGun": "Zombies killed by the ray turn into skeletons.<br>Each shot may disintegrate a zombie outright.<br>Ammo: energy cells. Never jams. Quieter than a firearm.",
+    "Tooltip_RRG_EnergyCell": "Ammunition for the ray gun.",
+    "Tooltip_RRG_EnergyCellBox": "Contains 16 energy cells.",
+    "Tooltip_RRG_RayGunMagazine": "A 1950s pulp magazine. Its centre pages explain how to build a ray gun from a handgun."
 }

@@ -1,0 +1,114 @@
+/*
+    Retro Ray Gun : les recettes (catégorie Électricité). La réparation est dans RRG_Fixing.txt.
+
+    - Assembler le pistolet : recette à apprendre, avec la revue RetroRayGun.RayGunMagazine
+      (ou automatiquement au niveau 8 en Électricité, comme la radio HAM du jeu).
+      L'arme fabriquée hérite de l'état du pistolet utilisé.
+    - Cellules : on paie avec la CHARGE d'une pile, pas avec la pile entière. Pour un objet qui
+      se vide, le nombre demandé compte des utilisations : une pile en a environ 142
+      (UseDelta 0.007), donc 71 = la moitié. Une batterie de voiture en a 100 000
+      (UseDelta 0.00001), donc 2000 = 2 % ; elle se recharge sur un générateur.
+    mode:keep = l'outil n'est pas consommé.
+*/
+module RetroRayGun
+{
+    imports { Base }
+
+    craftRecipe RRG_AssembleRayGun
+    {
+        timedAction = MakingElectrical,
+        time = 400,
+        NeedToBeLearn = true,
+        AutoLearnAny = Electricity:8,
+        Tags = InHandCraft,
+        category = Electrical,
+        SkillRequired = Electricity:4,
+        xpAward = Electricity:30,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeVeryLight],
+            item 1 [Base.Pistol;Base.Pistol2;Base.Pistol3;Base.Revolver_Short;Base.Revolver;Base.Revolver_Long] flags[NoBrokenItems;InheritCondition],
+            item 10 [Base.ElectronicsScrap],
+            item 2 [Base.Amplifier] flags[NoBrokenItems],
+            item 1 [Base.LightBulb],
+            item 2 [Base.Battery] flags[ItemCount;NotEmpty],
+        }
+        outputs
+        {
+            item 1 RetroRayGun.RayGun,
+        }
+    }
+
+    craftRecipe RRG_MakeEnergyCells
+    {
+        timedAction = MakingElectrical,
+        time = 120,
+        Tags = InHandCraft,
+        category = Electrical,
+        SkillRequired = Electricity:2,
+        xpAward = Electricity:5,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeVeryLight],
+            item 71 [Base.Battery],
+            item 2 [Base.ElectronicsScrap],
+        }
+        outputs
+        {
+            item 4 RetroRayGun.EnergyCell,
+        }
+    }
+
+    craftRecipe RRG_MakeEnergyCellsCarBattery
+    {
+        timedAction = MakingElectrical,
+        time = 120,
+        Tags = InHandCraft,
+        category = Electrical,
+        SkillRequired = Electricity:3,
+        xpAward = Electricity:5,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeVeryLight],
+            item 2000 [Base.CarBattery1;Base.CarBattery2;Base.CarBattery3],
+            item 2 [Base.ElectronicsScrap],
+        }
+        outputs
+        {
+            item 4 RetroRayGun.EnergyCell,
+        }
+    }
+
+    /* Ouvrir et remplir une boîte de cellules, sur le modèle des boîtes de balles du jeu. */
+    craftRecipe RRG_OpenEnergyCellBox
+    {
+        timedAction = OpenAmmoBox,
+        time = 15,
+        category = Packing,
+        Tags = InHandCraft;CanBeDoneInDark;CanBeDoneWhileWalking,
+        inputs
+        {
+            item 1 [RetroRayGun.EnergyCellBox] flags[Prop2;AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 16 RetroRayGun.EnergyCell,
+        }
+    }
+
+    craftRecipe RRG_PackEnergyCellBox
+    {
+        timedAction = PlaceAmmoInBox,
+        time = 15,
+        category = Packing,
+        Tags = InHandCraft,
+        inputs
+        {
+            item 16 [RetroRayGun.EnergyCell] flags[AllowFavorite;InheritFavorite],
+        }
+        outputs
+        {
+            item 1 RetroRayGun.EnergyCellBox,
+        }
+    }
+}

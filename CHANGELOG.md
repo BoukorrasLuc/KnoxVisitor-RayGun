@@ -1,0 +1,58 @@
+# Historique des versions
+
+Chaque version correspond à une itération : modifications, puis test en jeu. Le numéro est celui de `modversion` dans `mod.info`, et chaque version a son tag git (`v0.2.0`…).
+
+Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
+
+## 0.2.0 — 26/11/2026
+
+Refonte après la revue par quatre agents (plantage, équilibrage, présentation, code et compatibilité 42.22).
+
+- **Plantage corrigé** : plus jamais de squelette vivant.
+  - La cause : le moteur suit 35 os quand on vise, alors que le modèle squelette en a 45. Viser un squelette vivant faisait planter `libPZBullet`.
+  - Désormais, un zombie tué par le rayon devient un cadavre squelette, et chaque tir a 10 % de chance de le désintégrer.
+- **Code** :
+  - relais client vers serveur supprimé ;
+  - double-clic sur la boîte corrigé (nom de recette avec son module) ;
+  - tout est préfixé : module `RetroRayGun`, munition `retroraygun:energy_cell`, fichiers `RRG_*` ;
+  - `versionMin=42.22`.
+- **Équilibrage** :
+  - dégâts 0,9 à 1,4, portée 16, bruit 50, cadence 12, critique 20 % ;
+  - usure plus rapide (1 sur 80), poids 1,6 ;
+  - pistolet moins fréquent dans les labos.
+- **Recettes** :
+  - la recette du pistolet s'apprend avec une revue (ou automatiquement à Électricité 8) ;
+  - les cellules coûtent la moitié de la charge d'une pile ;
+  - variante avec une batterie de voiture ;
+  - réparation avec des débris électroniques.
+- **Effets et sons** :
+  - éclair vert au tir à la place de la flamme orange ;
+  - 12 sons rétro ;
+  - crépitement et éclair à la transformation en squelette.
+- **Finitions** :
+  - options de partie (désintégration, dégâts, butin) ;
+  - textures de la cellule, de la boîte et de la revue ;
+  - icônes et affiche rendues depuis le modèle 3D.
+- **Vérifié avec les sources** : tous les appels Lua existent dans Umbrella 42.22. Les clés de script sont conformes à PZ-API-Docs ; trois clés que le jeu n'utilise pas ont été retirées.
+
+**Test en jeu** (42.22.2, solo, `-debug`, 26/11 de 20 h 41 à 20 h 50) :
+- ✅ le mod se charge, ainsi que les traductions FR/EN et la page d'options ;
+- ✅ aucun plantage : pas de nouveau rapport macOS ni de `hs_err` ;
+- ✅ le pistolet est bien tenu en main ;
+- ❌ le titre de l'option « Chance de désintégration (%) » provoque une erreur de formatage (à corriger) ;
+- ❌ sur un groupe de zombies en train de manger un cadavre, environ 8 tirs sans qu'aucun ne tombe. La cause reste inconnue : les tirs ratent-ils ou ne font-ils pas assez de dégâts ? La partie avait la résistance des zombies sur « Aléatoire » et un multiplicateur de dégâts à 1,0 ;
+- ⏳ pas encore vu en jeu :
+  - la transformation en squelette à la mort et la désintégration ;
+  - la boîte, la revue, les recettes et la réparation ;
+  - les sons et l'éclair vert.
+
+## 0.1.0 — 26/11/2026
+
+Première version : pistolet à rayons fabricable et trouvable, cellules d'énergie et boîte de 16, modèle 3D, sons, traductions EN/FR.
+
+**Test en jeu** (42.22.2, solo, `-debug`) :
+- ✅ le mod se charge et apparaît dans la liste des mods ;
+- ✅ les objets sont traduits ;
+- ✅ modèle 3D en main, tir, transformation en squelette et rechargement fonctionnent ;
+- ❌ plantage natif en visant un zombie squelette encore vivant (corrigé en 0.2.0) ;
+- les morts et retours au menu observés venaient des raccourcis cachés Ctrl+D et Ctrl+A du mode debug (le mod n'y est pour rien). En mode debug, viser au clic droit.

@@ -1,0 +1,64 @@
+/*
+    Retro Ray Gun : les modèles 3D.
+
+    Le pistolet : fichiers générés par make_model.py (dossier du projet) :
+      media/models_X/RetroRayGun/RayGun.x      (le maillage, nommé sans extension ci-dessous)
+      media/textures/RetroRayGun/RayGun.png    (la texture, nommée sans extension)
+    Il est construit dans le même repère que le pistolet 9 mm du jeu (Base.Handgun03,
+    fichier M9_Pistol.x), crosse au même endroit : ses points d'attache sont repris tels quels.
+      Bip01_Prop2 : position dans la main du personnage.
+      world       : position quand l'arme est posée au sol.
+      muzzle      : bout du canon, ici au centre de la boule verte.
+
+    La cellule, la boîte et la revue réutilisent les maillages du jeu (pile, boîte de munitions,
+    magazine) avec des textures du mod, dessinées sur la même disposition (make_assets.py).
+*/
+module RetroRayGun
+{
+    imports { Base }
+
+    model RayGun
+    {
+        mesh = RetroRayGun/RayGun,
+        texture = RetroRayGun/RayGun,
+
+        attachment muzzle
+        {
+            offset = 0.0 0.147 -0.026,
+            rotate = -90.0 0.0 0.0,
+        }
+
+        attachment world
+        {
+            offset = -0.009 0.062 0.0,
+            rotate = 0.0 0.0 0.0,
+        }
+
+        attachment Bip01_Prop2
+        {
+            offset = -0.0338 0.0424 0.0,
+            rotate = 90.0008 1.1964 -90.0396,
+        }
+    }
+
+    model EnergyCell
+    {
+        mesh = WorldItems/Battery,
+        texture = RetroRayGun/EnergyCell,
+        scale = 0.5,
+    }
+
+    model EnergyCellBox
+    {
+        mesh = WorldItems/HandGunAmmoBox,
+        texture = RetroRayGun/EnergyCellBox,
+        scale = 0.4,
+    }
+
+    model RayGunMagazineGround
+    {
+        mesh = WorldItems/Magazine,
+        texture = RetroRayGun/RayGunMagazine,
+        scale = 0.4,
+    }
+}

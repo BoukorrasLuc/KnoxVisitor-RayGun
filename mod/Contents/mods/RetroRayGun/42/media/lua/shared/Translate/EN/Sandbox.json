@@ -1,0 +1,9 @@
+{
+    "Sandbox_RetroRayGun": "Retro Ray Gun",
+    "Sandbox_RetroRayGun_DisintegrateChance": "Disintegration chance (%)",
+    "Sandbox_RetroRayGun_DisintegrateChance_tooltip": "Chance that a ray gun shot kills a zombie outright, whatever the damage. Zombies killed by the ray always turn into skeletons.",
+    "Sandbox_RetroRayGun_DamageMultiplier": "Ray gun damage multiplier",
+    "Sandbox_RetroRayGun_DamageMultiplier_tooltip": "Multiplies the ray gun's damage. 1 = normal. Existing ray guns update when picked up.",
+    "Sandbox_RetroRayGun_LootMultiplier": "Ray gun loot multiplier",
+    "Sandbox_RetroRayGun_LootMultiplier_tooltip": "Multiplies how often the ray gun, energy cells and the ray gun magazine are found. 0 = never, 1 = normal."
+}

@@ -1,5 +1,6 @@
 {
-    "Tooltip_RayGun": "Les zombies touchés se changent en squelettes.",
-    "Tooltip_EnergyCell": "Munition pour le pistolet à rayons.",
-    "Tooltip_EnergyCellBox": "Contient 16 cellules d'énergie."
+    "Tooltip_RRG_RayGun": "Les zombies tués par le rayon se changent en squelettes.<br>Chaque tir peut désintégrer un zombie d'un coup.<br>Munitions : cellules d'énergie. Ne s'enraye jamais. Plus discret qu'une arme à feu.",
+    "Tooltip_RRG_EnergyCell": "Munition pour le pistolet à rayons.",
+    "Tooltip_RRG_EnergyCellBox": "Contient 16 cellules d'énergie.",
+    "Tooltip_RRG_RayGunMagazine": "Une revue pulp des années 50. Ses pages centrales expliquent comment transformer un pistolet en pistolet à rayons."
 }

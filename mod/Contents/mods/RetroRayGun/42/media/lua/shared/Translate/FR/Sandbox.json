@@ -1,0 +1,9 @@
+{
+    "Sandbox_RetroRayGun": "Retro Ray Gun",
+    "Sandbox_RetroRayGun_DisintegrateChance": "Chance de désintégration (%)",
+    "Sandbox_RetroRayGun_DisintegrateChance_tooltip": "Chance qu'un tir du pistolet à rayons tue un zombie d'un coup, quels que soient les dégâts. Les zombies tués par le rayon se changent toujours en squelettes.",
+    "Sandbox_RetroRayGun_DamageMultiplier": "Multiplicateur de dégâts du pistolet à rayons",
+    "Sandbox_RetroRayGun_DamageMultiplier_tooltip": "Multiplie les dégâts du pistolet à rayons. 1 = normal. Un pistolet déjà existant est mis à jour quand on le prend en main.",
+    "Sandbox_RetroRayGun_LootMultiplier": "Multiplicateur de butin du pistolet à rayons",
+    "Sandbox_RetroRayGun_LootMultiplier_tooltip": "Multiplie la fréquence du pistolet, des cellules d'énergie et de la revue. 0 = jamais, 1 = normal."
+}

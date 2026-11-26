@@ -1,5 +1,6 @@
 {
-    "RayGun.RayGun": "Retro Ray Gun",
-    "RayGun.EnergyCell": "Energy Cell",
-    "RayGun.EnergyCellBox": "Box of Energy Cells"
+    "RetroRayGun.RayGun": "Retro Ray Gun",
+    "RetroRayGun.EnergyCell": "Energy Cell",
+    "RetroRayGun.EnergyCellBox": "Box of Energy Cells",
+    "RetroRayGun.RayGunMagazine": "Thrilling Ray Gun Tales Vol. 1"
 }

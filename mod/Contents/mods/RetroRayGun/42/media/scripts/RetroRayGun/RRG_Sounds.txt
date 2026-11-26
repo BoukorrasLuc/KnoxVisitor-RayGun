@@ -1,0 +1,171 @@
+/*
+    Retro Ray Gun : les sons (fichiers .wav générés par make_assets.py, dossier du projet).
+    Le tir a trois variantes : le jeu en tire une au hasard à chaque coup.
+    distanceMax = distance (en cases) jusqu'où le son s'entend.
+*/
+module Base
+{
+    sound RRG_RayGunShoot
+    {
+        category = Item,
+        is3D = true,
+        maxInstancesPerEmitter = 3,
+        clip
+        {
+            file = media/sound/RRG_Shoot1.wav,
+            distanceMax = 50,
+            volume = 0.9,
+        }
+        clip
+        {
+            file = media/sound/RRG_Shoot2.wav,
+            distanceMax = 50,
+            volume = 0.9,
+        }
+        clip
+        {
+            file = media/sound/RRG_Shoot3.wav,
+            distanceMax = 50,
+            volume = 0.9,
+        }
+    }
+
+    /* Viser : petite montée en charge. Arrêter de viser : retombée. */
+    sound RRG_BringToBear
+    {
+        category = Item,
+        is3D = true,
+        clip
+        {
+            file = media/sound/RRG_BringToBear.wav,
+            distanceMax = 10,
+            volume = 0.45,
+        }
+    }
+
+    sound RRG_AimRelease
+    {
+        category = Item,
+        is3D = true,
+        clip
+        {
+            file = media/sound/RRG_AimRelease.wav,
+            distanceMax = 8,
+            volume = 0.4,
+        }
+    }
+
+    /* Tirer sans cellule : grésillement. */
+    sound RRG_EmptyFizzle
+    {
+        category = Item,
+        is3D = true,
+        clip
+        {
+            file = media/sound/RRG_EmptyFizzle.wav,
+            distanceMax = 10,
+            volume = 0.7,
+        }
+    }
+
+    /* Prendre en main / ranger : mise sous tension et extinction. */
+    sound RRG_PowerUp
+    {
+        category = Item,
+        is3D = true,
+        clip
+        {
+            file = media/sound/RRG_PowerUp.wav,
+            distanceMax = 10,
+            volume = 0.55,
+        }
+    }
+
+    sound RRG_PowerDown
+    {
+        category = Item,
+        is3D = true,
+        clip
+        {
+            file = media/sound/RRG_PowerDown.wav,
+            distanceMax = 10,
+            volume = 0.55,
+        }
+    }
+
+    /* Recharger : ouvrir et fermer la trappe, insérer ou retirer une cellule. */
+    sound RRG_HatchOpen
+    {
+        category = Item,
+        is3D = true,
+        clip
+        {
+            file = media/sound/RRG_HatchOpen.wav,
+            distanceMax = 8,
+            volume = 0.6,
+        }
+    }
+
+    sound RRG_HatchClose
+    {
+        category = Item,
+        is3D = true,
+        clip
+        {
+            file = media/sound/RRG_HatchClose.wav,
+            distanceMax = 8,
+            volume = 0.6,
+        }
+    }
+
+    sound RRG_CellIn
+    {
+        category = Item,
+        is3D = true,
+        clip
+        {
+            file = media/sound/RRG_CellIn.wav,
+            distanceMax = 8,
+            volume = 0.6,
+        }
+    }
+
+    sound RRG_CellOut
+    {
+        category = Item,
+        is3D = true,
+        clip
+        {
+            file = media/sound/RRG_CellOut.wav,
+            distanceMax = 8,
+            volume = 0.6,
+        }
+    }
+
+    /* Après chaque tir (à la place du bruit de douille des armes à poudre) : sifflement de recharge. */
+    sound RRG_CoolDown
+    {
+        category = Item,
+        is3D = true,
+        clip
+        {
+            file = media/sound/RRG_CoolDown.wav,
+            distanceMax = 6,
+            volume = 0.3,
+        }
+    }
+
+    /* Un zombie tué par le rayon se change en squelette. */
+    sound RRG_Disintegrate
+    {
+        category = Item,
+        is3D = true,
+        maxInstancesPerEmitter = 2,
+        clip
+        {
+            file = media/sound/RRG_Disintegrate.wav,
+            distanceMax = 25,
+            volume = 0.85,
+        }
+    }
+}
