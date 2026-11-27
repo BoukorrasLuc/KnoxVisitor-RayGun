@@ -57,7 +57,8 @@ Corrections après le test en jeu de la 0.2.0.
   - Dans ce mode, un tir qui rate son jet de précision touche quand même à l'écran, mais le jeu ignore ses dégâts (`CombatManager.getHitData`, statistique « Bullets Damage Ignored »).
   - C'est le comportement normal de toutes les armes à feu ;
 - ❌ ces tirs ignorés passaient quand même le tirage de désintégration : un raté pouvait désintégrer un zombie. Corrigé en 0.2.2 ;
-- ⏳ la boîte, la revue, les recettes, la réparation et les options de partie ne sont pas visibles dans le journal.
+- ✅ la boîte de cellules s'ouvre et donne bien 16 cellules (confirmé par le testeur) ;
+- ⏳ la revue, les recettes, la réparation et les options de partie ne sont pas visibles dans le journal.
 
 ## 0.2.0 — 26/11/2026
 
