@@ -97,8 +97,10 @@ local function onTick()
         if zombie:isDead() then
             -- mort de ce tir
         elseif now < p.health - 0.0001 then
-            -- En multijoueur, seul le côté qui contrôle le zombie le tue ; le jeu transmet sa mort.
-            if not zombie:isRemoteZombie() then
+            -- Seul le côté qui contrôle le zombie le tue : toujours en solo, et en multijoueur le
+            -- propriétaire du zombie. Le jeu transmet ensuite sa mort aux autres.
+            -- Pas isRemoteZombie() : il vaut vrai en solo, car un zombie n'y a pas de propriétaire réseau.
+            if zombie:isLocal() then
                 local md = zombie:getModData()
                 md.RRG_rayHit = true
                 md.RRG_disintegrated = true
@@ -107,6 +109,8 @@ local function onTick()
                 end
                 debugLog(string.format("disintegrate: health %.2f before the shot, %.2f after", p.health, now))
                 zombie:Kill(p.weapon, p.attacker)
+            else
+                debugLog(string.format("disintegrate left to the side that controls this zombie (health %.2f before, %.2f after)", p.health, now))
             end
         else
             debugLog(string.format("disintegrate cancelled: the game ignored this shot's damage (health %.2f before, %.2f after)", p.health, now))

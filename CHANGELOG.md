@@ -4,6 +4,26 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.2.5 — 27/11/2026
+
+Correction après le test en jeu de la 0.2.4.
+
+- **La désintégration marche enfin en solo.**
+  - Le mod vérifie maintenant que le zombie est contrôlé ici avec `zombie:isLocal()` au lieu de `not zombie:isRemoteZombie()`.
+  - `isLocal()` est la fonction du jeu faite pour ça : toujours vraie en solo ; en multijoueur, vraie seulement du côté qui contrôle le zombie.
+  - En multijoueur, le comportement ne change pas (les deux tests y donnent le même résultat). Il n'est toujours pas testé.
+- Nouvelle ligne de test en mode `-debug` quand la désintégration est laissée à l'autre côté : `disintegrate left to the side that controls this zombie`. Plus aucun cas silencieux.
+
+**Tests** :
+- ✅ simulation Lua hors jeu, avec `isRemoteZombie()` vrai comme dans le jeu en solo :
+  - la 0.2.4 reproduit le bug : le tir qui porte ne donne aucune ligne et ne désintègre rien ;
+  - la 0.2.5 passe : tir qui porte → désintégré, squelette, compteur +1 ; zombie mort du tir lui-même → squelette, sans double mort ; tir ignoré → annulé ; zombie contrôlé ailleurs → ligne `left to the side…`, pas de `Kill` ;
+- ✅ `Kill(arme, tireur)` et `isLocal()` existent dans le jeu 42.22.2 (vérifié dans le code du jeu et dans Umbrella) ;
+- ⏳ test en jeu, dans la même partie avec la désintégration à 100 % :
+  - les tirs qui portent donnent `disintegrate: health X before the shot, Y after`, suivi de `zombie dead -> skeleton=true disintegrated=true`, avec l'animation de mort et un cadavre squelette ;
+  - le compteur de zombies tués augmente ;
+  - aucune erreur, aucun plantage.
+
 ## 0.2.4 — 27/11/2026
 
 Lignes de test plus précises après le test en jeu de la 0.2.3. Le comportement du mod ne change pas.
