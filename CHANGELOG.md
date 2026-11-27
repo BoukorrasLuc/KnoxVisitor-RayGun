@@ -31,7 +31,8 @@ Nouveaux sons de rechargement, après une remarque du testeur : « on dirait le 
   - ✅ **l'option « Multiplicateur de dégâts » marche** (jamais testée avant) : à 0,25, les tirs font 0,31 au corps et 0,88 à 0,99 à la tête, contre 0,9 à 1,4 et 3 à 3,7 à 1,0 ;
   - la santé baisse moins que les dégâts annoncés au moment du coup (0,90 → −0,61 ; 0,99 → −0,44) : le jeu réduit encore les dégâts après l'événement Lua. C'est sans effet sur le mod, qui regarde seulement si la santé baisse ;
   - 37 lignes `DoubleConfigOption.setValue() "RetroRayGun.DamageMultiplier" 10.0 is greater than max=3.0` sur l'écran des options, avant la partie. C'est l'écran du jeu qui signale une valeur hors limites pendant la saisie (« 10 » en passant de « 1.0 » à « 0.25 »). La valeur enregistrée est bien 0,25 : sans conséquence ;
-  - ⏳ avis du testeur sur les nouveaux sons de rechargement.
+  - ✅ les nouveaux sons de rechargement sont mieux (avis du testeur) ;
+  - ✅ à l'écran, les zombies désintégrés tombent bien en squelette (confirmé par le testeur).
 
 ## 0.2.5 — 27/11/2026
 
