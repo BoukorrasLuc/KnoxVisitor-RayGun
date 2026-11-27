@@ -66,5 +66,8 @@ Avant chaque version, le Lua du mod a été vérifié contre Umbrella (tous les 
 ## Notes techniques
 
 - **Jamais de squelette vivant.** Quand on vise avec une arme à feu, le moteur suit 35 os par zombie, alors que le modèle squelette du jeu en a 45. Viser un squelette vivant fait planter le jeu (`libPZBullet`). Le mod ne transforme donc les zombies qu'au moment de leur mort.
-- **Désintégration.** Elle met la santé du zombie à zéro dans `OnWeaponHitCharacter`, qui se déclenche avant l'application des dégâts. Le jeu tue ensuite le zombie normalement.
+- **Désintégration.** Le tirage se fait dans `OnWeaponHitCharacter`, qui se déclenche avant l'application des dégâts. La décision attend le tick suivant :
+  - si la santé du zombie a baissé, le tir a porté : `zombie:Kill(arme, tireur)` le tue comme le jeu le ferait ;
+  - sinon, c'est un tir dont le jeu a ignoré les dégâts (option « Les armes à feu utilisent une chance de dégâts »), et rien ne se passe.
+- **Lua du jeu.** Le jeu utilise Kahlua, un Lua 5.1 incomplet : il n'a pas la fonction standard `next()`, par exemple, et Umbrella ne le signale pas. En cas de doute, chercher le nom de la fonction dans les classes `se/krka/kahlua/stdlib/` de `projectzomboid.jar`.
 - **Mode debug.** Avec `-debug`, Ctrl+A et Ctrl+D sont des raccourcis cachés du jeu : apparition d'un taureau (plante en solo) et mort instantanée. Si Ctrl sert à viser, visez au clic droit.
