@@ -4,6 +4,25 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.2.2 — 27/11/2026
+
+Correction après le 2ᵉ test en jeu de la 0.2.1.
+
+- **La désintégration ne joue plus sur un tir dont le jeu ignore les dégâts.**
+  - Avec l'option du jeu « Les armes à feu utilisent une chance de dégâts », un tir qui rate son jet de précision touche quand même à l'écran, mais ne fait aucun dégât.
+  - Le tirage reste fait au moment du coup, mais la décision attend le tick suivant :
+    - si la santé du zombie a baissé, le tir a porté et le zombie est désintégré ;
+    - sinon, rien ne se passe.
+  - La désintégration passe maintenant par `zombie:Kill(arme, tireur)`, qui fait le travail du jeu : santé à zéro, `OnZombieDead`, animation de mort. Le compteur de zombies tués du tireur augmente.
+  - En multijoueur, seul le côté qui contrôle le zombie le tue.
+- Infobulle de l'option « Chance de désintégration » mise à jour.
+- Nouvelle ligne de test en mode debug : `disintegrate cancelled: the game ignored this shot's damage`.
+
+**Test en jeu** : ⏳ à faire, de préférence avec la désintégration à 100 % dans les options de la partie. Points à vérifier :
+- certains tirs donnent `disintegrate`, d'autres `disintegrate cancelled` (ratés déguisés) ;
+- chaque `disintegrate` est suivi de `zombie dead -> skeleton=true disintegrated=true`, avec l'animation de mort et un cadavre squelette ;
+- aucun plantage.
+
 ## 0.2.1 — 26/11/2026
 
 Corrections après le test en jeu de la 0.2.0.

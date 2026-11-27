@@ -1,7 +1,8 @@
 -- Retro Ray Gun : l'effet du rayon et les réglages de la partie.
 --
 -- 1. Un zombie TUÉ par le rayon devient un squelette (son cadavre reste squelette).
--- 2. Chaque tir a une petite chance de le désintégrer d'un coup (option de partie, 10 % par défaut).
+-- 2. Chaque tir qui fait des dégâts a une petite chance de le désintégrer d'un coup (option de
+--    partie, 10 % par défaut). Un tir dont le jeu ignore les dégâts ne désintègre rien.
 --
 -- Pourquoi jamais de squelette vivant : quand un joueur vise avec une arme à feu, le moteur suit
 -- les os du zombie visé (35 os). Le modèle squelette du jeu en a 45 : viser un squelette vivant fait
@@ -45,6 +46,12 @@ local function rollPercent(zombie, damage)
     return h % 100
 end
 
+-- Zombies dont le tir a réussi le tirage de désintégration : on attend le tick suivant pour savoir
+-- si le tir a vraiment fait des dégâts. Avec l'option du jeu « Les armes à feu utilisent une chance
+-- de dégâts », un tir qui rate son jet de précision touche quand même à l'écran mais le jeu ignore
+-- ses dégâts : ce raté ne doit pas désintégrer le zombie.
+local pending = {}
+
 -- Appelé AVANT que le jeu applique les dégâts du coup.
 local function onWeaponHitCharacter(attacker, target, weapon, damage)
     if not instanceof(target, "IsoZombie") or target:isDead() then return end
@@ -65,11 +72,40 @@ local function onWeaponHitCharacter(attacker, target, weapon, damage)
     debugLog(string.format("hit zombie %d: health %.2f, damage %.2f, roll %d/%d",
         target:getOnlineID() or -1, target:getHealth(), damage or 0, roll, chance))
     if chance > 0 and roll < chance then
-        -- Désintégration : santé à zéro. Le jeu applique ensuite les dégâts de ce coup, voit que le
-        -- zombie n'a plus de santé et le tue normalement (crédit du kill, expérience, animation).
-        md.RRG_disintegrated = true
-        target:setHealth(0)
-        debugLog("disintegrate")
+        pending[target] = { health = target:getHealth(), attacker = attacker, weapon = weapon }
+    end
+end
+
+-- Au tick suivant, le jeu a fini d'appliquer le coup (les dégâts sont retirés de la santé pendant
+-- le coup lui-même). Santé en baisse = le tir a porté : on désintègre le zombie avec Kill, qui fait
+-- tout le travail du jeu (santé à zéro, OnZombieDead, animation de mort). Santé inchangée = tir
+-- ignoré par le jeu : rien. Zombie déjà mort de ce tir : il est déjà squelette (onZombieDead).
+local function onTick()
+    if next(pending) == nil then return end
+    local list = {}
+    for zombie, p in pairs(pending) do
+        table.insert(list, { zombie = zombie, p = p })
+    end
+    pending = {}
+    for _, e in ipairs(list) do
+        local zombie, p = e.zombie, e.p
+        if zombie:isDead() then
+            -- mort de ce tir
+        elseif zombie:getHealth() < p.health - 0.0001 then
+            -- En multijoueur, seul le côté qui contrôle le zombie le tue ; le jeu transmet sa mort.
+            if not zombie:isRemoteZombie() then
+                local md = zombie:getModData()
+                md.RRG_rayHit = true
+                md.RRG_disintegrated = true
+                if instanceof(p.attacker, "IsoPlayer") then
+                    p.attacker:setZombieKills(p.attacker:getZombieKills() + 1)
+                end
+                debugLog("disintegrate")
+                zombie:Kill(p.weapon, p.attacker)
+            end
+        else
+            debugLog("disintegrate cancelled: the game ignored this shot's damage")
+        end
     end
 end
 
@@ -92,6 +128,7 @@ local function onZombieDead(zombie)
 end
 
 Events.OnWeaponHitCharacter.Add(onWeaponHitCharacter)
+Events.OnTick.Add(onTick)
 Events.OnZombieDead.Add(onZombieDead)
 
 ---------------------------------------------------------------------------------------------------
