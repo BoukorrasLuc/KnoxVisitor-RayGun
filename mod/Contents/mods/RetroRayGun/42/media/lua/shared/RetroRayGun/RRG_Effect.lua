@@ -93,9 +93,10 @@ local function onTick()
     pendingCount = 0
     for _, e in ipairs(list) do
         local zombie, p = e.zombie, e.p
+        local now = zombie:getHealth()
         if zombie:isDead() then
             -- mort de ce tir
-        elseif zombie:getHealth() < p.health - 0.0001 then
+        elseif now < p.health - 0.0001 then
             -- En multijoueur, seul le côté qui contrôle le zombie le tue ; le jeu transmet sa mort.
             if not zombie:isRemoteZombie() then
                 local md = zombie:getModData()
@@ -104,11 +105,11 @@ local function onTick()
                 if instanceof(p.attacker, "IsoPlayer") then
                     p.attacker:setZombieKills(p.attacker:getZombieKills() + 1)
                 end
-                debugLog("disintegrate")
+                debugLog(string.format("disintegrate: health %.2f before the shot, %.2f after", p.health, now))
                 zombie:Kill(p.weapon, p.attacker)
             end
         else
-            debugLog("disintegrate cancelled: the game ignored this shot's damage")
+            debugLog(string.format("disintegrate cancelled: the game ignored this shot's damage (health %.2f before, %.2f after)", p.health, now))
         end
     end
 end

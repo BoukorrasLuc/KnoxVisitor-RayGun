@@ -4,6 +4,22 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.2.4 — 27/11/2026
+
+Lignes de test plus précises après le test en jeu de la 0.2.3. Le comportement du mod ne change pas.
+
+- En mode `-debug`, la décision de désintégration affiche la santé du zombie au moment du tir et au tick suivant :
+  - `disintegrate: health X before the shot, Y after` ;
+  - `disintegrate cancelled: the game ignored this shot's damage (health X before, X after)`.
+- Elles montrent que le tir a porté (santé en baisse) ou qu'il a été ignoré (santé inchangée), même pour un tir dans un membre.
+
+**Tests** :
+- ✅ simulation Lua hors jeu, sans `next()` comme dans le jeu : tir qui porte → désintégré et squelette, tir ignoré → rien, compteur de zombies tués +1 ;
+- ⏳ test en jeu, de préférence dans une nouvelle partie avec la désintégration à 100 % :
+  - les tirs qui portent donnent `disintegrate`, avec l'animation de mort et un cadavre squelette (`disintegrated=true`) ;
+  - les tirs ignorés donnent `disintegrate cancelled` avec la même santé avant et après ;
+  - aucune erreur, aucun plantage.
+
 ## 0.2.3 — 27/11/2026
 
 Correction après le test en jeu de la 0.2.2.
