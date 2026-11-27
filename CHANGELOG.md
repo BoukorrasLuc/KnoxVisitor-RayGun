@@ -29,6 +29,17 @@ Corrections après le test en jeu de la 0.2.0.
   - Ce ne sont pas des coups de crosse, comme supposé d'abord : une poussée passe par l'arme « mains nues » (`SwipeStatePlayer.doAttack`), que le mod ne compte déjà pas ;
 - un avertissement `skinningData is null` du jeu, une fois, au moment où le modèle squelette remplace l'autre. Sans conséquence.
 
+**2ᵉ test en jeu** (27/11 de 18 h 09 à 18 h 16, même configuration) :
+- ✅ aucun plantage, sortie normale ;
+- ✅ première **désintégration** : tirage 1 sur 10, le zombie meurt sur le coup et devient squelette (`disintegrated=true`) ;
+- ✅ 4 zombies tués par le rayon, tous en squelette, en 25 coups enregistrés ;
+- plusieurs zombies semblaient insensibles : la même santé (0,79 ou 1,88) sur une dizaine de coups de 3 à 4.
+  - Explication : la partie avait l'option du jeu « Les armes à feu utilisent une chance de dégâts » sur « Zombies uniquement » (`FirearmUseDamageChance = 2`).
+  - Dans ce mode, un tir qui rate son jet de précision touche quand même à l'écran, mais le jeu ignore ses dégâts (`CombatManager.getHitData`, statistique « Bullets Damage Ignored »).
+  - C'est le comportement normal de toutes les armes à feu ;
+- ❌ ces tirs ignorés passaient quand même le tirage de désintégration : un raté pouvait désintégrer un zombie. Corrigé en 0.2.2 ;
+- ⏳ la boîte, la revue, les recettes, la réparation et les options de partie ne sont pas visibles dans le journal.
+
 ## 0.2.0 — 26/11/2026
 
 Refonte après la revue par quatre agents (plantage, équilibrage, présentation, code et compatibilité 42.22).
