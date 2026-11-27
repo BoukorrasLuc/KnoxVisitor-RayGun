@@ -19,10 +19,16 @@ Correction après le test en jeu de la 0.2.4.
   - la 0.2.4 reproduit le bug : le tir qui porte ne donne aucune ligne et ne désintègre rien ;
   - la 0.2.5 passe : tir qui porte → désintégré, squelette, compteur +1 ; zombie mort du tir lui-même → squelette, sans double mort ; tir ignoré → annulé ; zombie contrôlé ailleurs → ligne `left to the side…`, pas de `Kill` ;
 - ✅ `Kill(arme, tireur)` et `isLocal()` existent dans le jeu 42.22.2 (vérifié dans le code du jeu et dans Umbrella) ;
-- ⏳ test en jeu, dans la même partie avec la désintégration à 100 % :
-  - les tirs qui portent donnent `disintegrate: health X before the shot, Y after`, suivi de `zombie dead -> skeleton=true disintegrated=true`, avec l'animation de mort et un cadavre squelette ;
-  - le compteur de zombies tués augmente ;
-  - aucune erreur, aucun plantage.
+- test en jeu (42.22.2, solo, `-debug`, 27/11 de 21 h 04 à 21 h 06, même partie avec la désintégration à 100 %). Le mod a été rechargé à 21 h 04, donc c'est bien la 0.2.5 :
+  - ✅ aucune erreur Lua, aucun plantage, sortie normale ;
+  - ✅ 7 coups : 5 tirs ignorés par le jeu, bien annulés (santé 1,45 avant et après), et 2 zombies tués par le tir lui-même, devenus squelettes ;
+  - ⏳ **test non concluant** pour la désintégration : aucun tir n'a fait des dégâts sans tuer.
+    - Les zombies étaient faibles (1,22 et 1,45 de santé) et presque tous les tirs étaient à la tête (2,9 à 3,7) : un tir qui porte les tuait d'un coup.
+    - Le seul tir au corps (1,35) a été ignoré par le jeu.
+  - Pour le prochain test, dans une nouvelle partie :
+    - désintégration à 100 % ;
+    - multiplicateur de dégâts du mod à 0,25 : un tir qui porte ne tue presque plus ;
+    - option du jeu « Les armes à feu utilisent une chance de dégâts » sur « Désactivé » : plus de tirs ignorés.
 
 ## 0.2.4 — 27/11/2026
 
