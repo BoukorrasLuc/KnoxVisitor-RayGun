@@ -50,7 +50,9 @@ end
 -- si le tir a vraiment fait des dégâts. Avec l'option du jeu « Les armes à feu utilisent une chance
 -- de dégâts », un tir qui rate son jet de précision touche quand même à l'écran mais le jeu ignore
 -- ses dégâts : ce raté ne doit pas désintégrer le zombie.
+-- Le Lua du jeu (Kahlua) n'a pas la fonction next() : on tient le compte des zombies en attente.
 local pending = {}
+local pendingCount = 0
 
 -- Appelé AVANT que le jeu applique les dégâts du coup.
 local function onWeaponHitCharacter(attacker, target, weapon, damage)
@@ -72,6 +74,7 @@ local function onWeaponHitCharacter(attacker, target, weapon, damage)
     debugLog(string.format("hit zombie %d: health %.2f, damage %.2f, roll %d/%d",
         target:getOnlineID() or -1, target:getHealth(), damage or 0, roll, chance))
     if chance > 0 and roll < chance then
+        if pending[target] == nil then pendingCount = pendingCount + 1 end
         pending[target] = { health = target:getHealth(), attacker = attacker, weapon = weapon }
     end
 end
@@ -81,12 +84,13 @@ end
 -- tout le travail du jeu (santé à zéro, OnZombieDead, animation de mort). Santé inchangée = tir
 -- ignoré par le jeu : rien. Zombie déjà mort de ce tir : il est déjà squelette (onZombieDead).
 local function onTick()
-    if next(pending) == nil then return end
+    if pendingCount == 0 then return end
     local list = {}
     for zombie, p in pairs(pending) do
         table.insert(list, { zombie = zombie, p = p })
     end
     pending = {}
+    pendingCount = 0
     for _, e in ipairs(list) do
         local zombie, p = e.zombie, e.p
         if zombie:isDead() then

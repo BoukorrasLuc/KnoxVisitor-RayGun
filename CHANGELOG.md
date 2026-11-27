@@ -4,6 +4,19 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.2.3 — 27/11/2026
+
+Correction après le test en jeu de la 0.2.2.
+
+- **Erreur à chaque image corrigée** (`Object tried to call nil in onTick`, `RRG_Effect.lua:84`, une fois par image, 1 246 fois avant la sortie de la partie).
+  - La 0.2.2 utilisait la fonction Lua `next()`, qui n'existe pas dans le Lua du jeu (Kahlua) : le jeu ne fournit que 18 fonctions de base, sans `next` (vérifié dans le code du jeu).
+  - Les zombies en attente de désintégration sont maintenant comptés à part : plus besoin de `next()`.
+- La désintégration de la 0.2.2 ne pouvait donc pas marcher en jeu : son test reste à faire.
+
+**Tests** :
+- ✅ simulation Lua hors jeu sans `next()` : l'ancienne version reproduit l'erreur de la ligne 84, la nouvelle passe (tir qui porte → désintégré, tir ignoré → rien, deux tirs avant le tick → un seul `Kill`)
+- ⏳ test en jeu, mêmes points que la 0.2.2 ci-dessous
+
 ## 0.2.2 — 27/11/2026
 
 Correction après le 2ᵉ test en jeu de la 0.2.1.
@@ -18,7 +31,9 @@ Correction après le 2ᵉ test en jeu de la 0.2.1.
 - Infobulle de l'option « Chance de désintégration » mise à jour.
 - Nouvelle ligne de test en mode debug : `disintegrate cancelled: the game ignored this shot's damage`.
 
-**Test en jeu** : ⏳ à faire, de préférence avec la désintégration à 100 % dans les options de la partie. Points à vérifier :
+**Test en jeu du 27/11/2026** : ❌ erreur `Object tried to call nil in onTick` (`RRG_Effect.lua:84`) à chaque image, dès le chargement de la partie : `next()` n'existe pas dans le Lua du jeu (corrigé en 0.2.3).
+
+Points à vérifier avec la 0.2.3, de préférence avec la désintégration à 100 % dans les options de la partie :
 - certains tirs donnent `disintegrate`, d'autres `disintegrate cancelled` (ratés déguisés) ;
 - chaque `disintegrate` est suivi de `zombie dead -> skeleton=true disintegrated=true`, avec l'animation de mort et un cadavre squelette ;
 - aucun plantage.
