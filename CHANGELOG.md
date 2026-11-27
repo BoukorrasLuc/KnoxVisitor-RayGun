@@ -21,8 +21,17 @@ Nouveaux sons de rechargement, après une remarque du testeur : « on dirait le 
   - l'ancien son de cellule avait 83 % de son énergie dans ses deux notes, l'ancienne fermeture du capot 76 % sur sa note ;
   - dans les nouveaux sons, aucune bande ne dépasse 23 % : ce sont des bruits, pas des notes ;
 - ✅ les autres fichiers générés (icônes, textures, autres sons) sont identiques à la 0.2.5 ;
-- ⏳ écoute en jeu pendant un rechargement complet ;
-- ⏳ toujours à faire : le test de désintégration de la 0.2.5 ci-dessous.
+- test en jeu (42.22.2, solo, `-debug`, 27/11 de 21 h 23 à 21 h 27, nouvelle partie : désintégration à 100 %, multiplicateur de dégâts du mod à 0,25 ; « Les armes à feu utilisent une chance de dégâts » resté sur « Zombies uniquement ») :
+  - ✅ aucune erreur Lua, aucun plantage, sortie normale ;
+  - ✅ **première désintégration en solo depuis la 0.2.1**, ce qui valide aussi la correction de la 0.2.5. Deux zombies désintégrés :
+    - santé 3,35 → 2,74, puis mort, squelette, `disintegrated=true` ;
+    - santé 1,50 → 1,06, même chose.
+  - ✅ 2 tirs ignorés par le jeu, bien annulés (même santé avant et après) ;
+  - ✅ 1 zombie tué par le tir lui-même, devenu squelette. Le tir n'affichait que 0,88 de dégâts sur 2,33 de santé : la mort vient du calcul du jeu, pas du mod ;
+  - ✅ **l'option « Multiplicateur de dégâts » marche** (jamais testée avant) : à 0,25, les tirs font 0,31 au corps et 0,88 à 0,99 à la tête, contre 0,9 à 1,4 et 3 à 3,7 à 1,0 ;
+  - la santé baisse moins que les dégâts annoncés au moment du coup (0,90 → −0,61 ; 0,99 → −0,44) : le jeu réduit encore les dégâts après l'événement Lua. C'est sans effet sur le mod, qui regarde seulement si la santé baisse ;
+  - 37 lignes `DoubleConfigOption.setValue() "RetroRayGun.DamageMultiplier" 10.0 is greater than max=3.0` sur l'écran des options, avant la partie. C'est l'écran du jeu qui signale une valeur hors limites pendant la saisie (« 10 » en passant de « 1.0 » à « 0.25 »). La valeur enregistrée est bien 0,25 : sans conséquence ;
+  - ⏳ avis du testeur sur les nouveaux sons de rechargement.
 
 ## 0.2.5 — 27/11/2026
 
