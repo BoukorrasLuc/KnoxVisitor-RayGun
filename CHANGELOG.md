@@ -24,7 +24,9 @@ Corrections après le test en jeu de la 0.2.0.
 - ✅ 2 zombies tués par le rayon → `skeleton=true`, et leurs cadavres sont bien des squelettes à l'écran ;
 - ✅ éclair vert au tir et nouveaux sons (confirmé à l'écran par le testeur) ;
 - ⏳ aucune désintégration sur 8 tirages (14, 75, 65, 23, 64, 68, 34, 76 pour un seuil de 10). Normal à 10 % : on en attendait 0,8 ;
-- ❌ deux « coups » à 0,05 et 0,06 de dégâts. Ce sont probablement des coups de crosse donnés avec le pistolet quand un zombie est au contact. Ils comptent aujourd'hui comme des tirs du rayon : tirage de désintégration, squelette si le zombie meurt. À exclure dans la version suivante ;
+- ✅ deux coups à 0,05 et 0,06 de dégâts : des tirs dans un bras ou une jambe, comportement normal du jeu.
+  - Pour toute arme à feu de la B42, `CombatManager.applyRangeHitLocationDamage` multiplie les dégâts par 3 sur la tête (`HEAD_HIT_DAMAGE_SPLIT_MODIFIER`) et par 0,05 sur un membre (`LEG_HIT_DAMAGE_SPLIT_MODIFIER`).
+  - Ce ne sont pas des coups de crosse, comme supposé d'abord : une poussée passe par l'arme « mains nues » (`SwipeStatePlayer.doAttack`), que le mod ne compte déjà pas ;
 - un avertissement `skinningData is null` du jeu, une fois, au moment où le modèle squelette remplace l'autre. Sans conséquence.
 
 ## 0.2.0 — 26/11/2026
