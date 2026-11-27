@@ -4,6 +4,26 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.2.6 — 27/11/2026
+
+Nouveaux sons de rechargement, après une remarque du testeur : « on dirait le bruit des pièces de Mario ».
+
+- La cellule qui entre faisait un clic puis deux notes pures montantes (880 puis 1 320 Hz), presque les notes d'une pièce de jeu de plateforme (988 puis 1 319 Hz). Comme le pistolet se recharge cellule par cellule, on l'entendait huit fois de suite.
+- Les sons sont refaits sans aucune note de musique, comme une mécanique électrique :
+  - **cellule qui entre** : frottement métallique, « clac » grave de verrou, bref grésillement électrique au contact. Trois variantes tirées au hasard (`RRG_CellIn1` à `3`) ;
+  - **cellule qui sort** : petite décharge, déclic, frottement qui descend ;
+  - **ouverture du capot** : loquet, grincement court, butée ;
+  - **fermeture du capot** : claquement, loquet, bourdonnement grave. L'ancienne note de 1 480 Hz est supprimée.
+- `make_assets.py` : nouveaux outils de synthèse (bruit filtré, choc métallique, grésillement, superposition).
+
+**Tests** :
+- ✅ analyse du spectre :
+  - l'ancien son de cellule avait 83 % de son énergie dans ses deux notes, l'ancienne fermeture du capot 76 % sur sa note ;
+  - dans les nouveaux sons, aucune bande ne dépasse 23 % : ce sont des bruits, pas des notes ;
+- ✅ les autres fichiers générés (icônes, textures, autres sons) sont identiques à la 0.2.5 ;
+- ⏳ écoute en jeu pendant un rechargement complet ;
+- ⏳ toujours à faire : le test de désintégration de la 0.2.5 ci-dessous.
+
 ## 0.2.5 — 27/11/2026
 
 Correction après le test en jeu de la 0.2.4.

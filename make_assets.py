@@ -454,6 +454,80 @@ def click(dur=0.012, seed=1, ring=2200.0):
             for i in range(int(SR * dur))]
 
 
+def noise(dur, seed):
+    rnd = random.Random(seed)
+    return [rnd.uniform(-1, 1) for _ in range(int(SR * dur))]
+
+
+def bandpass(samples, freq, q=3.0):
+    """Filtre passe-bande (biquad). freq : un nombre ou une fonction du temps."""
+    out = []
+    x1 = x2 = y1 = y2 = 0.0
+    for i, x in enumerate(samples):
+        f = freq(i / SR) if callable(freq) else freq
+        w = 2 * math.pi * f / SR
+        alpha = math.sin(w) / (2 * q)
+        a0, a1, a2 = 1 + alpha, -2 * math.cos(w), 1 - alpha
+        y = (alpha * x - alpha * x2 - a1 * y1 - a2 * y2) / a0
+        x2, x1, y2, y1 = x1, x, y1, y
+        out.append(y)
+    return out
+
+
+def slide(dur, f0, f1, seed, q=3.0):
+    """Frottement métallique : du bruit dont la bande glisse de f0 à f1 (Hz)."""
+    s = bandpass(noise(dur, seed), lambda t: f0 + (f1 - f0) * t / dur, q)
+    peak = max(1e-9, max(abs(v) for v in s))
+    return [v / peak * env(i / SR, dur, 0.015, 0.025) for i, v in enumerate(s)]
+
+
+def clunk(seed, body=170.0, ring=1100.0, dur=0.12):
+    """Pièce métallique qui se cale : choc grave, bruit d'impact et résonances de plaque.
+    Les rapports 1 / 2,76 / 5,40 sont ceux d'une plaque qui vibre : pas une note de musique."""
+    rnd = random.Random(seed)
+    out, ph = [], 0.0
+    for i in range(int(SR * dur)):
+        t = i / SR
+        ph += 2 * math.pi * body * (1 + 1.5 * math.exp(-t * 60)) / SR
+        thump = math.sin(ph) * math.exp(-t * 45)
+        hit = rnd.uniform(-1, 1) * math.exp(-t * 300)
+        metal = sum(math.sin(2 * math.pi * ring * p * t + p) / (k + 1)
+                    for k, p in enumerate((1.0, 2.76, 5.40))) * math.exp(-t * 70)
+        out.append((0.9 * thump + 0.6 * hit + 0.25 * metal) * min(1.0, (dur - t) / 0.01))
+    return out
+
+
+def buzz(dur, f=105.0, seed=1):
+    """Contact électrique : dent de scie grave et instable, mêlée de grésillement."""
+    rnd = random.Random(seed)
+    out, ph = [], 0.0
+    for i in range(int(SR * dur)):
+        t = i / SR
+        ph += f * (1 + 0.05 * rnd.uniform(-1, 1)) / SR
+        saw = 2 * (ph % 1.0) - 1
+        grit = rnd.uniform(-1, 1) * (0.5 + 0.5 * math.sin(2 * math.pi * 60 * t))
+        out.append((0.6 * saw + 0.4 * grit) * env(t, dur, 0.003, 0.03) * math.exp(-t * 18))
+    return out
+
+
+def layer(*parts):
+    """Superpose des sons : chaque partie est (début en secondes, échantillons, volume)."""
+    n = max(int(SR * off) + len(s) for off, s, _ in parts)
+    out = [0.0] * n
+    for off, s, g in parts:
+        o = int(SR * off)
+        for i, v in enumerate(s):
+            out[o + i] += g * v
+    return out
+
+
+def cell_in(seed, body, ring):
+    """Une cellule glisse dans le chargeur, se verrouille (clac) et fait contact (bzz)."""
+    return layer((0.0, slide(0.07, 1500, 3200, seed), 0.30),
+                 (0.06, clunk(seed + 1, body, ring), 1.0),
+                 (0.075, buzz(0.09, body * 0.62, seed + 2), 0.28))
+
+
 def concat(*parts, gap=0.0):
     out = []
     for p in parts:
@@ -504,10 +578,20 @@ def sounds():
     save_wav("RRG_EmptyFizzle.wav", fizz, 0.8)
     save_wav("RRG_PowerUp.wav", concat(sweep(150, 1200, 0.42, curve=1.6, shape=1.4, trem=0.35, trem_hz=22), tone(1760, 0.12, 14)), 0.7)
     save_wav("RRG_PowerDown.wav", sweep(1000, 110, 0.4, curve=0.6, shape=1.4, trem=0.3, trem_hz=18, decay=2.0), 0.7)
-    save_wav("RRG_HatchOpen.wav", concat(click(seed=4, ring=2600), click(seed=5, ring=1900), gap=0.035), 0.8)
-    save_wav("RRG_HatchClose.wav", concat(click(seed=6, ring=1500), tone(1480, 0.07, 20), gap=0.03), 0.8)
-    save_wav("RRG_CellIn.wav", concat(click(seed=8, ring=2400), tone(880, 0.05, 25), tone(1320, 0.06, 25), gap=0.01), 0.75)
-    save_wav("RRG_CellOut.wav", concat(click(seed=9, ring=2000), tone(1320, 0.05, 25), tone(880, 0.06, 25), gap=0.01), 0.75)
+    # Rechargement : bruits de mécanique et d'électricité, sans notes de musique (l'ancienne
+    # cellule faisait deux notes montantes, comme la pièce d'un jeu de plateforme).
+    save_wav("RRG_HatchOpen.wav", layer((0.0, clunk(41, 230, 1700, 0.07), 0.7),
+                                        (0.05, slide(0.08, 700, 500, 42, q=8), 0.25),
+                                        (0.12, clunk(43, 150, 900, 0.1), 0.6)), 0.8)
+    save_wav("RRG_HatchClose.wav", layer((0.0, clunk(44, 140, 850), 1.0),
+                                         (0.04, clunk(45, 260, 1900, 0.05), 0.5),
+                                         (0.07, buzz(0.16, 80, 46), 0.35)), 0.8)
+    # Trois variantes : le pistolet se recharge cellule par cellule, le son joue huit fois de suite.
+    for k, (body, ring) in enumerate(((170, 1150), (155, 1040), (185, 1260)), 1):
+        save_wav(f"RRG_CellIn{k}.wav", cell_in(50 + 10 * k, body, ring), 0.75)
+    save_wav("RRG_CellOut.wav", layer((0.0, buzz(0.05, 95, 47), 0.25),
+                                      (0.02, clunk(48, 210, 1500, 0.06), 0.45),
+                                      (0.04, slide(0.09, 3000, 1300, 49), 0.40)), 0.75)
     save_wav("RRG_CoolDown.wav", sweep(2400, 1700, 0.35, curve=0.8, shape=0.8, decay=6.0), 0.5)
     glis = sweep(1300, 70, 0.85, curve=0.55, shape=2.0, trem=0.5, trem_hz=55, decay=1.5)
     save_wav("RRG_Disintegrate.wav", mix(glis, crackle(0.85, 90, 11, decay=2.5), 0.8), 0.9)

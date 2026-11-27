@@ -124,7 +124,19 @@ module Base
         is3D = true,
         clip
         {
-            file = media/sound/RRG_CellIn.wav,
+            file = media/sound/RRG_CellIn1.wav,
+            distanceMax = 8,
+            volume = 0.6,
+        }
+        clip
+        {
+            file = media/sound/RRG_CellIn2.wav,
+            distanceMax = 8,
+            volume = 0.6,
+        }
+        clip
+        {
+            file = media/sound/RRG_CellIn3.wav,
             distanceMax = 8,
             volume = 0.6,
         }
