@@ -15,7 +15,14 @@ Correction après le test en jeu de la 0.2.2.
 
 **Tests** :
 - ✅ simulation Lua hors jeu sans `next()` : l'ancienne version reproduit l'erreur de la ligne 84, la nouvelle passe (tir qui porte → désintégré, tir ignoré → rien, deux tirs avant le tick → un seul `Kill`)
-- ⏳ test en jeu, mêmes points que la 0.2.2 ci-dessous
+- test en jeu (42.22.2, solo, `-debug`, 27/11 de 20 h 39 à 20 h 45, désintégration à 10 %, option du jeu « Les armes à feu utilisent une chance de dégâts » sur « Zombies uniquement ») :
+  - ✅ aucune erreur Lua dans tout le journal, aucun plantage, sortie normale ;
+  - ✅ 8 coups enregistrés, 1 zombie tué par le rayon : `skeleton=true`, dans la même image que le coup (tir à 3,60 sur un zombie à 1,46) ;
+  - ✅ 2 tirages sous le seuil (4 et 2), tous deux annulés (`disintegrate cancelled`) :
+    - le premier est un tir à la tête de 3,03 sur un zombie à 0,87 de santé, qui n'est pas mort : le jeu avait bien ignoré ce tir. La 0.2.2 aurait désintégré ce zombie avec un raté ;
+    - le second est un tir dans un membre (0,07) : le journal ne montre pas si la santé avait baissé. Les lignes de test de la 0.2.4 l'affichent ;
+  - un autre tir à la tête (3,35 sur un zombie à 2,92) ne l'a pas tué non plus : au moins 2 tirs sur 8 ignorés par le jeu. C'est la règle normale : le pistolet M9 du jeu a la même précision de base (`HitChance 50`) ;
+  - ⏳ pas encore de désintégration réussie : à tester avec la désintégration à 100 %.
 
 ## 0.2.2 — 27/11/2026
 
