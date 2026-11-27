@@ -14,10 +14,17 @@ Corrections après le test en jeu de la 0.2.0.
   - `disintegrate` quand la désintégration réussit ;
   - `zombie dead -> skeleton=…` quand un zombie tué par le rayon se transforme.
 
-**Test en jeu** : ⏳ à faire. Points à vérifier :
-- le titre de l'option s'affiche ;
-- les tirs touchent (lignes `hit zombie`) et les zombies tués deviennent des squelettes ;
-- aucun plantage en visant des cadavres et d'autres zombies.
+**Test en jeu** (42.22.2, solo, `-debug`, 27/11 de 16 h 57 à 17 h 08, avec le mod Plasma Saber activé aussi) :
+- ✅ le titre de l'option s'affiche : plus d'erreur de formatage ;
+- ✅ aucun plantage : pas de nouveau rapport macOS ni de `hs_err`, sortie normale ;
+- ✅ les tirs touchent : 8 coups enregistrés ;
+  - santé des zombies touchés de 1,58 à 2,90 ;
+  - dégâts par tir de 1,0 à 1,35, et un coup critique à 3,84 ;
+  - il faut donc 2 à 3 tirs au corps pour tuer un zombie ;
+- ✅ 2 zombies tués par le rayon → `skeleton=true` côté code (rendu visuel à confirmer) ;
+- ⏳ aucune désintégration sur 8 tirages (14, 75, 65, 23, 64, 68, 34, 76 pour un seuil de 10). Normal à 10 % : on en attendait 0,8 ;
+- ❌ deux « coups » à 0,05 et 0,06 de dégâts. Ce sont probablement des coups de crosse donnés avec le pistolet quand un zombie est au contact. Ils comptent aujourd'hui comme des tirs du rayon : tirage de désintégration, squelette si le zombie meurt. À exclure dans la version suivante ;
+- un avertissement `skinningData is null` du jeu, une fois, au moment où le modèle squelette remplace l'autre. Sans conséquence.
 
 ## 0.2.0 — 26/11/2026
 
