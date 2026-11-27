@@ -100,6 +100,7 @@ Correction après le test en jeu de la 0.2.2.
     - le second est un tir dans un membre (0,07) : le journal ne montre pas si la santé avait baissé. Les lignes de test de la 0.2.4 l'affichent ;
   - un autre tir à la tête (3,35 sur un zombie à 2,92) ne l'a pas tué non plus : au moins 2 tirs sur 8 ignorés par le jeu. C'est la règle normale : le pistolet M9 du jeu a la même précision de base (`HitChance 50`) ;
   - ⏳ pas encore de désintégration réussie : à tester avec la désintégration à 100 %.
+  - ✅ **la revue apprend la recette** : le testeur l'a lue pendant cette partie. La sauvegarde (`players.db`) contient `RRG_AssembleRayGun` dans la liste des recettes connues du personnage, juste après ses compétences. C'est la seule recette de la liste : elle vient donc de la revue, pas d'un apprentissage automatique (Électricité 8).
 
 ## 0.2.2 — 27/11/2026
 
