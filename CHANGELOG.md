@@ -15,10 +15,14 @@ Lignes de test plus précises après le test en jeu de la 0.2.3. Le comportement
 
 **Tests** :
 - ✅ simulation Lua hors jeu, sans `next()` comme dans le jeu : tir qui porte → désintégré et squelette, tir ignoré → rien, compteur de zombies tués +1 ;
-- ⏳ test en jeu, de préférence dans une nouvelle partie avec la désintégration à 100 % :
-  - les tirs qui portent donnent `disintegrate`, avec l'animation de mort et un cadavre squelette (`disintegrated=true`) ;
-  - les tirs ignorés donnent `disintegrate cancelled` avec la même santé avant et après ;
-  - aucune erreur, aucun plantage.
+- test en jeu (42.22.2, solo, `-debug`, 27/11 de 20 h 49 à 20 h 54, nouvelle partie avec la désintégration à 100 %, « Les armes à feu utilisent une chance de dégâts » sur « Zombies uniquement », Plasma Saber activé aussi) :
+  - ✅ aucune erreur Lua, aucun plantage, retour normal au menu ;
+  - ✅ 2 tirs ignorés par le jeu, bien annulés, avec la même santé avant et après (3,16 → 3,16) ;
+  - ✅ 1 zombie tué par le tir lui-même : squelette (`disintegrated=false`, normal : il était déjà mort au tick) ;
+  - ❌ les 4 tirs suivants n'ont donné **aucune** ligne de décision et aucune désintégration.
+    - Cause : `zombie:isRemoteZombie()` vaut **vrai en solo**. Dans le jeu, il renvoie « le zombie n'a pas de propriétaire réseau » (`NetworkZombieComponent.authOwner == null`), et en solo aucun zombie n'en a.
+    - Le mod croyait donc que chaque zombie était contrôlé par un autre joueur, et laissait la désintégration à cet autre côté, sans rien écrire.
+    - Ce bug existait depuis la 0.2.2 : en solo, aucune désintégration ne pouvait réussir. La simulation hors jeu le reproduit. Corrigé en 0.2.5.
 
 ## 0.2.3 — 27/11/2026
 
