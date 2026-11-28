@@ -2,7 +2,14 @@ VERSION = 1,
 /* Retro Ray Gun : options de partie (page « Retro Ray Gun » dans les réglages de la sauvegarde).
    Lues en Lua par RetroRayGun.sandbox("Nom", défaut) (lua/shared/RetroRayGun/RRG_Effect.lua). */
 
-/* Chance (en %) qu'un tir désintègre le zombie d'un coup, quels que soient les dégâts. */
+/* Un tir qui porte tue le zombie, quelle que soit sa santé et l'endroit touché (bras et jambes compris).
+   Une partie créée avant la 0.2.8 n'a pas cette option dans sa sauvegarde : elle prend la valeur par défaut. */
+option RetroRayGun.OneHitKill {
+    page = RetroRayGun, translation = RetroRayGun_OneHitKill,
+    type = boolean, default = true,
+}
+/* Chance (en %) qu'un tir désintègre le zombie : avec OneHitKill, seulement l'effet visuel de sa mort ;
+   sans, le tir le tue d'un coup, quels que soient les dégâts. */
 option RetroRayGun.DisintegrateChance {
     page = RetroRayGun, translation = RetroRayGun_DisintegrateChance,
     type = integer, min = 0, max = 100, default = 10,

@@ -1,7 +1,7 @@
 name=Retro Ray Gun
 id=RetroRayGun
-description=A 1950s-style ray gun you can build or find. Zombies killed by the ray turn into skeletons, and any shot may disintegrate them outright.
+description=A 1950s-style ray gun you can build or find. One shot that lands kills a zombie (sandbox option), and zombies killed by the ray turn into skeletons.
 poster=poster.png
 icon=icon.png
-modversion=0.2.7
+modversion=0.2.8
 versionMin=42.22

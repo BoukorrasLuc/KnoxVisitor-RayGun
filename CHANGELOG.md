@@ -4,6 +4,34 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.2.8 — 28/11/2026
+
+Demande du joueur : « le pistolet devrait être très puissant : un tir et le zombie est mort ».
+
+- **Un tir tue un zombie** : nouvelle option de partie « Un tir tue un zombie » (`RetroRayGun.OneHitKill`), **activée par défaut**. Un tir qui porte tue le zombie, quelle que soit sa santé et l'endroit touché (tête, corps, bras, jambe). Une partie créée avant cette version reçoit l'option activée.
+  - Pourquoi pas simplement plus de dégâts : un zombie a jusqu'à 3,8 de santé (`IsoZombie.resetForReuse`), et le jeu multiplie les dégâts de toute arme à feu par 0,05 dans un bras ou une jambe (`CombatManager.applyRangeHitLocationDamage`), puis les réduit encore. Un tir dans une jambe ne retirait que 0,01 environ.
+  - Comment : au moment du coup, avant que le jeu retire les dégâts (`IsoGameCharacter.Hit`), le mod met la santé du zombie à 0,0001. Les dégâts du jeu, même minuscules, la font passer à 0 et c'est le jeu qui tue le zombie, par son chemin normal : compté dans les tués du tireur, squelette, et en multijoueur mort décidée par le serveur. Le mod n'appelle jamais `Kill` lui-même.
+  - Si le jeu ignore les dégâts du tir (option du jeu « Chances d'infliger des dégâts »), le zombie garde sa santé : le mod la lui rend à l'image suivante.
+  - Option désactivée : exactement le pistolet de la 0.2.7 (dégâts normaux, désintégration qui tue).
+- **Désintégration** : avec l'option, elle ne tue plus (le tir tue déjà) ; elle choisit seulement l'effet de la mort, éclair et crépitement plus longs, pour 10 % des zombies tués par défaut (option « Chance de désintégration »).
+- **Précision** : `HitChance` 50 → **90**. Avec « Chances d'infliger des dégâts », un tir qui rate son jet de précision ne fait aucun dégât, même s'il touche à l'écran : à 50, un personnage débutant en Visée aurait vu environ un tir sur deux ne rien faire. 90 reste sous le plafond du jeu pour la précision de départ (95) : la distance, la course, le noir ou la panique font encore rater, et la compétence Visée compense. Un pistolet sauvegardé garde sa précision (`HandWeapon.save`) : ceux d'avant la 0.2.8 passent à 90 quand on les prend en main.
+- Textes : infobulles des options « Chance de désintégration » et « Multiplicateur de dégâts » (sans effet contre les zombies avec l'option), infobulle du pistolet, description de `mod.info` et de `workshop.txt` (FR et EN).
+- Journal (`-debug`) : « one-hit kill: health … -> 0.0001 » à chaque tir, « one-hit kill cancelled » quand le jeu ignore un tir, « old ray gun: hit chance set to 90 ».
+- **README** (skill `pz-mod-docs`, mise à jour) : option, mode d'emploi, tableau comparé au M9, « Comment ça marche » avec les preuves, sources du code du jeu, et nouvelle section **Multijoueur** (qui fait quoi, réglages de l'administrateur, comment tester, risques connus, qui étaient dans « Limites connues »).
+
+**Tests** :
+- ✅ `luac -p` sur tous les fichiers Lua ; JSON des traductions valides ;
+- ✅ `dev/test_effect.lua` (Lua 5.5) : 16 cas OK. Nouveaux : un tir tue à 3,8, 3,5, 1,8 et 0,5 de santé, dans un bras ou une jambe, au corps, à la tête, avec des dégâts minuscules (multiplicateur 0,25) ; tir ignoré = santé rendue à l'identique ; deux tirs avant l'image suivante ; santé déjà sous 0,0001 laissée telle quelle ; désintégration seulement visuelle (jamais de `Kill` du mod, zombie compté une fois) ; une autre arme n'est pas touchée ; côté joueur et côté serveur du multijoueur ; option désactivée = les 5 cas de la 0.2.7 ; précision du script = celle du mod. La santé y est un float, comme dans le jeu ; le fichier de la 0.2.7 y échoue ;
+- ✅ `check_readme.py` : 0 erreur ;
+- ⏳ en jeu, à tester :
+  - un seul tir tue, dans un bras, une jambe, au corps et à la tête, sur des zombies « Résistants » (option du jeu « Résistance ») ;
+  - le zombie tué compte une fois dans les zombies tués, son cadavre est un squelette ;
+  - avec « Chances d'infliger des dégâts », un tir raté laisse le zombie vivant, avec sa santé (ligne « one-hit kill cancelled ») ;
+  - « Chance de désintégration » à 100 : l'effet de désintégration à chaque mort ;
+  - option désactivée : 2 à 3 tirs au corps, désintégration qui tue, comme en 0.2.7 ;
+  - une partie d'avant la 0.2.8 : l'option est bien activée, un ancien pistolet passe à la précision 90 ;
+  - le multijoueur, jamais testé (voir la section Multijoueur du README).
+
 ## 0.2.7 — 28/11/2026
 
 Corrections trouvées pendant la refonte du README (skill `pz-mod-docs`) : du butin qui ne sortait jamais, et des textes inexacts.

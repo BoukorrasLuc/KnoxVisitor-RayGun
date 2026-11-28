@@ -3,9 +3,17 @@
 
     Le pistolet reprend les réglages du revolver du jeu (on charge les cellules une par une).
     Dégâts proches du revolver M625, portée plus longue, bien plus discret, jamais d'enrayage.
-    En échange : munitions rares, usure plus rapide. Un zombie tué par le rayon devient squelette,
-    et chaque tir a une petite chance de le désintégrer (voir lua/shared/RetroRayGun/RRG_Effect.lua).
+    En échange : munitions rares, usure plus rapide. Un zombie tué par le rayon devient squelette.
+    Avec l'option de partie « Un tir tue un zombie » (activée par défaut), un tir qui porte tue le
+    zombie ; sinon chaque tir a une petite chance de le désintégrer (lua/shared/RetroRayGun/RRG_Effect.lua).
     Les dégâts, la rareté et la chance de désintégration se règlent dans les options de partie.
+
+    HitChance 90 (les pistolets du jeu : 50) : un tir qui rate son jet de précision ne fait aucun dégât
+    avec l'option du jeu « Chances d'infliger des dégâts » (CombatManager.getHitData), même quand il
+    touche à l'écran. Pour qu'« un tir, un mort » soit vrai, le rayon ne doit presque jamais rater.
+    90 reste sous le plafond du jeu pour la précision de départ (95, CombatConfigKey
+    MAXIMUM_START_TO_HIT_CHANCE) : la distance, la course, le noir ou la panique peuvent encore faire
+    rater un tir, et la compétence Visée rattrape ces malus (AimingPerkHitChanceModifier).
 
     Son modèle 3D (en main et posé au sol) est défini dans RRG_Models.txt (WeaponSprite).
     KnockdownMod, MultipleHitConditionAffected et ToHitModifier ne sont pas mis : le jeu les lit mais
@@ -47,7 +55,7 @@ module RetroRayGun
         EjectAmmoStopSound = RRG_HatchClose,
         EquipSound = RRG_PowerUp,
         HaveChamber = false,
-        HitChance = 50,
+        HitChance = 90,
         HitSound = BulletImpact,
         ImpactSound = null,
         InsertAmmoSound = RRG_CellIn,

@@ -2,9 +2,9 @@
 
 ![Retro Ray Gun : un pistolet à rayons rouge et chromé devant une planète rouge](docs/images/affiche.png)
 
-Un pistolet à rayons des années 50, à trouver ou à fabriquer. Un zombie tué par le rayon tombe en squelette, et chaque tir qui le blesse a une petite chance de le désintégrer d'un coup. Il se recharge avec des cellules d'énergie, fabriquées avec la charge d'une pile ou d'une batterie de voiture.
+Un pistolet à rayons des années 50, à trouver ou à fabriquer. **Un tir qui porte tue le zombie**, même dans un bras ou une jambe (option de partie, activée par défaut), et le zombie tué par le rayon tombe en squelette ; certains se désintègrent. Il se recharge avec des cellules d'énergie, fabriquées avec la charge d'une pile ou d'une batterie de voiture.
 
-Version **0.2.7** · jeu 42.22 et plus (testé en 42.22.2) · solo (multijoueur : non testé).
+Version **0.2.8** · jeu 42.22 et plus (testé en 42.22.2) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
 Identifiants : Mod ID `RetroRayGun` · Workshop ID : pas encore publié.
 L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -12,7 +12,7 @@ L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md)
 
 | | Objet | Ce que c'est |
 |---|---|---|
-| <img src="docs/images/icone_pistolet.png" width="64" alt="Icône du pistolet à rayons"> | **Pistolet à rayons rétro** (`RetroRayGun.RayGun`) | L'arme. 8 cellules, ne s'enraye jamais, plus discrète qu'une arme à feu. |
+| <img src="docs/images/icone_pistolet.png" width="64" alt="Icône du pistolet à rayons"> | **Pistolet à rayons rétro** (`RetroRayGun.RayGun`) | L'arme. Un tir qui porte tue un zombie (option). 8 cellules, ne s'enraye jamais, plus discrète qu'une arme à feu. |
 | <img src="docs/images/icone_cellule.png" width="64" alt="Icône de la cellule d'énergie"> | **Cellule d'énergie** (`RetroRayGun.EnergyCell`) | La munition. |
 | <img src="docs/images/icone_boite.png" width="64" alt="Icône de la boîte de cellules"> | **Boîte de cellules d'énergie** (`RetroRayGun.EnergyCellBox`) | 16 cellules. Double-clic pour l'ouvrir. |
 | <img src="docs/images/icone_revue.png" width="64" alt="Icône de la revue"> | **Récits palpitants du pistolet à rayons, vol. 1** (`RetroRayGun.RayGunMagazine`) | Revue pulp : la lire apprend à assembler le pistolet. |
@@ -164,22 +164,26 @@ Les recettes de cellules et de la boîte sont connues dès le départ.
 ### Se servir du pistolet
 
 1. **Charger** : touche « Recharger l'arme », avec des cellules d'énergie dans l'inventaire. Le pistolet prend **8 cellules**, une par une, comme un revolver. Une boîte s'ouvre par double-clic et donne 16 cellules.
-2. **Tirer** : on vise et on tire comme avec une arme à feu. Un éclair vert illumine les alentours à chaque tir. À vide, le pistolet grésille.
+2. **Tirer** : on vise et on tire comme avec une arme à feu. Un éclair vert illumine les alentours à chaque tir. À vide, le pistolet grésille. Le pistolet est précis : il rate rarement (précision de base 90, contre 50 pour les pistolets du jeu).
 3. **Les zombies** :
+   - **un tir qui porte tue le zombie**, quelle que soit sa santé et l'endroit touché : tête, corps, bras ou jambe. C'est l'option « Un tir tue un zombie », activée par défaut ;
    - un zombie tué par le rayon tombe en **squelette**, avec un crépitement et un éclair vert. Son cadavre reste un squelette ;
-   - chaque tir qui **blesse** un zombie a **10 %** de chance (réglable) de le **désintégrer** : il tombe d'un coup en squelette ;
+   - **10 %** (réglable) des zombies tués par le rayon se **désintègrent** : l'éclair et le crépitement durent plus longtemps ;
    - un zombie touché par le rayon puis achevé avec une autre arme laisse un cadavre normal.
+
+   Option « Un tir tue un zombie » désactivée : le pistolet fait ses dégâts normaux (2 à 3 tirs au corps), et chaque tir qui **blesse** un zombie a 10 % de chance de le désintégrer : il tombe d'un coup en squelette. C'est le pistolet d'avant la 0.2.8.
 4. **Réparer** : clic droit sur le pistolet abîmé, « Réparer », avec **3 Pièces électroniques** ou un autre pistolet à rayons. Il faut **Électricité 4** (⏳ pas testé en jeu).
 
-Avec l'option du jeu « **Chances d'infliger des dégâts** » (réglée sur « Zombies uniquement » dans les préréglages du jeu), un tir qui rate son jet de précision touche quand même à l'écran mais ne fait aucun dégât. Ce tir-là ne désintègre jamais. C'est la règle de toutes les armes à feu du jeu.
+Avec l'option du jeu « **Chances d'infliger des dégâts** » (réglée sur « Zombies uniquement » dans les préréglages du jeu), un tir qui rate son jet de précision touche quand même à l'écran mais ne fait aucun dégât. Ce tir-là ne tue pas et ne désintègre jamais : le zombie garde toute sa santé. C'est la règle de toutes les armes à feu du jeu. Avec sa précision de 90, le pistolet à rayons rate rarement ce jet, sauf de loin, en courant, dans le noir ou paniqué.
 
 ### Le pistolet comparé au Pistolet M9 du jeu
 
 | | Pistolet à rayons | Pistolet M9 |
 |---|---|---|
-| Dégâts | 0,9 à 1,4 : environ 45 % de plus | 0,6 à 1,0 |
-| Tête / bras ou jambe | ×3 / ×0,05 (règle de toutes les armes à feu) | pareil |
-| Précision de base | 50 | 50 |
+| Un tir qui porte | **tue le zombie**, où qu'il touche (option, activée par défaut) | blesse |
+| Dégâts | 0,9 à 1,4 : environ 45 % de plus (comptent seulement si l'option est désactivée, ou contre un joueur) | 0,6 à 1,0 |
+| Tête / bras ou jambe | ×3 / ×0,05 (règle de toutes les armes à feu ; sans effet sur un zombie avec l'option) | pareil |
+| Précision de base | **90** | 50 |
 | Portée | 16 | 15 |
 | Munitions | 8 cellules, chargées une par une | 15 balles, chargeur |
 | Bruit pour les zombies | entendu à 50 cases | 100 cases |
@@ -187,7 +191,7 @@ Avec l'option du jeu « **Chances d'infliger des dégâts** » (réglée sur « 
 | Usure | 1 chance sur 80 par tir : s'use environ 2,5 fois plus vite | 1 sur 200 |
 | Poids | 1,6 | 1,5 |
 
-En pratique : 2 à 3 tirs au corps pour tuer un zombie, souvent un seul à la tête.
+En pratique : un tir, un zombie mort. Option désactivée : 2 à 3 tirs au corps, souvent un seul à la tête ; dans un bras ou une jambe, un tir ne fait presque rien. Un zombie a au plus 3,8 de santé (option du jeu « Résistance » : « Résistants » 3,5 à 3,8 ; « Normaux » 1,8 à 2,1 ; « Fragiles » 0,5 à 0,8 ; « Aléatoire » 0,5 à 3,8).
 
 ### Options de partie
 
@@ -195,23 +199,32 @@ Page **Retro Ray Gun** des options de la partie (le jeu affiche aussi le minimum
 
 | Option | Par défaut | Min | Max | Effet |
 |---|---|---|---|---|
-| Chance de désintégration (%) | 10 | 0 | 100 | Chance qu'un tir qui blesse un zombie le désintègre |
-| Multiplicateur de dégâts du pistolet à rayons | 1,0 | 0,25 | 3,0 | Multiplie les dégâts. Un pistolet déjà existant est mis à jour quand on le prend en main. |
+| Un tir tue un zombie | activée | — | — | Un tir qui porte tue le zombie, quelle que soit sa santé, même dans un bras ou une jambe. Désactivée : dégâts normaux. Une partie créée avant la 0.2.8 la reçoit activée (⏳ pas testé en jeu). |
+| Chance de désintégration (%) | 10 | 0 | 100 | Avec « Un tir tue un zombie » : part des zombies tués par le rayon qui tombent avec l'effet de désintégration. Sans : chance qu'un tir qui blesse un zombie le désintègre (le tue d'un coup). |
+| Multiplicateur de dégâts du pistolet à rayons | 1,0 | 0,25 | 3,0 | Multiplie les dégâts. Un pistolet déjà existant est mis à jour quand on le prend en main. Avec « Un tir tue un zombie », ne change rien contre les zombies. |
 | Multiplicateur de butin du pistolet à rayons | 1,0 | 0 | 5,0 | Multiplie la fréquence du pistolet, des cellules, de la boîte et de la revue. 0 = jamais (⏳ pas testé en jeu). |
 
 ## Comment ça marche
 
-En une phrase : le mod écoute chaque coup du pistolet, marque le zombie touché, et le change en squelette au moment de sa mort ; la désintégration attend l'image suivante pour vérifier que le tir a vraiment blessé le zombie, puis le tue.
+En une phrase : le mod écoute chaque coup du pistolet, descend la santé du zombie touché à presque rien juste avant que le jeu retire les dégâts (le jeu le tue alors lui-même), rend sa santé au zombie si le jeu a ignoré le tir, et change le zombie en squelette au moment de sa mort.
 
 - **Munition déclarée avant les scripts.** `media/registries.lua` enregistre `retroraygun:energy_cell` avec `AmmoType.register`, comme le demande la B42 depuis la 42.13 (vérifié : `ModRegistries.init`, 42.22.2).
 - **Squelette à la mort, jamais vivant.** Chaque coup du pistolet marque le zombie. À `OnZombieDead`, le mod libère la cible de visée (`releaseBallisticsTarget`) et appelle `setSkeleton(true)` ; le cadavre, créé ensuite, copie et sauvegarde cet état (vérifié : `IsoZombie.onKilled`, `IsoDeadBody`, 42.22.2). Pas de squelette vivant : quand on vise, le moteur suit 35 os par zombie alors que le modèle squelette en a 45, et viser un squelette vivant faisait planter le jeu (❌ en 0.1.0, corrigé en 0.2.0 ; vérifié : `libPZBullet`, `MaleBody.x`, `Male_Skeleton.x`).
-- **Désintégration.**
+- **Un tir tue un zombie** (option, depuis la 0.2.8).
+  1. Monter les dégâts ne suffirait pas. Un zombie a jusqu'à 3,8 de santé (vérifié : `IsoZombie.resetForReuse`, 42.22.2). Le jeu multiplie les dégâts d'une arme à feu par 0,05 dans un bras ou une jambe (`CombatManager.applyRangeHitLocationDamage`, `CombatConfigKey`), puis les réduit encore, jusqu'à environ ×0,2 (`IsoGameCharacter.processHitDamage`, `CombatManager.applyGlobalDamageReductionMultipliers`). Un tir de 1,4 dans une jambe retire donc à peine 0,014.
+  2. `OnWeaponHitCharacter` arrive avant que le jeu retire les dégâts (vérifié : `IsoGameCharacter.Hit`, puis `processHitDamage` et `hitConsequences`). Le mod y note la santé du zombie et la met à 0,0001 (`setHealth`). Le jeu retire ensuite ses dégâts, même minuscules, de la santé, la ramène à 0 et tue le zombie lui-même : il le compte dans les zombies tués du tireur, déclenche `OnZombieDead` (donc le squelette), et en multijoueur c'est le serveur qui tue (vérifié : `IsoGameCharacter.applyDamage`, `IsoGameCharacter.hitConsequences`). Le jeu ne lit pas la santé du zombie entre l'événement et ce calcul. Le mod n'appelle jamais `Kill` lui-même : pas de double mort.
+  3. À l'image suivante (`OnTick`), si le zombie est encore vivant avec la santé laissée par le mod, le jeu a ignoré le tir (option « Chances d'infliger des dégâts », zombie invulnérable : vérifié : `CombatManager.getHitData`, `CombatManager.applyDamage`). Le mod lui rend la santé notée. La santé est un nombre à virgule du jeu (float) : 0,0001 revient en Lua comme 0,0000999…, d'où une petite marge dans la comparaison.
+  4. Deux tirs avant l'image suivante : la santé notée reste celle d'avant le premier.
+  5. Désintégration : le même tirage qu'avant, mais il ne fait plus que choisir l'effet visuel de la mort (éclair et crépitement plus longs). Il est refait à chaque tir. Un tir ignoré efface son résultat, là où le jeu décide de la mort (solo, serveur).
+  6. Banc d'essai : `dev/test_effect.lua` (santé 0,5 à 3,8, bras ou jambe, corps, tête, dégâts minuscules, tirs ignorés, deux tirs, autre arme, côté joueur et côté serveur du multijoueur, option désactivée). ⏳ pas encore testé en jeu.
+- **Précision.** La précision de départ du pistolet est 90 (script `HitChance`), sous le plafond du jeu de 95 ; s'y ajoutent la compétence Visée (+4 par niveau) et les malus de distance, de mouvement, de lumière et de panique (vérifié : `CombatManager.calculateHitChanceData`, `CombatConfigKey.MAXIMUM_START_TO_HIT_CHANCE`). Un pistolet sauvegardé garde sa propre précision (vérifié : `HandWeapon.save`, `HandWeapon.load`) : ceux d'avant la 0.2.8 ont encore 50, et le mod les passe à 90 quand on les prend en main (`OnEquipPrimary`).
+- **Désintégration, option « Un tir tue un zombie » désactivée** (comme avant la 0.2.8).
   1. `OnWeaponHitCharacter` arrive avant que le jeu retire les dégâts (vérifié : `IsoGameCharacter.Hit`, 42.22.2). Le mod y fait le tirage et note la santé du zombie.
   2. À l'image suivante (`OnTick`) : si la santé a baissé, le tir a porté, et le mod appelle `zombie:Kill(arme, tireur)` puis ajoute le zombie au compteur du tireur (`Kill` ne le fait pas, vérifié : `IsoGameCharacter.Kill`). Si la santé n'a pas bougé, le jeu a ignoré le tir (vérifié : `CombatManager.getHitData`) : rien ne se passe.
   3. Seul le côté qui contrôle le zombie le tue : `zombie:isLocal()`, toujours vrai en solo. `isRemoteZombie()` ne convient pas : il vaut vrai en solo, faute de propriétaire réseau (❌ en 0.2.4, corrigé en 0.2.5 ; vérifié : `NetworkZombieComponent.isRemote`, `NetworkComponent.isLocal`).
   4. Le Lua du jeu (Kahlua) n'a pas `next()` : le mod compte lui-même les zombies en attente (❌ en 0.2.2, corrigé en 0.2.3).
 - **Éclairs verts.** Une lumière `IsoLightSource` ajoutée avec `getCell():addLamppost()` puis retirée après 140 ms (tir), 220 ms (mort) ou 380 ms (désintégration). Le pistolet n'a pas de flamme de tir (pas de `MuzzleFlashModelKey`), mais le jeu ajoute toujours sa propre lumière de tir : l'éclair vert s'y ajoute (vérifié : `EffectsManager.startMuzzleFlash`).
-- **Multiplicateur de dégâts.** Au démarrage, le mod change les dégâts du script de l'arme (`DoParam`). Un pistolet déjà sauvegardé garde ses propres dégâts (vérifié : `HandWeapon.save`) : le mod les met à jour quand on le prend en main (`OnEquipPrimary`). ✅ testé en 0.2.6.
+- **Multiplicateur de dégâts.** Au démarrage, le mod change les dégâts du script de l'arme (`DoParam`). Un pistolet déjà sauvegardé garde ses propres dégâts (vérifié : `HandWeapon.save`) : le mod les met à jour quand on le prend en main (`OnEquipPrimary`). ✅ testé en 0.2.6. Avec « Un tir tue un zombie », il ne compte plus contre les zombies.
 - **Butin.** Les objets sont ajoutés aux listes `ProceduralDistributions` à `OnPreDistributionMerge`. Quand les options de la sauvegarde sont connues (`OnInitGlobalModData`), le mod remet ses lignes avec le bon multiplicateur et relance `ItemPickerJava.Parse()` (vérifié : ordre de `IsoWorld.init`).
   - Une liste ne sert que si une pièce de la carte la tire (`Distributions.lua`). `LaboratoryLockers`, utilisée jusqu'en 0.2.6, n'est tirée par aucune pièce en 42.22.2 : les laboratoires ne donnaient rien. Depuis la 0.2.7, le mod utilise `TestingLab`, la liste des pièces `laboratory` (❌ en 0.2.6, corrigé en 0.2.7 ; vérifié : `Distributions.lua`, jar, `pz_where.py`).
   - La revue était dans `BookstoreMisc`, qui passe après onze listes obligatoires des librairies : 0 % sur les trois premières étagères. Depuis la 0.2.7, elle est sur l'étagère de science-fiction (`BookstoreFantasySciFi`, une par pièce de librairie), avec le poids des magasins de BD (2).
@@ -222,20 +235,50 @@ En une phrase : le mod écoute chaque coup du pistolet, marque le zombie touché
 
 ## Compatibilité
 
-- **Multijoueur** : non testé. L'effet du rayon (`shared/`) tourne sur le serveur et chez chaque joueur, les éclairs et le son de désintégration chez les joueurs seulement (`client/`), le butin sur le serveur (`server/`). Serveur : `Mods=RetroRayGun` dans le `.ini`. Voir les risques dans « Limites connues ».
+- **Multijoueur** : prévu, jamais testé : voir [Multijoueur](#multijoueur). Serveur : `Mods=RetroRayGun` dans le `.ini`.
+- **Partie d'avant la 0.2.8** : elle reçoit l'option « Un tir tue un zombie » activée (le jeu donne leur valeur par défaut aux options absentes de la sauvegarde, ⏳ pas testé), et ses pistolets passent à la précision 90 quand on les prend en main.
 - **Partie existante** : le mod peut être ajouté en cours de partie. Les recettes sont disponibles tout de suite ; le butin n'apparaît que dans les conteneurs pas encore générés (⏳ pas testé).
 - **Retirer le mod** : les objets du mod disparaissent de la partie ; les cadavres squelettes restent des squelettes, car c'est un état du jeu de base (⏳ pas testé). Faire une copie de la sauvegarde avant.
 - **Ce que le mod change dans le jeu de base** : aucun fichier du jeu n'est remplacé et aucune fonction du jeu n'est modifiée. Le mod ajoute des lignes aux listes de butin et écoute des événements. Ses fichiers de traduction portent les mêmes noms que ceux du jeu, mais le jeu les fusionne : le journal les signale comme « overrides » sans conséquence (vérifié : `Translator.loadFiles` → `tryFillMapFromMods`, 42.22.2).
 - **Autres mods** : testé en même temps que le mod Plasma Saber, sans conflit. Tous les noms sont préfixés (`RetroRayGun.`, `RRG_`, `retroraygun:`).
 
+## Multijoueur
+
+**État : jamais testé à plusieurs** (⏳, version 0.2.8). Le mod est écrit pour marcher sur un serveur dédié comme dans une partie hébergée, mais rien n'a encore été vérifié en jeu à plusieurs. Les risques connus sont listés plus bas.
+
+Pour les joueurs, rien ne change : tout le monde doit avoir le mod, à la même version (`modversion` dans `mod.info`).
+
+| Quoi | Qui l'exécute | Ce qui se passe à plusieurs |
+|---|---|---|
+| Un tir tue un zombie (santé à 0,0001 au coup, rendue si le tir est ignoré) | le serveur et chaque joueur (`shared/`) : l'événement de coup arrive chez le tireur, sur le serveur et chez les joueurs proches | le serveur applique les dégâts et tue le zombie (`die()`), puis envoie sa mort aux joueurs. Chez un joueur, le jeu ignore les dégâts d'un zombie qu'il ne contrôle pas : le mod lui rend sa santé à l'image suivante, et la mort du serveur le tue quand même (vérifié : `IsoGameCharacter.hitConsequences`, `IsoZombie.hitConsequences`, `DeadCharacterPacket.processClient`, `IsoGameCharacter.dieNetwork`). ⏳ |
+| Squelette à la mort | le serveur et chaque joueur (`OnZombieDead`) | le serveur pose l'état squelette, qui fait partie des variables du zombie envoyées aux joueurs (vérifié : `NetworkZombieVariables`). ⏳ |
+| Tirage de la désintégration | le serveur et chaque joueur | même résultat partout : il est calculé à partir du numéro réseau du zombie et des dégâts du coup, pas au hasard |
+| Éclair vert et crépitement de la mort, éclair du tir | chaque joueur (`client/`), pour lui | lumières locales (`IsoLightSource`) ; le son de la mort passe par `getEmitter():playSound`, que le jeu relaie aux voisins : il pourrait être entendu deux fois ⏳ |
+| Désintégration, option « Un tir tue un zombie » **désactivée** | le côté qui contrôle le zombie (`isLocal()`) | ⚠️ risque : voir plus bas |
+| Butin | le serveur (`server/`, sous `if not isClient()`) | les meubles se remplissent sur le serveur |
+| Multiplicateur de dégâts, précision des anciens pistolets | à la prise en main (`OnEquipPrimary`) | ⏳ le serveur calcule les dégâts depuis la 42.22 : un pistolet sauvegardé pourrait y garder ses anciennes valeurs |
+
+**Pour l'administrateur du serveur** :
+- `Mods=RetroRayGun` dans `Zomboid/Server/<nom du serveur>.ini` (et `WorkshopItems=` une fois le mod publié) ;
+- les options de partie sont dans `Zomboid/Server/<nom du serveur>_SandboxVars.lua`, table `RetroRayGun` (`OneHitKill = true`, `DisintegrateChance = 10`, `DamageMultiplier = 1.0`, `LootMultiplier = 1.0`), ou dans les options de partie à la création du serveur ;
+- anti-triche : rien à régler (le mod ne déplace pas les joueurs et ne change pas leur vitesse).
+
+**Risques connus** (lus dans le code du jeu, ⏳ à vérifier à plusieurs) :
+- option « Un tir tue un zombie » **désactivée** : la désintégration appelle `Kill` du côté qui contrôle le zombie. Sur le serveur, `isLocal()` vaut aussi vrai pour un zombie contrôlé par un joueur (`NetworkZombieManager.moveZombie`) : le serveur et le joueur pourraient tous deux appeler `Kill`, et compter le zombie deux fois. Or le jeu ne tue jamais un zombie côté joueur en multijoueur (`die()` sur le serveur, vérifié : `IsoGameCharacter.hitConsequences`). Piste : ne désintégrer que sur le serveur. Avec l'option activée (par défaut), ce chemin ne sert plus ;
+- un joueur qui contrôle le zombie retire lui aussi les dégâts de sa copie (sans la tuer). Si le serveur ignorait ce tir alors que ce joueur l'applique, sa copie resterait à 0 de santé, vivante, jusqu'à ce que le serveur la corrige ;
+- les autres joueurs ne voient probablement pas l'éclair vert du tir ;
+- un pistolet sauvegardé avant la 0.2.8 : sa nouvelle précision et le multiplicateur de dégâts sont posés à la prise en main, peut-être seulement chez le joueur.
+
+**Tester à plusieurs** :
+1. Menu principal > **Héberger** (un vrai serveur, mais l'hôte est administrateur et l'anti-triche est coupé), avec le mod coché ; lancer le jeu en `-debug` pour avoir les lignes `[RetroRayGun]`.
+2. Un deuxième ordinateur rejoint la partie, avec le même mod copié dans son `Zomboid/mods/`.
+3. À vérifier, pour chacun des deux joueurs : un tir dans un bras, une jambe, la tête tue le zombie ; le cadavre est un squelette chez les deux ; le zombie compte une seule fois dans les tués du tireur ; avec « Chance de désintégration » à 100, l'effet se voit chez les deux ; avec « Chances d'infliger des dégâts », un tir raté laisse le zombie vivant chez les deux ; option désactivée : la désintégration ne compte pas le zombie deux fois.
+4. Lire `~/Zomboid/console.txt` sur chaque ordinateur.
+
 ## Limites connues
 
-- **Multijoueur : jamais testé.** Le code du jeu laisse prévoir ces problèmes (⏳) :
-  - sur le serveur, `isLocal()` vaut aussi vrai pour un zombie possédé par un joueur (`NetworkZombieManager.moveZombie`) : le serveur et le joueur pourraient tous deux appeler `Kill`, et compter le zombie deux fois ;
-  - le jeu ne tue jamais un zombie côté joueur en multijoueur (`die()` sur le serveur, vérifié : `IsoGameCharacter.hitConsequences`). Piste : ne désintégrer que sur le serveur ;
-  - les autres joueurs ne voient probablement pas l'éclair vert du tir.
 - Un zombie touché par le rayon qui meurt ensuite sans nouveau coup d'arme (feu, chute…) devient quand même squelette (⏳).
-- Pas encore testé en jeu : les recettes d'assemblage et de cellules, la réparation, le rangement dans une boîte, le multiplicateur de butin, l'apprentissage à Électricité 8 et par recherche, le butin des laboratoires et des librairies (0.2.7), « Relire » sur la revue (0.2.7).
+- Pas encore testé en jeu : « Un tir tue un zombie » et la précision 90 (0.2.8), les recettes d'assemblage et de cellules, la réparation, le rangement dans une boîte, le multiplicateur de butin, l'apprentissage à Électricité 8 et par recherche, le butin des laboratoires et des librairies (0.2.7), « Relire » sur la revue (0.2.7).
 
 ## Langues
 
@@ -247,13 +290,14 @@ En une phrase : le mod écoute chaque coup du pistolet, marque le zombie touché
 ## Questions fréquentes
 
 - **Je ne trouve jamais le pistolet.** Il est rare : voir « Où le trouver ». Le plus simple est souvent de le fabriquer. L'option « Multiplicateur de butin du pistolet à rayons » le rend plus fréquent (dans une nouvelle partie, ou pour les conteneurs pas encore générés).
-- **Mes tirs touchent mais le zombie ne bronche pas.** C'est l'option du jeu « Chances d'infliger des dégâts » : un tir qui rate son jet de précision touche à l'écran sans faire de dégâts. C'est la même chose pour toutes les armes à feu du jeu.
-- **Je n'ai jamais vu de désintégration.** Elle n'arrive que sur un tir qui blesse sans tuer, avec 10 % de chance par défaut. Pour la voir, mettre « Chance de désintégration (%) » à 100 et « Multiplicateur de dégâts du pistolet à rayons » à 0,25 dans une nouvelle partie.
+- **Mes tirs touchent mais le zombie ne bronche pas.** C'est l'option du jeu « Chances d'infliger des dégâts » : un tir qui rate son jet de précision touche à l'écran sans faire de dégâts, et ce tir-là ne tue pas. C'est la même chose pour toutes les armes à feu du jeu. Avec sa précision de 90, le pistolet à rayons rate rarement, sauf de loin, en courant, dans le noir ou paniqué.
+- **Le pistolet est trop fort.** Désactiver « Un tir tue un zombie » dans les options de partie : il fait alors ses dégâts normaux (2 à 3 tirs au corps).
+- **Je n'ai jamais vu de désintégration.** Par défaut, 1 zombie sur 10 tué par le rayon tombe avec l'effet de désintégration (éclair et crépitement plus longs). Pour la voir à coup sûr, mettre « Chance de désintégration (%) » à 100 dans une nouvelle partie.
 - **Puis-je retirer le mod ?** Oui, mais ses objets disparaissent de la partie. Faire une copie de la sauvegarde avant.
 
 ## Signaler un bug
 
-Donner la version du jeu, la version du mod (`modversion` dans `mod.info`), la liste des mods actifs, et les lignes autour de l'erreur dans `~/Zomboid/console.txt`. Essayer d'abord avec ce mod seul. Le mod y écrit ses propres lignes `[RetroRayGun]` : deux au chargement du butin, et, avec le jeu lancé en `-debug`, une par coup du pistolet.
+Donner la version du jeu, la version du mod (`modversion` dans `mod.info`), la liste des mods actifs, et les lignes autour de l'erreur dans `~/Zomboid/console.txt`. Essayer d'abord avec ce mod seul. Le mod y écrit ses propres lignes `[RetroRayGun]` : deux au chargement du butin, et, avec le jeu lancé en `-debug`, deux par coup du pistolet (« hit zombie… » puis « one-hit kill: health … -> 0.0001 »), et « one-hit kill cancelled » quand le jeu a ignoré le tir.
 
 **Astuce pour le mode debug.** Avec `-debug`, Ctrl+A et Ctrl+D sont des raccourcis cachés du jeu : apparition d'un taureau (plante en solo) et mort instantanée. Si Ctrl sert à viser, visez au clic droit.
 
@@ -264,7 +308,7 @@ Donner la version du jeu, la version du mod (`modversion` dans `mod.info`), la l
 | `mod/` | le mod, au format d'un élément du Workshop (`workshop.txt`, `preview.png`, `Contents/mods/RetroRayGun/42/...`) |
 | `mod/.../42/media/registries.lua` | déclare la munition `retroraygun:energy_cell` |
 | `mod/.../42/media/scripts/RetroRayGun/` | objets, recettes, réparation, sons, modèles |
-| `mod/.../42/media/lua/shared/RetroRayGun/RRG_Effect.lua` | effet du rayon (squelette, désintégration) et multiplicateur de dégâts |
+| `mod/.../42/media/lua/shared/RetroRayGun/RRG_Effect.lua` | effet du rayon (un tir tue, squelette, désintégration), précision des anciens pistolets et multiplicateur de dégâts |
 | `mod/.../42/media/lua/client/RetroRayGun/RRG_ClientFX.lua` | éclairs verts et son de désintégration |
 | `mod/.../42/media/lua/server/RetroRayGun/RRG_Loot.lua` | butin |
 | `mod/.../42/media/sandbox-options.txt` | options de partie |
@@ -276,7 +320,7 @@ Donner la version du jeu, la version du mod (`modversion` dans `mod.info`), la l
 | `docs/images/` | images de ce README |
 | `reports/`, `research_notes/` | recherche sur la création de mods B42, avec ses sources web |
 
-Les scripts Python n'utilisent que Python standard (`python3 -I -B`). Le test Lua demande un interpréteur Lua 5.1 ou plus récent (`brew install lua`).
+Les scripts Python n'utilisent que Python standard (`python3 -I -B`). Le test Lua demande un interpréteur Lua 5.3 ou plus récent (`brew install lua`), pour imiter la santé en nombre à virgule du jeu (`string.pack`).
 
 **Installation pour le développement.** Le jeu lit le mod dans `~/Zomboid/Workshop/RetroRayGun`, un lien symbolique vers `mod/` :
 
@@ -360,12 +404,17 @@ Fichiers lus : scripts vanilla (`media/scripts/generated/`), Lua vanilla (`media
 | Comportement | Vérifié dans |
 |---|---|
 | Viser un squelette vivant fait planter le jeu : le modèle squelette a 45 os, le moteur en suit 35 | `libPZBullet` (`PZBallisticsTarget::updateSkeletonBoneTransforms`), `models_X/Skinned/Male_Skeleton.x` |
-| `OnWeaponHitCharacter` se déclenche avant le calcul des dégâts | `IsoGameCharacter.Hit` |
-| Les dégâts sont encore réduits, puis retirés de la santé pendant le coup | `IsoGameCharacter.hitConsequences`, `CombatManager.applyGlobalDamageReductionMultipliers`, `CombatManager.applyDamage`, `IsoGameCharacter.applyDamage` |
-| Un coup mortel compte le zombie tué, puis appelle `Kill`. `OnZombieDead` arrive avant la création du cadavre. | `IsoGameCharacter.hitConsequences`, `IsoGameCharacter.Kill`, `IsoZombie.onKilled` |
+| `OnWeaponHitCharacter` se déclenche avant le calcul des dégâts (`processHitDamage`, qui ne lit pas la santé, puis `hitConsequences`) | `IsoGameCharacter.Hit`, `IsoZombie.Hit`, `IsoGameCharacter.processHitDamage` |
+| Les dégâts sont encore réduits, puis retirés de la santé pendant le coup ; une santé qui passe sous 0 est ramenée à 0 ; un zombie invulnérable ne perd rien | `IsoGameCharacter.hitConsequences`, `CombatManager.applyGlobalDamageReductionMultipliers`, `CombatManager.applyDamage`, `IsoGameCharacter.applyDamage` |
+| Santé d'un zombie : « Résistants » 3,5 à 3,8, « Normaux » 1,8 à 2,1, « Fragiles » 0,5 à 0,8, « Aléatoire » 0,5 à 3,8 | `IsoZombie.resetForReuse` |
+| La santé se change depuis le Lua (`setHealth`, `getHealth`) ; un personnage est mort quand sa santé est à 0 ou moins | `IsoGameCharacter.setHealth`, `IsoGameCharacter.isDead` ; Umbrella (`IsoGameCharacter.lua`) |
+| Un coup mortel compte le zombie tué, puis le tue : `Kill` en solo, `die()` sur un serveur, rien chez un joueur en multijoueur. `OnZombieDead` arrive avant la création du cadavre. | `IsoGameCharacter.hitConsequences`, `IsoGameCharacter.Kill`, `IsoZombie.onKilled` |
+| En multijoueur, chez un joueur, les dégâts d'un zombie qu'il ne contrôle pas sont ignorés ; la mort envoyée par le serveur tue le zombie quelle que soit sa santé | `IsoZombie.hitConsequences`, `DeadCharacterPacket.processClient`, `IsoGameCharacter.dieNetwork` |
+| L'état squelette fait partie des variables d'un zombie envoyées aux joueurs | `NetworkZombieVariables` |
+| Précision : `HitChance` du script plafonné à 95 au départ, + Visée × `AimingPerkHitChanceModifier`, puis malus ; la précision d'un pistolet est sauvegardée avec lui | `CombatManager.calculateHitChanceData`, `CombatConfigKey` (`MAXIMUM_START_TO_HIT_CHANCE`), `HandWeapon.save`, `HandWeapon.load` |
 | Le cadavre copie l'état squelette du zombie et le sauvegarde | `IsoDeadBody` (constructeur, `save`, `load`) |
 | Dégâts ×3 à la tête, ×0,05 dans un bras ou une jambe, pour toute arme à feu | `CombatManager.applyRangeHitLocationDamage`, `CombatConfigKey` |
-| Tirs « ignorés » avec l'option « Chances d'infliger des dégâts » (« Zombies uniquement » ou « Toutes les cibles ») | `CombatManager.getHitData` |
+| Tirs « ignorés » avec l'option « Chances d'infliger des dégâts » (« Zombies uniquement » ou « Toutes les cibles ») : ils ne tuent pas | `CombatManager.getHitData`, `IsoGameCharacter.hitConsequences` |
 | Une poussée utilise l'arme « mains nues » | `SwipeStatePlayer.doAttack` |
 | L'événement de coup part aussi quand un coup arrive par le réseau (multijoueur pas encore testé) | `IsoGameCharacter.Hit`, `zombie/network/fields/hit/Hit.process` |
 | `isRemoteZombie()` vaut vrai quand le zombie n'a pas de propriétaire réseau, donc en solo ; `isLocal()` est la bonne fonction en solo. En multijoueur, le serveur reçoit aussi le propriétaire du zombie, donc `isLocal()` y vaut vrai (⏳ voir « Limites connues ») | `IsoZombie.isRemoteZombie`, `NetworkZombieComponent.isRemote`, `NetworkComponent.isLocal`, `NetworkZombieManager.moveZombie` |
@@ -382,7 +431,7 @@ Fichiers lus : scripts vanilla (`media/scripts/generated/`), Lua vanilla (`media
 | Relire le butin après un changement d'option | `ItemPickerJava.Parse` |
 | Éclairs de lumière | `IsoLightSource`, `IsoCell.addLamppost`, `IsoCell.removeLamppost` |
 | `OnWeaponSwingHitPoint` part à chaque attaque | `CombatManager.attackCollisionCheck` |
-| Précision de base des pistolets (`HitChance 50`), dégâts des armes (revolver de patrouille, modèle M625 : 0,95 à 1,4) | `media/scripts/generated/items/weapon.txt`, `models_weapons.txt` |
+| Précision de base des pistolets du jeu (`HitChance 50`, le pistolet à rayons : 90), dégâts des armes (revolver de patrouille, modèle M625 : 0,95 à 1,4) | `media/scripts/generated/items/weapon.txt`, `models_weapons.txt` |
 | Repère et points d'attache du pistolet M9 (`Handgun03`, fichier `M9_Pistol.x`) | `models_weapons.txt`, `models_X/weapons/firearm/M9_Pistol.x` |
 | Recette apprise d'office à Électricité 8, comme la radio HAM de fortune | `recipes/recipes_radio.txt` |
 | Charge d'une pile (`UseDelta 0.007`) et d'une batterie de voiture (`0.00001`) | `items/drainable.txt` |
@@ -391,7 +440,8 @@ Fichiers lus : scripts vanilla (`media/scripts/generated/`), Lua vanilla (`media
 | Listes tirées par les pièces : `TestingLab` par `laboratory` (bureaux et autres meubles), `BookstoreFantasySciFi` par `bookstore` (une étagère, `min=1, max=1`) ; `LaboratoryLockers` par aucune, ni dans le Lua ni dans le jar | `media/lua/server/Items/Distributions.lua`, `ProceduralDistributions.lua`, `projectzomboid.jar` |
 | Un pistolet trouvé hors réserve d'armes est chargé ou accompagné de munitions 9 fois sur 10 au plus ; vide en réserve d'armes (`gunStorage`) | `ItemPickerJava.doRollItemInternal`, `ItemPickerJava.doGunStorageContainer`, `HandWeapon.randomizeFirearmAsLoot` |
 | Revue : titre noté à la création, « Relire », pas de nouvelle baisse d'ennui à la relecture | `ItemCodeOnCreate.onCreateRecipeMagazine`, `ISReadABook.lua` (`perform`, `complete`), `IsoGameCharacter.ReadLiterature`, `ISInventoryPaneContextMenu.lua`, `ISInventoryPane.lua` |
-| Noms anglais des objets et de l'option du jeu, pour la description Workshop (« Scrap Electronics », « Patrol Revolver », « Firearms Use Damage Chance ») | `media/lua/shared/Translate/EN/ItemName.json`, `Sandbox.json` |
+| Noms anglais des objets et de l'option du jeu, pour la description Workshop (« Scrap Electronics », « Patrol Revolver », « Firearms Use Damage Chance ») ; noms français des options « Résistance » et « Chances d'infliger des dégâts » | `media/lua/shared/Translate/EN/ItemName.json`, `Sandbox.json`, `media/lua/shared/Translate/FR/Sandbox.json` |
+| Au chargement d'une sauvegarde, le jeu ne change que les options qu'elle contient : une option ajoutée depuis garde sa valeur par défaut (⏳ pas testé en jeu pour ce mod ; le mod prend aussi « activée » si la valeur manque) | `SandboxOptions.load` |
 
 ### Sources web du rapport
 
@@ -434,7 +484,7 @@ Outils du dépôt, en Python standard (`python3 -I -B`) ou en Lua :
 | `preview_model.py` | Dessine un modèle `.x` texturé en image, pour le vérifier sans Blender |
 | `dev/jdis.py` | Désassemble une méthode d'une classe du jeu : `python3 -I -B dev/jdis.py IsoZombie.class isRemoteZombie` |
 | `dev/members.py` | Liste les champs et méthodes d'une classe du jeu |
-| `dev/test_effect.lua` | Simule l'effet du rayon hors jeu (tir qui porte, tir ignoré, mort du tir, multijoueur), avec le comportement vérifié du jeu. Les bugs des 0.2.2 et 0.2.4 y échouent. |
+| `dev/test_effect.lua` | Simule l'effet du rayon hors jeu, avec le comportement vérifié du jeu : un tir tue (santé 0,5 à 3,8, bras ou jambe, corps, tête, dégâts minuscules), tir ignoré, deux tirs, désintégration visuelle, autre arme, côtés joueur et serveur du multijoueur ; option désactivée (tir qui porte, tir ignoré, mort du tir, zombie contrôlé ailleurs) ; précision du script = celle du mod. Les bugs des 0.2.2 et 0.2.4 y échouent. Lua 5.3 ou plus récent. |
 | `dev/analyse_sons.py` | Dit si un son est une note ou un bruit (part d'énergie des bandes les plus fortes) |
 
 Outils de documentation, hors du dépôt (skill `pz-mod-docs` de Claude Code) :

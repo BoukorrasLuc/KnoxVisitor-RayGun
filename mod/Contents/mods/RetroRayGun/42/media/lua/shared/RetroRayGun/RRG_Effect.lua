@@ -1,8 +1,11 @@
 -- Retro Ray Gun : l'effet du rayon et les réglages de la partie.
 --
 -- 1. Un zombie TUÉ par le rayon devient un squelette (son cadavre reste squelette).
--- 2. Chaque tir qui fait des dégâts a une petite chance de le désintégrer d'un coup (option de
---    partie, 10 % par défaut). Un tir dont le jeu ignore les dégâts ne désintègre rien.
+-- 2. Option « Un tir tue un zombie » (activée par défaut) : un tir qui porte tue le zombie, quelle
+--    que soit sa santé et l'endroit touché. La désintégration (option de partie, 10 % par défaut)
+--    n'est alors plus qu'un effet visuel : le zombie tombe avec l'éclair et le son de désintégration.
+-- 3. Option désactivée : comme avant la 0.2.8, chaque tir qui fait des dégâts a une petite chance de
+--    désintégrer le zombie d'un coup. Un tir dont le jeu ignore les dégâts ne désintègre rien.
 --
 -- Pourquoi jamais de squelette vivant : quand un joueur vise avec une arme à feu, le moteur suit
 -- les os du zombie visé (35 os). Le modèle squelette du jeu en a 45 : viser un squelette vivant fait
@@ -46,10 +49,66 @@ local function rollPercent(zombie, damage)
     return h % 100
 end
 
+-- Option « Un tir tue un zombie » (activée par défaut ; une ancienne partie, qui ne connaît pas
+-- l'option, prend aussi la valeur par défaut).
+function RRG.oneHitKill()
+    return RRG.sandbox("OneHitKill", true) == true
+end
+
+---------------------------------------------------------------------------------------------------
+-- Un tir tue un zombie.
+--
+-- Augmenter les dégâts de l'arme ne suffirait pas : un zombie a jusqu'à 3,8 de santé
+-- (IsoZombie.resetForReuse : « Résistants » 3,5 + jusqu'à 0,3), et le jeu multiplie les dégâts de toute
+-- arme à feu par 0,05 dans un bras ou une jambe (CombatManager.applyRangeHitLocationDamage), puis
+-- les réduit encore (IsoGameCharacter.processHitDamage, CombatManager.applyGlobalDamageReductionMultipliers).
+--
+-- À la place, au moment du coup (l'événement arrive AVANT que le jeu retire les dégâts :
+-- IsoGameCharacter.Hit), on descend la santé du zombie à presque rien. Les dégâts du jeu, même
+-- minuscules, la font passer à zéro, et c'est le jeu lui-même qui tue le zombie, par son chemin
+-- normal (IsoGameCharacter.hitConsequences) : zombie compté dans les tués du tireur, OnZombieDead
+-- (donc le squelette), et en multijoueur la mort décidée par le serveur puis envoyée aux joueurs.
+-- Le mod n'appelle jamais Kill lui-même pour ça : pas de risque de double mort.
+--
+-- Si le jeu ignore les dégâts du tir (option du jeu « Chances d'infliger des dégâts » : un tir qui
+-- rate son jet de précision touche à l'écran sans dégâts ; zombie invulnérable…), la santé n'a pas
+-- bougé au tick suivant : on lui rend sa santé d'avant.
+--
+-- Fait de tous les côtés : en multijoueur l'événement arrive chez le tireur, sur le serveur et chez
+-- les joueurs proches. Le serveur applique les dégâts et tue ; chez un joueur, le jeu ignore les
+-- dégâts d'un zombie qu'il ne contrôle pas (IsoZombie.hitConsequences) et rend la santé au tick
+-- suivant, ce qui ne gêne pas : la mort envoyée par le serveur tue le zombie quelle que soit sa santé
+-- (DeadCharacterPacket.processClient → IsoGameCharacter.dieNetwork → Kill).
+RRG.KILL_HEALTH = 0.0001
+
+-- Zombies dont la santé a été descendue : zombie → santé d'avant le tir. Pas de next() en Kahlua :
+-- on tient le compte nous-mêmes.
+local doomed = {}
+local doomedCount = 0
+
+local function doom(zombie)
+    local health = zombie:getHealth()
+    if health <= RRG.KILL_HEALTH then return end -- déjà presque mort : rien à faire
+    -- Deux tirs avant le tick : on garde la santé d'avant le PREMIER tir.
+    if doomed[zombie] == nil then
+        doomedCount = doomedCount + 1
+        doomed[zombie] = health
+    end
+    zombie:setHealth(RRG.KILL_HEALTH)
+end
+
+-- La santé est un nombre à virgule du jeu (float) : 0.0001 revient en Lua comme 0.0000999999…,
+-- d'où la petite marge.
+local function healthUnchanged(zombie)
+    return math.abs(zombie:getHealth() - RRG.KILL_HEALTH) < RRG.KILL_HEALTH * 0.01
+end
+
+---------------------------------------------------------------------------------------------------
+-- Option désactivée : la désintégration d'avant la 0.2.8.
 -- Zombies dont le tir a réussi le tirage de désintégration : on attend le tick suivant pour savoir
--- si le tir a vraiment fait des dégâts. Avec l'option du jeu « Les armes à feu utilisent une chance
--- de dégâts », un tir qui rate son jet de précision touche quand même à l'écran mais le jeu ignore
--- ses dégâts : ce raté ne doit pas désintégrer le zombie.
+-- si le tir a vraiment fait des dégâts. Avec l'option du jeu « Chances d'infliger des dégâts », un
+-- tir qui rate son jet de précision touche quand même à l'écran mais le jeu ignore ses dégâts : ce
+-- raté ne doit pas désintégrer le zombie.
 -- Le Lua du jeu (Kahlua) n'a pas la fonction next() : on tient le compte des zombies en attente.
 local pending = {}
 local pendingCount = 0
@@ -60,8 +119,10 @@ local function onWeaponHitCharacter(attacker, target, weapon, damage)
     local isRay = weapon ~= nil and weapon:getFullType() == RRG.WEAPON
     if not isRay then
         -- Touché ensuite par une autre arme : ce ne sera pas un « kill » du rayon.
-        if target:hasModData() and target:getModData().RRG_rayHit then
-            target:getModData().RRG_rayHit = nil
+        if target:hasModData() then
+            local md = target:getModData()
+            if md.RRG_rayHit then md.RRG_rayHit = nil end
+            if md.RRG_disintegrated then md.RRG_disintegrated = nil end
         end
         return
     end
@@ -71,19 +132,60 @@ local function onWeaponHitCharacter(attacker, target, weapon, damage)
 
     local chance = tonumber(RRG.sandbox("DisintegrateChance", 10)) or 10
     local roll = rollPercent(target, damage)
+    local lucky = chance > 0 and roll < chance
     debugLog(string.format("hit zombie %d: health %.2f, damage %.2f, roll %d/%d",
         target:getOnlineID() or -1, target:getHealth(), damage or 0, roll, chance))
-    if chance > 0 and roll < chance then
+
+    if RRG.oneHitKill() then
+        -- La désintégration n'est plus qu'un effet visuel : onZombieDead la lit à la mort.
+        -- Chaque tir du rayon refait le tirage (le même de tous les côtés en multijoueur).
+        md.RRG_disintegrated = lucky or nil
+        local before = target:getHealth()
+        doom(target)
+        debugLog(string.format("one-hit kill: health %.2f -> %.4f, disintegrated=%s",
+            before, target:getHealth(), tostring(lucky)))
+        return
+    end
+
+    if lucky then
         if pending[target] == nil then pendingCount = pendingCount + 1 end
         pending[target] = { health = target:getHealth(), attacker = attacker, weapon = weapon }
     end
 end
 
 -- Au tick suivant, le jeu a fini d'appliquer le coup (les dégâts sont retirés de la santé pendant
--- le coup lui-même). Santé en baisse = le tir a porté : on désintègre le zombie avec Kill, qui fait
+-- le coup lui-même).
+-- « Un tir tue un zombie » : zombie mort = le jeu l'a tué ; encore vivant avec la santé laissée par
+-- le mod = le jeu a ignoré ce tir : on lui rend sa santé.
+local function restoreIgnored()
+    if doomedCount == 0 then return end
+    local list = {}
+    for zombie, health in pairs(doomed) do
+        table.insert(list, { zombie = zombie, health = health })
+    end
+    doomed = {}
+    doomedCount = 0
+    for _, e in ipairs(list) do
+        local zombie = e.zombie
+        if not zombie:isDead() and healthUnchanged(zombie) then
+            zombie:setHealth(e.health)
+            -- Là où le jeu décide de la mort (solo, serveur), le tir raté n'a rien désintégré.
+            -- Pas chez un joueur en multijoueur : la mort envoyée par le serveur peut arriver après
+            -- ce tick, et elle doit garder son effet visuel.
+            if isClient() then
+                debugLog(string.format("one-hit kill: health back to %.2f on this client, the server decides", e.health))
+            else
+                if zombie:hasModData() then zombie:getModData().RRG_disintegrated = nil end
+                debugLog(string.format("one-hit kill cancelled: the game ignored this shot's damage, health back to %.2f", e.health))
+            end
+        end
+    end
+end
+
+-- Option désactivée. Santé en baisse = le tir a porté : on désintègre le zombie avec Kill, qui fait
 -- tout le travail du jeu (santé à zéro, OnZombieDead, animation de mort). Santé inchangée = tir
 -- ignoré par le jeu : rien. Zombie déjà mort de ce tir : il est déjà squelette (onZombieDead).
-local function onTick()
+local function disintegratePending()
     if pendingCount == 0 then return end
     local list = {}
     for zombie, p in pairs(pending) do
@@ -136,6 +238,11 @@ local function onZombieDead(zombie)
     end
 end
 
+local function onTick()
+    restoreIgnored()
+    disintegratePending()
+end
+
 Events.OnWeaponHitCharacter.Add(onWeaponHitCharacter)
 Events.OnTick.Add(onTick)
 Events.OnZombieDead.Add(onZombieDead)
@@ -144,7 +251,8 @@ Events.OnZombieDead.Add(onZombieDead)
 -- Option de partie « multiplicateur de dégâts ».
 -- Le script de l'arme est modifié au démarrage (pour les pistolets créés ensuite), et chaque
 -- pistolet existant est mis à jour quand on le prend en main (un pistolet sauvegardé garde ses
--- propres dégâts).
+-- propres dégâts). Avec « Un tir tue un zombie », il ne change plus rien contre les zombies (un tir
+-- qui porte tue quels que soient les dégâts) ; il compte encore contre les joueurs.
 
 local baseMin, baseMax
 
@@ -165,8 +273,18 @@ local function applyScriptDamage()
     item:DoParam("MaxDamage = " .. string.format("%.3f", baseMax * m))
 end
 
+-- Précision de base du pistolet : même valeur que HitChance dans RRG_Items.txt (vérifié par
+-- dev/test_effect.lua). Un pistolet sauvegardé garde sa propre précision (HandWeapon.save) : ceux
+-- d'avant la 0.2.8 ont encore 50 et sont mis à jour quand on les prend en main.
+RRG.HIT_CHANCE = 90
+
 local function onEquipPrimary(character, item)
-    if not item or item:getFullType() ~= RRG.WEAPON or not baseMin then return end
+    if not item or item:getFullType() ~= RRG.WEAPON then return end
+    if item:getHitChance() < RRG.HIT_CHANCE then
+        item:setHitChance(RRG.HIT_CHANCE)
+        debugLog("old ray gun: hit chance set to " .. RRG.HIT_CHANCE)
+    end
+    if not baseMin then return end
     local m = damageMultiplier()
     item:setMinDamage(baseMin * m)
     item:setMaxDamage(baseMax * m)
