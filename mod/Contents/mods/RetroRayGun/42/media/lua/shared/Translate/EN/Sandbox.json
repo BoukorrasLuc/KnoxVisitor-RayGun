@@ -5,5 +5,5 @@
     "Sandbox_RetroRayGun_DamageMultiplier": "Ray gun damage multiplier",
     "Sandbox_RetroRayGun_DamageMultiplier_tooltip": "Multiplies the ray gun's damage. 1 = normal. Existing ray guns update when picked up.",
     "Sandbox_RetroRayGun_LootMultiplier": "Ray gun loot multiplier",
-    "Sandbox_RetroRayGun_LootMultiplier_tooltip": "Multiplies how often the ray gun, energy cells and the ray gun magazine are found. 0 = never, 1 = normal."
+    "Sandbox_RetroRayGun_LootMultiplier_tooltip": "Multiplies how often the ray gun, energy cells, energy cell boxes and the ray gun magazine are found. Does not change the cells or box found next to a ray gun. 0 = never, 1 = normal."
 }

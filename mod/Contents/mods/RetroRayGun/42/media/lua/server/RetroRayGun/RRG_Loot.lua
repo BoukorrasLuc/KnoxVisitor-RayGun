@@ -8,32 +8,37 @@
 -- connues : on les remplit à nouveau ensuite si l'option a changé (même méthode que le mod
 -- Legendary Tactical Weapons).
 
+-- Une liste de butin ne sert que si une pièce du jeu la tire (media/lua/server/Items/Distributions.lua).
+-- En 42.22.2, "LaboratoryLockers" n'est tirée par aucune pièce : le mod utilise "TestingLab",
+-- la liste des pièces "laboratory". "BookstoreMisc" passe après d'autres listes obligatoires et ne sort
+-- presque jamais : le mod utilise "BookstoreFantasySciFi", l'étagère de science-fiction des librairies.
+
 require "Items/ProceduralDistributions"
 
 local LOOT = {
     ["RetroRayGun.RayGun"] = {
-        { 1,   "LaboratoryLockers" },      -- casiers des laboratoires
+        { 1,   "TestingLab" },             -- laboratoires (bureaux et meubles)
         { 1,   "ArmyStorageGuns" },        -- armurerie de l'armée
         { 1,   "PawnShopGunsSpecial" },    -- prêteurs sur gages
         { 0.5, "PoliceEvidence" },         -- pièces à conviction de la police
         { 0.1, "ComicStoreCounter" },      -- clin d'œil : comptoir des magasins de BD
     },
     ["RetroRayGun.EnergyCell"] = {
-        { 4, "LaboratoryLockers" },
+        { 4, "TestingLab" },
         { 3, "ArmyStorageElectronics" },
         { 2, "RadioFactoryComponents" },
         { 1, "ElectronicStoreMisc" },
     },
     ["RetroRayGun.EnergyCellBox"] = {
-        { 1, "LaboratoryLockers" },
+        { 1, "TestingLab" },
         { 1, "ArmyStorageAmmunition" },    -- munitions de l'armée
     },
     ["RetroRayGun.RayGunMagazine"] = {
         { 2,   "ComicStoreMagazines" },    -- revues des magasins de BD
         { 0.3, "MagazineRackMixed" },      -- présentoirs à magazines
-        { 0.3, "BookstoreMisc" },          -- librairies
+        { 2,   "BookstoreFantasySciFi" },  -- étagère de science-fiction des librairies (une par pièce)
         { 0.3, "CrateMagazines" },         -- caisses de magazines
-        { 0.5, "LaboratoryLockers" },
+        { 0.5, "TestingLab" },
     },
 }
 

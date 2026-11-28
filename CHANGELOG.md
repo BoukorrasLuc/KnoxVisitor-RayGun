@@ -4,6 +4,30 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.2.7 — 28/11/2026
+
+Corrections trouvées pendant la refonte du README (skill `pz-mod-docs`) : du butin qui ne sortait jamais, et des textes inexacts.
+
+- **Laboratoires** : la liste `LaboratoryLockers` n'est tirée par aucune pièce du jeu en 42.22.2, ni dans le Lua ni dans le jar. Le pistolet, les cellules, la boîte et la revue qui y étaient rangés n'apparaissaient jamais. Ils vont maintenant dans `TestingLab`, la liste des pièces `laboratory` : bureaux et autres meubles de 87 laboratoires, dans 13 bâtiments. Mêmes poids. Chances par meuble (préréglage Apocalypse) : pistolet ≈ 1,6 %, cellule ≈ 3,1 %, boîte ≈ 0,8 %, revue ≈ 0,4 %. Un pistolet trouvé là est parfois chargé, avec des cellules ou une boîte à côté, comme au comptoir des magasins de BD.
+- **Librairies** : la revue était dans `BookstoreMisc`, qui passe après onze listes obligatoires (0 % sur les trois premières étagères). Elle est maintenant sur l'étagère de science-fiction (`BookstoreFantasySciFi`, une par pièce de librairie : 35 pièces dans 20 librairies), avec le poids 2 des magasins de BD : ≈ 4,7 % sur cette étagère.
+- **Revue** : `OnCreate = ItemCodeOnCreate.onCreateRecipeMagazine`, comme les revues du jeu. Une revue déjà lue propose « Relire » (« Lu(e) récemment ») et ne réduit plus l'ennui à la relecture. Ne vaut que pour les revues créées après cette version.
+- **Infobulles des options** : l'option du jeu s'appelle « Chances d'infliger des dégâts » (et non « chance de dégâts ») ; le multiplicateur de butin cite aussi la boîte, et précise qu'il ne change pas les cellules et la boîte posées à côté d'un pistolet trouvé (FR et EN).
+- **Description Workshop** (`workshop.txt`) :
+  - noms anglais du jeu (« Scrap Electronics », « Amplifiers », « Light Bulb », « Batteries », « Car Battery », « Patrol Revolver ») et liste exacte des six armes de poing acceptées ;
+  - lieux mis à jour : laboratoires, étagère de science-fiction des librairies, magasins de BD ;
+  - « éclair vert à chaque tir, sans flamme » au lieu de « à la place d'un éclair de poudre » : le jeu garde sa propre lumière de tir ;
+  - plus de recharge de batterie sur un générateur, jamais vérifiée ;
+  - plus de ligne « Mod ID », que le jeu ajoute lui-même à la publication.
+- **README** : cartes de « Où le trouver » (vue du comté et 7 plans de quartier, dessinés avec `pz_map.py`), laboratoires et librairies dans le tableau des chances et les coordonnées.
+
+**Tests** :
+- ✅ `luac -p` sur tous les fichiers Lua, `dev/test_effect.lua` : 5 cas OK ;
+- ✅ `pz_where.py` et `loot_chance.py` sur le nouveau fichier de butin : `TestingLab` et `BookstoreFantasySciFi` sont tirées par des pièces de la carte (87 et 35 pièces) ;
+- ⏳ en jeu, à tester :
+  - le butin des laboratoires et des librairies (nouvelle partie, ou conteneurs pas encore ouverts) ;
+  - « Relire » sur une revue neuve après l'avoir lue ;
+  - les infobulles des options.
+
 ## 0.2.6 — 27/11/2026
 
 Nouveaux sons de rechargement, après une remarque du testeur : « on dirait le bruit des pièces de Mario ».

@@ -124,7 +124,9 @@ module RetroRayGun
         DoubleClickRecipe = RetroRayGun.RRG_OpenEnergyCellBox,
     }
 
-    /* La revue qui apprend à assembler le pistolet (calquée sur les magazines d'électronique du jeu). */
+    /* La revue qui apprend à assembler le pistolet (calquée sur les magazines d'électronique du jeu).
+       OnCreate, comme les revues du jeu : note le titre de la revue, pour « Relire » et « Lu(e) récemment » ;
+       une revue déjà lue ne réduit plus l'ennui. Ne vaut que pour les revues créées depuis la 0.2.7. */
     item RayGunMagazine
     {
         DisplayCategory = RecipeResource,
@@ -138,5 +140,6 @@ module RetroRayGun
         StaticModel = Magazine,
         WorldStaticModel = RetroRayGun.RayGunMagazineGround,
         Tags = base:magazine,
+        OnCreate = ItemCodeOnCreate.onCreateRecipeMagazine,
     }
 }

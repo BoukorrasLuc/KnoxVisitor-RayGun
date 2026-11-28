@@ -4,7 +4,7 @@
 
 Un pistolet à rayons des années 50, à trouver ou à fabriquer. Un zombie tué par le rayon tombe en squelette, et chaque tir qui le blesse a une petite chance de le désintégrer d'un coup. Il se recharge avec des cellules d'énergie, fabriquées avec la charge d'une pile ou d'une batterie de voiture.
 
-Version **0.2.6** · jeu 42.22 et plus (testé en 42.22.2) · solo (multijoueur : non testé).
+Version **0.2.7** · jeu 42.22 et plus (testé en 42.22.2) · solo (multijoueur : non testé).
 Identifiants : Mod ID `RetroRayGun` · Workshop ID : pas encore publié.
 L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -41,27 +41,68 @@ Pour jouer à plusieurs, tout le monde doit avoir la même version (`modversion`
 
 ### Sur la carte
 
+![Carte du comté : camps militaires en rouge, laboratoires en bleu, magasins de BD en violet, prêteur sur gages en orange](docs/images/carte_comte.png)
+
+*Où chercher le pistolet à rayons : camps militaires (rouge), laboratoires (bleu ; le complexe secret, au sud-est d'Echo Creek, a aussi des réserves militaires), magasins de BD (violet) et prêteur sur gages (orange). Le centre de Louisville est serré : les plans de quartier sont sous le tableau.*
+
 Chances par meuble, calculées avec le code du jeu pour le préréglage Apocalypse et les options du mod par défaut. Un meuble ne reçoit qu'une liste de butin parmi celles de sa pièce, d'où des chances faibles. La carte du jeu (touche M) n'affiche pas de coordonnées : cherchez la ville et la rue (option « Noms de rues » de la carte).
 
 | Objet | Où chercher | Villes et rues | Chance |
 |---|---|---|---|
 | **Pistolet à rayons rétro** | Casiers militaires des réserves des camps militaires | Knox Boundary Camp (Dixie Highway, entre Louisville et Valley Station) ; camps au sud-est de Louisville et au nord de Valley Station ; camp au nord-ouest de Brandenburg (KY-60) ; petit camp à l'ouest d'Echo Creek ; complexe souterrain secret, en forêt au sud-est d'Echo Creek | ≈ 4,7 % par casier |
 | | Casier à armes du bureau du prêteur sur gages | Louisville, Scholars Lane (⏳ présence du casier non vérifiée) | ≈ 4,7 % |
+| | Bureaux et autres meubles des laboratoires | 13 bâtiments : Louisville (hôpital St. Peregrin, université sur Geoffrey R. Rogers St, Dancer St, 2nd St, W Liberty St) ; complexe souterrain secret (surface et sous-sol) ; Fallas Lake (Victoria St) ; Riverside (Idrone Lane) ; Rosewood (Frederick Lane) ; West Point (sous-sol du commissariat) ; près de l'aéroport de Louisville (Midfield Access Road) ; abattoir à l'est d'Irvington | ≈ 1,6 % par meuble |
 | | Salle des scellés, archives, armurerie et réserve des commissariats | Muldraugh (Wilson St), West Point (Mulberry St), Riverside (W Main St), Louisville, Rosewood, Brandenburg (Boyd Road), Fallas Lake (Main St), Irvington (1st Ave) | ≈ 0,6 % par meuble |
 | | Premier comptoir des magasins de BD | Muldraugh (Perrine St), West Point (6th St), Louisville (Fresno St, 7e étage d'une tour), au sud-ouest d'Irvington (West St) | ≈ 0,5 % |
 | **Cellule d'énergie** | Caisses militaires posées dans un bureau | camps militaires (⏳ bureaux non recensés) | ≈ 7 % |
 | | Tous les meubles de l'usine de radios (atelier, expédition, réserve) et des salles d'expédition de radios | usine : Louisville, Dixie Highway, près du St. Peregrin Hospital ; expédition : West Point, et près de l'aéroport de Louisville (Terminal Dr) | ≈ 4,7 % |
+| | Bureaux et autres meubles des laboratoires | les 13 laboratoires du pistolet | ≈ 3,1 % |
 | | Réserves des camps militaires | mêmes camps que le pistolet | ≈ 3 % |
 | | Magasins d'électronique : petites boîtes, comptoirs | 13 magasins : Louisville (4, dont W Market St), Riverside (3, dont Johannes Jr St), Brandenburg, Ekron, Fallas Lake (Main St), Muldraugh, West Point (5th St), et un hors ville vers Valley Station | ≈ 2,4 % (petite boîte), ≈ 0,8 % (comptoir) |
 | | Prêteurs sur gages : comptoir, étagères, bureau, réserve | Louisville (4), Rosewood (2), Brandenburg, Muldraugh | 0,25 à 1,2 % |
-| **Boîte de cellules d'énergie** | À côté d'un pistolet à rayons trouvé | camp militaire ou prêteur : 1 fois sur 4 ; comptoir de BD : ≈ 27 % | — |
+| **Boîte de cellules d'énergie** | À côté d'un pistolet à rayons trouvé | camp militaire ou prêteur : 1 fois sur 4 ; comptoir de BD ou laboratoire : ≈ 27 % | — |
+| | Bureaux et autres meubles des laboratoires | les 13 laboratoires du pistolet | ≈ 0,8 % |
 | | Réserves des camps militaires | mêmes camps que le pistolet | ≈ 0,2 % |
 | **Récits palpitants du pistolet à rayons, vol. 1** | Présentoirs à magazines des magasins de BD | les 4 magasins de BD ci-dessus | ≈ 1,9 % (1er présentoir), 1,4 % (2e), 0,9 % (3e) |
+| | Étagère de science-fiction des librairies : une par pièce de librairie, environ 1 étagère sur 11 | 20 librairies : Louisville (11, dont une au 7e étage de la tour du magasin de BD), Rosewood (2), Brandenburg, Fallas Lake, Muldraugh (Wilson St), Riverside, Valley Station, West Point (Main St), et une hors ville vers Valley Station | ≈ 4,7 % sur cette étagère |
+| | Bureaux et autres meubles des laboratoires | les 13 laboratoires du pistolet | ≈ 0,4 % |
 | | Présentoirs à magazines des supérettes, stations-service, épiceries ; cartons des maisons | partout | 0,02 à 0,7 % |
 
-Un pistolet trouvé dans un camp militaire ou chez le prêteur est vide. Au comptoir d'un magasin de BD, il est parfois chargé, avec une boîte ou 1 à 4 cellules à côté. L'option « Multiplicateur de butin du pistolet à rayons » multiplie les chances des listes de butin, pas celles de la boîte ou des cellules posées à côté d'un pistolet, qui sont fixées par le jeu.
+Un pistolet trouvé dans un camp militaire ou chez le prêteur est vide. Au comptoir d'un magasin de BD ou dans un laboratoire, il est parfois chargé, avec une boîte ou 1 à 4 cellules à côté. L'option « Multiplicateur de butin du pistolet à rayons » multiplie les chances des listes de butin, pas celles de la boîte ou des cellules posées à côté d'un pistolet, qui sont fixées par le jeu.
 
-⚠️ La liste des laboratoires (`LaboratoryLockers`) n'est tirée par aucune pièce du jeu : les laboratoires ne donnent rien (voir « Limites connues »).
+<details><summary>Plans de quartier (7 cartes)</summary>
+
+**Centre de Louisville** : magasin de BD et librairie (même tour, 7e étage), prêteur sur gages, deux laboratoires.
+
+![Plan du centre de Louisville : magasin de BD, librairie, prêteur sur gages et deux laboratoires](docs/images/carte_louisville_centre.png)
+
+**Sud de Louisville** : laboratoire de l'hôpital St. Peregrin, usine de radios (cellules).
+
+![Plan du sud de Louisville : laboratoire de l'hôpital et usine de radios, de part et d'autre de la Dixie Highway](docs/images/carte_louisville_hopital.png)
+
+**Knox Boundary Camp**, entre Louisville et Valley Station : cinq réserves militaires.
+
+![Plan de Knox Boundary Camp : cinq réserves militaires le long de la Dixie Highway](docs/images/carte_knox_boundary_camp.png)
+
+**West Point** : magasin de BD, librairie, magasin d'électronique, commissariat (scellés) avec un laboratoire au sous-sol.
+
+![Plan de West Point : magasin de BD, librairie, magasin d'électronique, commissariat et laboratoire](docs/images/carte_west_point.png)
+
+**Muldraugh** : magasin de BD, librairie, commissariat.
+
+![Plan de Muldraugh : magasin de BD, librairie et commissariat](docs/images/carte_muldraugh.png)
+
+**Complexe souterrain secret**, en forêt au sud-est d'Echo Creek : bâtiment de surface ; réserves militaires et laboratoires au sous-sol (étages −13 à −17).
+
+![Plan du complexe secret : un bâtiment isolé en forêt, au bout d'une route](docs/images/carte_complexe_secret.png)
+
+**Magasin de BD au sud-ouest d'Irvington**, West St, près de la KY-79.
+
+![Plan du magasin de BD près d'Irvington, à l'angle de West St et de la KY-79](docs/images/carte_irvington.png)
+
+Cartes dessinées par `pz_map.py` à partir des fichiers de carte du jeu ; nord en haut, vue de dessus. La carte du jeu (touche M) peut être en vue isométrique : bouton de perspective.
+
+</details>
 
 <details><summary>Coordonnées (x, y, étage) pour le mode debug ou un admin : Teleport, <code>/teleportto x,y,z</code></summary>
 
@@ -78,6 +119,10 @@ Un pistolet trouvé dans un camp militaire ou chez le prêteur est vide. Au comp
 | Usine de radios | Louisville | 12552,3700,0 |
 | Salles d'expédition de radios | West Point, aéroport de Louisville | 12021,7134,0 · 15595,2786,0 |
 | Magasins d'électronique | Louisville, Riverside, Brandenburg, Ekron, Fallas Lake, Muldraugh, West Point | 13414,1478,0 · 6191,5359,0 · 2015,6392,0 · 442,9794,0 · 7293,8347,0 · 10617,9604,0 · 11862,6818,0 |
+| Laboratoires | Louisville | 12401,3700,0 (hôpital) · 12380,2290,1 (université) · 13593,1706,3 · 12421,1755,0 · 12545,1637,0 |
+| Laboratoires | ailleurs | 5547,12473,0 et 5569,12433,−17 (complexe secret) · 7148,8221,1 (Fallas Lake) · 6489,5452,2 (Riverside) · 8362,11614,0 (Rosewood) · 11801,6804,−1 (West Point) · 15397,3142,0 (aéroport) · 3802,14694,0 (Irvington) |
+| Librairies | Louisville | 12738,1532,7 · 12814,1312,0 · 12536,1258,0 · 12374,1511,0 · 12562,1932,0 · 13184,1253,0 · 13349,1289,0 · 13526,1398,0 · 13241,1659,0 · 13221,2976,0 · 13382,3050,0 |
+| Librairies | autres villes | 8083,11512,0 · 8127,11592,0 (Rosewood) · 2123,5782,0 (Brandenburg) · 7256,8436,0 (Fallas Lake) · 10609,10370,0 (Muldraugh) · 6430,5264,0 (Riverside) · 13606,5671,0 (Valley Station) · 11897,6881,0 (West Point) · 13926,5872,0 (hors ville) |
 
 </details>
 
@@ -168,6 +213,10 @@ En une phrase : le mod écoute chaque coup du pistolet, marque le zombie touché
 - **Éclairs verts.** Une lumière `IsoLightSource` ajoutée avec `getCell():addLamppost()` puis retirée après 140 ms (tir), 220 ms (mort) ou 380 ms (désintégration). Le pistolet n'a pas de flamme de tir (pas de `MuzzleFlashModelKey`), mais le jeu ajoute toujours sa propre lumière de tir : l'éclair vert s'y ajoute (vérifié : `EffectsManager.startMuzzleFlash`).
 - **Multiplicateur de dégâts.** Au démarrage, le mod change les dégâts du script de l'arme (`DoParam`). Un pistolet déjà sauvegardé garde ses propres dégâts (vérifié : `HandWeapon.save`) : le mod les met à jour quand on le prend en main (`OnEquipPrimary`). ✅ testé en 0.2.6.
 - **Butin.** Les objets sont ajoutés aux listes `ProceduralDistributions` à `OnPreDistributionMerge`. Quand les options de la sauvegarde sont connues (`OnInitGlobalModData`), le mod remet ses lignes avec le bon multiplicateur et relance `ItemPickerJava.Parse()` (vérifié : ordre de `IsoWorld.init`).
+  - Une liste ne sert que si une pièce de la carte la tire (`Distributions.lua`). `LaboratoryLockers`, utilisée jusqu'en 0.2.6, n'est tirée par aucune pièce en 42.22.2 : les laboratoires ne donnaient rien. Depuis la 0.2.7, le mod utilise `TestingLab`, la liste des pièces `laboratory` (❌ en 0.2.6, corrigé en 0.2.7 ; vérifié : `Distributions.lua`, jar, `pz_where.py`).
+  - La revue était dans `BookstoreMisc`, qui passe après onze listes obligatoires des librairies : 0 % sur les trois premières étagères. Depuis la 0.2.7, elle est sur l'étagère de science-fiction (`BookstoreFantasySciFi`, une par pièce de librairie), avec le poids des magasins de BD (2).
+  - Un pistolet trouvé hors réserve d'armes (laboratoire, comptoir de BD) est chargé ou accompagné de munitions 9 fois sur 10 au plus ; en réserve d'armes (`gunStorage`), il est vide (vérifié : `ItemPickerJava.doRollItemInternal`).
+- **Revue.** Comme les revues du jeu, elle appelle `ItemCodeOnCreate.onCreateRecipeMagazine` à sa création, qui note son titre (`literatureTitle`). Une fois lue, le menu propose « Relire » (« Lu(e) récemment »), et la relire ne réduit plus l'ennui ni le stress. Une revue créée avant la 0.2.7 n'a pas ce titre. La coche sur l'icône, elle, vient des recettes déjà connues (vérifié : `ISReadABook.lua`, `IsoGameCharacter.ReadLiterature`, `ISInventoryPane.lua` ; ⏳ pas testé en jeu).
 - **Recettes.** Pour une entrée qui se vide (pile, batterie), le nombre compte des utilisations : `71 [Base.Battery]` = la moitié d'une pile (`UseDelta 0.007`), `2000` = 2 % d'une batterie de voiture (`UseDelta 0.00001`). Les 2 piles de l'assemblage portent `ItemCount` : ce sont des piles entières (vérifié : `InputScript.isUsesPartialItem`). Le double-clic sur la boîte demande le nom complet de la recette, `RetroRayGun.RRG_OpenEnergyCellBox` (❌ en 0.1.0, corrigé en 0.2.0).
 - **Sons.** Tous synthétisés par `make_assets.py`, sans enregistrement. Les sons de rechargement n'ont aucune note de musique (refaits en 0.2.6). Plusieurs `clip` dans un son = une variante au hasard.
 
@@ -181,16 +230,12 @@ En une phrase : le mod écoute chaque coup du pistolet, marque le zombie touché
 
 ## Limites connues
 
-- ⚠️ **Les laboratoires ne donnent rien.** La liste de butin `LaboratoryLockers` n'est tirée par aucune pièce du jeu en 42.22.2 : le pistolet, les cellules, la boîte et la revue qui y sont rangés n'apparaissent jamais. La boîte n'a donc qu'une seule liste de butin, les munitions de l'armée, en plus des boîtes posées à côté d'un pistolet trouvé. Correction proposée pour la prochaine version : utiliser `TestingLab`, la liste propre aux laboratoires (87 laboratoires dans 13 bâtiments : Louisville, dont l'hôpital St. Peregrin et l'université, le complexe souterrain, Fallas Lake, Riverside, Rosewood, West Point, l'aéroport de Louisville, et un abattoir hors ville à l'est d'Irvington). Avec les mêmes poids : pistolet ≈ 1,6 %, cellule ≈ 3,1 %, boîte ≈ 0,8 %, revue ≈ 0,4 % par meuble de laboratoire.
-- **Les librairies ne donnent presque jamais la revue.** Sa liste `BookstoreMisc` passe après d'autres listes obligatoires : 0 % sur les 3 premières étagères. Piste : `BookstoreFantasySciFi`, une étagère de science-fiction par librairie.
-- ⚠️ **Noms d'options et description Workshop.** L'infobulle de l'option « Chance de désintégration » parle de l'option « chance de dégâts » : son nom en jeu est « Chances d'infliger des dégâts ». La description Workshop (`workshop.txt`) parle de « labs » et de « bookstores », qui ne donnent rien, et de « electronics scrap » au lieu du nom anglais du jeu « Scrap Electronics » ; elle contient aussi une ligne « Mod ID » que le jeu ajoute lui-même à la publication. À corriger dans la prochaine version.
 - **Multijoueur : jamais testé.** Le code du jeu laisse prévoir ces problèmes (⏳) :
   - sur le serveur, `isLocal()` vaut aussi vrai pour un zombie possédé par un joueur (`NetworkZombieManager.moveZombie`) : le serveur et le joueur pourraient tous deux appeler `Kill`, et compter le zombie deux fois ;
   - le jeu ne tue jamais un zombie côté joueur en multijoueur (`die()` sur le serveur, vérifié : `IsoGameCharacter.hitConsequences`). Piste : ne désintégrer que sur le serveur ;
   - les autres joueurs ne voient probablement pas l'éclair vert du tir.
 - Un zombie touché par le rayon qui meurt ensuite sans nouveau coup d'arme (feu, chute…) devient quand même squelette (⏳).
-- La revue n'a pas le `OnCreate` des revues du jeu (`ItemCodeOnCreate.onCreateRecipeMagazine`), qui sert au suivi « déjà lu » (⏳ effet non vérifié).
-- Pas encore testé en jeu : les recettes d'assemblage et de cellules, la réparation, le rangement dans une boîte, le multiplicateur de butin, l'apprentissage à Électricité 8 et par recherche.
+- Pas encore testé en jeu : les recettes d'assemblage et de cellules, la réparation, le rangement dans une boîte, le multiplicateur de butin, l'apprentissage à Électricité 8 et par recherche, le butin des laboratoires et des librairies (0.2.7), « Relire » sur la revue (0.2.7).
 
 ## Langues
 
@@ -270,7 +315,7 @@ python3 -I -B preview_model.py mod/Contents/mods/RetroRayGun/42/media/models_X/R
 
 ## Sources et outils
 
-Toutes les sources du mod, vérifiées le 27/11/2026 avec le jeu 42.22.2. Quand elles se contredisent ou se taisent, c'est le code du jeu qui a raison.
+Toutes les sources du mod, vérifiées les 27 et 28/11/2026 avec le jeu 42.22.2. Quand elles se contredisent ou se taisent, c'est le code du jeu qui a raison.
 
 ### Ressources de tiers
 
@@ -343,6 +388,10 @@ Fichiers lus : scripts vanilla (`media/scripts/generated/`), Lua vanilla (`media
 | Charge d'une pile (`UseDelta 0.007`) et d'une batterie de voiture (`0.00001`) | `items/drainable.txt` |
 | Réparations déclarées dans le module `Base` | `fixing.txt` |
 | Poids du butin à comparer (armes des prêteurs sur gages : 1 à 10) | `media/lua/server/Items/ProceduralDistributions.lua` |
+| Listes tirées par les pièces : `TestingLab` par `laboratory` (bureaux et autres meubles), `BookstoreFantasySciFi` par `bookstore` (une étagère, `min=1, max=1`) ; `LaboratoryLockers` par aucune, ni dans le Lua ni dans le jar | `media/lua/server/Items/Distributions.lua`, `ProceduralDistributions.lua`, `projectzomboid.jar` |
+| Un pistolet trouvé hors réserve d'armes est chargé ou accompagné de munitions 9 fois sur 10 au plus ; vide en réserve d'armes (`gunStorage`) | `ItemPickerJava.doRollItemInternal`, `ItemPickerJava.doGunStorageContainer`, `HandWeapon.randomizeFirearmAsLoot` |
+| Revue : titre noté à la création, « Relire », pas de nouvelle baisse d'ennui à la relecture | `ItemCodeOnCreate.onCreateRecipeMagazine`, `ISReadABook.lua` (`perform`, `complete`), `IsoGameCharacter.ReadLiterature`, `ISInventoryPaneContextMenu.lua`, `ISInventoryPane.lua` |
+| Noms anglais des objets et de l'option du jeu, pour la description Workshop (« Scrap Electronics », « Patrol Revolver », « Firearms Use Damage Chance ») | `media/lua/shared/Translate/EN/ItemName.json`, `Sandbox.json` |
 
 ### Sources web du rapport
 
@@ -388,7 +437,12 @@ Outils du dépôt, en Python standard (`python3 -I -B`) ou en Lua :
 | `dev/test_effect.lua` | Simule l'effet du rayon hors jeu (tir qui porte, tir ignoré, mort du tir, multijoueur), avec le comportement vérifié du jeu. Les bugs des 0.2.2 et 0.2.4 y échouent. |
 | `dev/analyse_sons.py` | Dit si un son est une note ou un bruit (part d'énergie des bandes les plus fortes) |
 
-Outils de documentation, hors du dépôt (skill `pz-mod-docs` de Claude Code) : `pz_where.py` (liste de butin → pièces → villes et coordonnées, pour « Où le trouver »), `png_tools.py` (agrandit les icônes sans flou, planches d'images), `check_readme.py` (contrôle final du README).
+Outils de documentation, hors du dépôt (skill `pz-mod-docs` de Claude Code) :
+- `pz_where.py` : liste de butin → pièces → villes et coordonnées, pour « Où le trouver » ;
+- `loot_chance.py` : chance par meuble, calculée comme le jeu (choix de la liste, tirages, préréglage Apocalypse) ;
+- `pz_map.py` : les cartes de « Où le trouver », dessinées depuis les fichiers de carte du jeu (`worldmap.xml`, `streets.xml`), avec `--point x,y,z,libellé --by-label` et les coordonnées de « Coordonnées » ;
+- `png_tools.py` : agrandit les icônes sans flou, planches d'images ;
+- `check_readme.py` : contrôle final du README.
 
 
 ### Tests en jeu
