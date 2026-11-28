@@ -52,7 +52,7 @@ Chances par meuble, calculées avec le code du jeu pour le préréglage Apocalyp
 | **Cellule d'énergie** | Caisses militaires posées dans un bureau | camps militaires (⏳ bureaux non recensés) | ≈ 7 % |
 | | Tous les meubles de l'usine de radios (atelier, expédition, réserve) et des salles d'expédition de radios | usine : Louisville, Dixie Highway, près du St. Peregrin Hospital ; expédition : West Point, et près de l'aéroport de Louisville (Terminal Dr) | ≈ 4,7 % |
 | | Réserves des camps militaires | mêmes camps que le pistolet | ≈ 3 % |
-| | Magasins d'électronique : petites boîtes, comptoirs | presque toutes les villes ; grands magasins à Fallas Lake (Main St), West Point (5th St), Riverside (Johannes Jr St), Louisville (W Market St) | ≈ 2,4 % (petite boîte), ≈ 0,8 % (comptoir) |
+| | Magasins d'électronique : petites boîtes, comptoirs | 13 magasins : Louisville (4, dont W Market St), Riverside (3, dont Johannes Jr St), Brandenburg, Ekron, Fallas Lake (Main St), Muldraugh, West Point (5th St), et un hors ville vers Valley Station | ≈ 2,4 % (petite boîte), ≈ 0,8 % (comptoir) |
 | | Prêteurs sur gages : comptoir, étagères, bureau, réserve | Louisville (4), Rosewood (2), Brandenburg, Muldraugh | 0,25 à 1,2 % |
 | **Boîte de cellules d'énergie** | À côté d'un pistolet à rayons trouvé | camp militaire ou prêteur : 1 fois sur 4 ; comptoir de BD : ≈ 27 % | — |
 | | Réserves des camps militaires | mêmes camps que le pistolet | ≈ 0,2 % |
@@ -77,7 +77,7 @@ Un pistolet trouvé dans un camp militaire ou chez le prêteur est vide. Au comp
 | Magasins de BD | Muldraugh, West Point, Louisville, Irvington | 10757,10358,0 · 11786,6879,0 · 12723,1538,7 · 1764,14786,0 |
 | Usine de radios | Louisville | 12552,3700,0 |
 | Salles d'expédition de radios | West Point, aéroport de Louisville | 12021,7134,0 · 15595,2786,0 |
-| Grands magasins d'électronique | Fallas Lake, West Point, Riverside, Louisville | 7293,8347,0 · 11862,6818,0 · 6191,5359,0 · 13414,1478,0 |
+| Magasins d'électronique | Louisville, Riverside, Brandenburg, Ekron, Fallas Lake, Muldraugh, West Point | 13414,1478,0 · 6191,5359,0 · 2015,6392,0 · 442,9794,0 · 7293,8347,0 · 10617,9604,0 · 11862,6818,0 |
 
 </details>
 
