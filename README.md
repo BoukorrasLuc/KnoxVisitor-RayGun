@@ -1,22 +1,223 @@
-# Retro Ray Gun
+# Retro Ray Gun — mod Project Zomboid (Build 42)
 
-Mod pour Project Zomboid Build 42 (42.22 et plus) : un pistolet à rayons des années 50, à fabriquer ou à trouver sur la carte.
+![Retro Ray Gun : un pistolet à rayons rouge et chromé devant une planète rouge](docs/images/affiche.png)
 
-- Un zombie tué par le rayon devient un squelette, et chaque tir a une petite chance (10 % par défaut) de le désintégrer d'un coup.
-- Modèle 3D et sons rétro : mise sous tension, visée, tir à vide, cellules, zap. Un éclair vert remplace la flamme des armes à poudre.
-- Cellules d'énergie (fabriquées avec la charge d'une pile ou d'une batterie de voiture) et boîtes de 16.
-- Une revue pulp à trouver pour apprendre à assembler le pistolet.
-- Réparation avec des débris électroniques.
-- Options de partie : chance de désintégration, dégâts, fréquence dans le butin.
-- Traductions anglaise et française.
+Un pistolet à rayons des années 50, à trouver ou à fabriquer. Un zombie tué par le rayon tombe en squelette, et chaque tir qui le blesse a une petite chance de le désintégrer d'un coup. Il se recharge avec des cellules d'énergie, fabriquées avec la charge d'une pile ou d'une batterie de voiture.
 
-Pas encore publié sur le Workshop, multijoueur non testé. L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
+Version **0.2.6** · jeu 42.22 et plus (testé en 42.22.2) · solo (multijoueur : non testé).
+Identifiants : Mod ID `RetroRayGun` · Workshop ID : pas encore publié.
+L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
 
-## Contenu
+## Aperçu
+
+| | Objet | Ce que c'est |
+|---|---|---|
+| <img src="docs/images/icone_pistolet.png" width="64" alt="Icône du pistolet à rayons"> | **Pistolet à rayons rétro** (`RetroRayGun.RayGun`) | L'arme. 8 cellules, ne s'enraye jamais, plus discrète qu'une arme à feu. |
+| <img src="docs/images/icone_cellule.png" width="64" alt="Icône de la cellule d'énergie"> | **Cellule d'énergie** (`RetroRayGun.EnergyCell`) | La munition. |
+| <img src="docs/images/icone_boite.png" width="64" alt="Icône de la boîte de cellules"> | **Boîte de cellules d'énergie** (`RetroRayGun.EnergyCellBox`) | 16 cellules. Double-clic pour l'ouvrir. |
+| <img src="docs/images/icone_revue.png" width="64" alt="Icône de la revue"> | **Récits palpitants du pistolet à rayons, vol. 1** (`RetroRayGun.RayGunMagazine`) | Revue pulp : la lire apprend à assembler le pistolet. |
+
+![Rendu 3D du pistolet à rayons, vu de côté, de dessus et de trois quarts](docs/images/rendu_pistolet.png)
+
+*Le modèle 3D du pistolet, rendu par `preview_model.py`.*
+
+![Photo d'écran : le personnage braque le pistolet à rayons sur un groupe de zombies](docs/images/jeu_pistolet_en_main.jpg)
+
+*En jeu, pendant le test de la 0.2.0 (photo de l'écran prise au téléphone).*
+
+<img src="docs/images/couverture_revue.png" width="192" alt="Couverture de la revue : THRILLING RAY GUN VOL.1, un pistolet à rayons devant une planète rouge">
+
+*La couverture de la revue, visible quand elle est posée au sol. En main, le jeu lui donne l'apparence d'une revue ordinaire.*
+
+## Installer
+
+1. Le mod n'est pas encore sur le Workshop. Copier le dossier `mod/Contents/mods/RetroRayGun` (avec ses sous-dossiers `common/` et `42/`) dans `Zomboid/mods/` : `C:\Users\<nom>\Zomboid\mods\` sous Windows, `~/Zomboid/mods/` sur Mac et Linux. On doit obtenir `Zomboid/mods/RetroRayGun/42/mod.info`.
+2. Menu principal > **Mods** : cocher **Retro Ray Gun**. Pour une partie existante : **Charger** > choisir la partie > « Choisir les mods ».
+3. Dépendances : aucune. Ordre de chargement : aucun.
+
+Pour jouer à plusieurs, tout le monde doit avoir la même version (`modversion` dans `mod.info`).
+
+## Où le trouver
+
+### Sur la carte
+
+Chances par meuble, calculées avec le code du jeu pour le préréglage Apocalypse et les options du mod par défaut. Un meuble ne reçoit qu'une liste de butin parmi celles de sa pièce, d'où des chances faibles. La carte du jeu (touche M) n'affiche pas de coordonnées : cherchez la ville et la rue (option « Noms de rues » de la carte).
+
+| Objet | Où chercher | Villes et rues | Chance |
+|---|---|---|---|
+| **Pistolet à rayons rétro** | Casiers militaires des réserves des camps militaires | Knox Boundary Camp (Dixie Highway, entre Louisville et Valley Station) ; camps au sud-est de Louisville et au nord de Valley Station ; camp au nord-ouest de Brandenburg (KY-60) ; petit camp à l'ouest d'Echo Creek ; complexe souterrain secret, en forêt au sud-est d'Echo Creek | ≈ 4,7 % par casier |
+| | Casier à armes du bureau du prêteur sur gages | Louisville, Scholars Lane (⏳ présence du casier non vérifiée) | ≈ 4,7 % |
+| | Salle des scellés, archives, armurerie et réserve des commissariats | Muldraugh (Wilson St), West Point (Mulberry St), Riverside (W Main St), Louisville, Rosewood, Brandenburg (Boyd Road), Fallas Lake (Main St), Irvington (1st Ave) | ≈ 0,6 % par meuble |
+| | Premier comptoir des magasins de BD | Muldraugh (Perrine St), West Point (6th St), Louisville (Fresno St, 7e étage d'une tour), au sud-ouest d'Irvington (West St) | ≈ 0,5 % |
+| **Cellule d'énergie** | Caisses militaires posées dans un bureau | camps militaires (⏳ bureaux non recensés) | ≈ 7 % |
+| | Tous les meubles de l'usine de radios (atelier, expédition, réserve) et des salles d'expédition de radios | usine : Louisville, Dixie Highway, près du St. Peregrin Hospital ; expédition : West Point, et près de l'aéroport de Louisville (Terminal Dr) | ≈ 4,7 % |
+| | Réserves des camps militaires | mêmes camps que le pistolet | ≈ 3 % |
+| | Magasins d'électronique : petites boîtes, comptoirs | presque toutes les villes ; grands magasins à Fallas Lake (Main St), West Point (5th St), Riverside (Johannes Jr St), Louisville (W Market St) | ≈ 2,4 % (petite boîte), ≈ 0,8 % (comptoir) |
+| | Prêteurs sur gages : comptoir, étagères, bureau, réserve | Louisville (4), Rosewood (2), Brandenburg, Muldraugh | 0,25 à 1,2 % |
+| **Boîte de cellules d'énergie** | À côté d'un pistolet à rayons trouvé | camp militaire ou prêteur : 1 fois sur 4 ; comptoir de BD : ≈ 27 % | — |
+| | Réserves des camps militaires | mêmes camps que le pistolet | ≈ 0,2 % |
+| **Récits palpitants du pistolet à rayons, vol. 1** | Présentoirs à magazines des magasins de BD | les 4 magasins de BD ci-dessus | ≈ 1,9 % (1er présentoir), 1,4 % (2e), 0,9 % (3e) |
+| | Présentoirs à magazines des supérettes, stations-service, épiceries ; cartons des maisons | partout | 0,02 à 0,7 % |
+
+Un pistolet trouvé dans un camp militaire ou chez le prêteur est vide. Au comptoir d'un magasin de BD, il est parfois chargé, avec une boîte ou 1 à 4 cellules à côté. L'option « Multiplicateur de butin du pistolet à rayons » multiplie les chances des listes de butin, pas celles de la boîte ou des cellules posées à côté d'un pistolet, qui sont fixées par le jeu.
+
+⚠️ La liste des laboratoires (`LaboratoryLockers`) n'est tirée par aucune pièce du jeu : les laboratoires ne donnent rien (voir « Limites connues »).
+
+<details><summary>Coordonnées (x, y, étage) pour le mode debug ou un admin : Teleport, <code>/teleportto x,y,z</code></summary>
+
+| Lieu | Ville | Coordonnées |
+|---|---|---|
+| Réserves militaires | Knox Boundary Camp | 12536,4240,0 · 12496,4318,0 · 12528,4238,0 · 12528,4348,2 · 12528,4206,2 · 12586,4242,0 |
+| Réserves militaires | autres camps de Louisville et de Valley Station | 13436,4076,0 · 13618,4098,2 · 14542,4013,0 · 15588,3911,0 · 15628,3920,0 · 15650,3944,2 · 12720,3969,0 |
+| Réserves militaires | Brandenburg | 1504,5524,0 · 1515,5532,0 · 1516,5622,2 |
+| Réserves militaires | Echo Creek | 2618,10928,0 |
+| Réserves militaires | complexe souterrain | 5529,12486,−13 · 5563,12448,−16 |
+| Bureau du prêteur sur gages | Louisville | 12482,1384,0 |
+| Salles des scellés | plusieurs villes | 11815,6812,1 · 6088,5258,−1 · 12464,1602,3 · 10633,10398,−1 · 10631,10418,0 |
+| Magasins de BD | Muldraugh, West Point, Louisville, Irvington | 10757,10358,0 · 11786,6879,0 · 12723,1538,7 · 1764,14786,0 |
+| Usine de radios | Louisville | 12552,3700,0 |
+| Salles d'expédition de radios | West Point, aéroport de Louisville | 12021,7134,0 · 15595,2786,0 |
+| Grands magasins d'électronique | Fallas Lake, West Point, Riverside, Louisville | 7293,8347,0 · 11862,6818,0 · 6191,5359,0 · 13414,1478,0 |
+
+</details>
+
+### Le fabriquer
+
+Les recettes du pistolet et des cellules sont dans la catégorie « Électrique » du menu de fabrication ; celles de la boîte, dans « Emballage ».
+
+| Recette | Compétence | Outil | Ingrédients |
+|---|---|---|---|
+| **Assembler un pistolet à rayons** | Électricité 4 | Tournevis (gardé) | 1 pistolet du jeu non cassé (Pistolet M9, M1911, D-E, Revolver M36, M625 ou Magnum), 10 Pièces électroniques, 2 Amplificateurs non cassés, 1 Ampoule, 2 Piles non vides |
+| **Fabriquer des cellules d'énergie** → 4 cellules | Électricité 2 | Tournevis (gardé) | la moitié de la charge d'une Pile, 2 Pièces électroniques |
+| **Fabriquer des cellules d'énergie (batterie de voiture)** → 4 cellules | Électricité 3 | Tournevis (gardé) | 2 % de la charge d'une Batterie de voiture, 2 Pièces électroniques |
+| **Ouvrir une boîte de cellules d'énergie** → 16 cellules | — | — | 1 boîte (ou double-clic sur la boîte) |
+| **Ranger des cellules d'énergie dans une boîte** | — | — | 16 cellules |
+
+Le pistolet assemblé garde l'état du pistolet utilisé. Une batterie de voiture peut se recharger, une pile non : la batterie est la source de cellules la plus durable (⏳ recharge non vérifiée pour ce mod).
+
+**Où trouver les ingrédients**
+
+| Ingrédient | Endroits typiques |
+|---|---|
+| Pile | armoires à outils des garages et des magasins de pièces auto ; laboratoires, salles de classe, greniers ; boîtes de piles des magasins d'électronique |
+| Amplificateur | étagères des magasins d'électronique ; caisses d'outils d'ingénieur (greniers, placards, garages) ; en démontant un haut-parleur, une radio ou une télévision |
+| Pièces électroniques | étagères électriques des garages, magasins d'électronique, salles de sciences des écoles ; en démontant n'importe quel appareil au tournevis |
+| Ampoule | locaux d'entretien, réserves des stations-service ; en démontant une radio ou une télévision |
+| Batterie de voiture | magasins de pièces auto ; sous le capot de n'importe quelle voiture, au tournevis |
+| Pistolet M9, M1911, D-E, Revolver M36, M625, Magnum | armureries, casiers à armes des commissariats et des postes de sécurité, casiers militaires |
+| Tournevis | Tournevis, Tournevis improvisé, Couteau suisse ou Outil multifonction |
+
+**Apprendre la recette du pistolet**, au choix :
+- lire la revue *Récits palpitants du pistolet à rayons, vol. 1* (clic droit, « Lire ») ;
+- atteindre **Électricité 8** : la recette s'apprend toute seule (⏳ pas testé en jeu) ;
+- avec un pistolet à rayons déjà trouvé : clic droit, « Recherche d'artisanat » (⏳ pas testé en jeu).
+
+Les recettes de cellules et de la boîte sont connues dès le départ.
+
+## Dans le jeu
+
+### Se servir du pistolet
+
+1. **Charger** : touche « Recharger l'arme », avec des cellules d'énergie dans l'inventaire. Le pistolet prend **8 cellules**, une par une, comme un revolver. Une boîte s'ouvre par double-clic et donne 16 cellules.
+2. **Tirer** : on vise et on tire comme avec une arme à feu. Un éclair vert illumine les alentours à chaque tir. À vide, le pistolet grésille.
+3. **Les zombies** :
+   - un zombie tué par le rayon tombe en **squelette**, avec un crépitement et un éclair vert. Son cadavre reste un squelette ;
+   - chaque tir qui **blesse** un zombie a **10 %** de chance (réglable) de le **désintégrer** : il tombe d'un coup en squelette ;
+   - un zombie touché par le rayon puis achevé avec une autre arme laisse un cadavre normal.
+4. **Réparer** : clic droit sur le pistolet abîmé, « Réparer », avec **3 Pièces électroniques** ou un autre pistolet à rayons. Il faut **Électricité 4** (⏳ pas testé en jeu).
+
+Avec l'option du jeu « **Chances d'infliger des dégâts** » (réglée sur « Zombies uniquement » dans les préréglages du jeu), un tir qui rate son jet de précision touche quand même à l'écran mais ne fait aucun dégât. Ce tir-là ne désintègre jamais. C'est la règle de toutes les armes à feu du jeu.
+
+### Le pistolet comparé au Pistolet M9 du jeu
+
+| | Pistolet à rayons | Pistolet M9 |
+|---|---|---|
+| Dégâts | 0,9 à 1,4 : environ 45 % de plus | 0,6 à 1,0 |
+| Tête / bras ou jambe | ×3 / ×0,05 (règle de toutes les armes à feu) | pareil |
+| Précision de base | 50 | 50 |
+| Portée | 16 | 15 |
+| Munitions | 8 cellules, chargées une par une | 15 balles, chargeur |
+| Bruit pour les zombies | entendu à 50 cases | 100 cases |
+| Enrayage | jamais | rare |
+| Usure | 1 chance sur 80 par tir : s'use environ 2,5 fois plus vite | 1 sur 200 |
+| Poids | 1,6 | 1,5 |
+
+En pratique : 2 à 3 tirs au corps pour tuer un zombie, souvent un seul à la tête.
+
+### Options de partie
+
+Page **Retro Ray Gun** des options de la partie (le jeu affiche aussi le minimum, le maximum et la valeur par défaut).
+
+| Option | Par défaut | Min | Max | Effet |
+|---|---|---|---|---|
+| Chance de désintégration (%) | 10 | 0 | 100 | Chance qu'un tir qui blesse un zombie le désintègre |
+| Multiplicateur de dégâts du pistolet à rayons | 1,0 | 0,25 | 3,0 | Multiplie les dégâts. Un pistolet déjà existant est mis à jour quand on le prend en main. |
+| Multiplicateur de butin du pistolet à rayons | 1,0 | 0 | 5,0 | Multiplie la fréquence du pistolet, des cellules, de la boîte et de la revue. 0 = jamais (⏳ pas testé en jeu). |
+
+## Comment ça marche
+
+En une phrase : le mod écoute chaque coup du pistolet, marque le zombie touché, et le change en squelette au moment de sa mort ; la désintégration attend l'image suivante pour vérifier que le tir a vraiment blessé le zombie, puis le tue.
+
+- **Munition déclarée avant les scripts.** `media/registries.lua` enregistre `retroraygun:energy_cell` avec `AmmoType.register`, comme le demande la B42 depuis la 42.13 (vérifié : `ModRegistries.init`, 42.22.2).
+- **Squelette à la mort, jamais vivant.** Chaque coup du pistolet marque le zombie. À `OnZombieDead`, le mod libère la cible de visée (`releaseBallisticsTarget`) et appelle `setSkeleton(true)` ; le cadavre, créé ensuite, copie et sauvegarde cet état (vérifié : `IsoZombie.onKilled`, `IsoDeadBody`, 42.22.2). Pas de squelette vivant : quand on vise, le moteur suit 35 os par zombie alors que le modèle squelette en a 45, et viser un squelette vivant faisait planter le jeu (❌ en 0.1.0, corrigé en 0.2.0 ; vérifié : `libPZBullet`, `MaleBody.x`, `Male_Skeleton.x`).
+- **Désintégration.**
+  1. `OnWeaponHitCharacter` arrive avant que le jeu retire les dégâts (vérifié : `IsoGameCharacter.Hit`, 42.22.2). Le mod y fait le tirage et note la santé du zombie.
+  2. À l'image suivante (`OnTick`) : si la santé a baissé, le tir a porté, et le mod appelle `zombie:Kill(arme, tireur)` puis ajoute le zombie au compteur du tireur (`Kill` ne le fait pas, vérifié : `IsoGameCharacter.Kill`). Si la santé n'a pas bougé, le jeu a ignoré le tir (vérifié : `CombatManager.getHitData`) : rien ne se passe.
+  3. Seul le côté qui contrôle le zombie le tue : `zombie:isLocal()`, toujours vrai en solo. `isRemoteZombie()` ne convient pas : il vaut vrai en solo, faute de propriétaire réseau (❌ en 0.2.4, corrigé en 0.2.5 ; vérifié : `NetworkZombieComponent.isRemote`, `NetworkComponent.isLocal`).
+  4. Le Lua du jeu (Kahlua) n'a pas `next()` : le mod compte lui-même les zombies en attente (❌ en 0.2.2, corrigé en 0.2.3).
+- **Éclairs verts.** Une lumière `IsoLightSource` ajoutée avec `getCell():addLamppost()` puis retirée après 140 ms (tir), 220 ms (mort) ou 380 ms (désintégration). Le pistolet n'a pas de flamme de tir (pas de `MuzzleFlashModelKey`), mais le jeu ajoute toujours sa propre lumière de tir : l'éclair vert s'y ajoute (vérifié : `EffectsManager.startMuzzleFlash`).
+- **Multiplicateur de dégâts.** Au démarrage, le mod change les dégâts du script de l'arme (`DoParam`). Un pistolet déjà sauvegardé garde ses propres dégâts (vérifié : `HandWeapon.save`) : le mod les met à jour quand on le prend en main (`OnEquipPrimary`). ✅ testé en 0.2.6.
+- **Butin.** Les objets sont ajoutés aux listes `ProceduralDistributions` à `OnPreDistributionMerge`. Quand les options de la sauvegarde sont connues (`OnInitGlobalModData`), le mod remet ses lignes avec le bon multiplicateur et relance `ItemPickerJava.Parse()` (vérifié : ordre de `IsoWorld.init`).
+- **Recettes.** Pour une entrée qui se vide (pile, batterie), le nombre compte des utilisations : `71 [Base.Battery]` = la moitié d'une pile (`UseDelta 0.007`), `2000` = 2 % d'une batterie de voiture (`UseDelta 0.00001`). Les 2 piles de l'assemblage portent `ItemCount` : ce sont des piles entières (vérifié : `InputScript.isUsesPartialItem`). Le double-clic sur la boîte demande le nom complet de la recette, `RetroRayGun.RRG_OpenEnergyCellBox` (❌ en 0.1.0, corrigé en 0.2.0).
+- **Sons.** Tous synthétisés par `make_assets.py`, sans enregistrement. Les sons de rechargement n'ont aucune note de musique (refaits en 0.2.6). Plusieurs `clip` dans un son = une variante au hasard.
+
+## Compatibilité
+
+- **Multijoueur** : non testé. L'effet du rayon (`shared/`) tourne sur le serveur et chez chaque joueur, les éclairs et le son de désintégration chez les joueurs seulement (`client/`), le butin sur le serveur (`server/`). Serveur : `Mods=RetroRayGun` dans le `.ini`. Voir les risques dans « Limites connues ».
+- **Partie existante** : le mod peut être ajouté en cours de partie. Les recettes sont disponibles tout de suite ; le butin n'apparaît que dans les conteneurs pas encore générés (⏳ pas testé).
+- **Retirer le mod** : les objets du mod disparaissent de la partie ; les cadavres squelettes restent des squelettes, car c'est un état du jeu de base (⏳ pas testé). Faire une copie de la sauvegarde avant.
+- **Ce que le mod change dans le jeu de base** : aucun fichier du jeu n'est remplacé et aucune fonction du jeu n'est modifiée. Le mod ajoute des lignes aux listes de butin et écoute des événements. Ses fichiers de traduction portent les mêmes noms que ceux du jeu, mais le jeu les fusionne : le journal les signale comme « overrides » sans conséquence (vérifié : `Translator.loadFiles` → `tryFillMapFromMods`, 42.22.2).
+- **Autres mods** : testé en même temps que le mod Plasma Saber, sans conflit. Tous les noms sont préfixés (`RetroRayGun.`, `RRG_`, `retroraygun:`).
+
+## Limites connues
+
+- ⚠️ **Les laboratoires ne donnent rien.** La liste de butin `LaboratoryLockers` n'est tirée par aucune pièce du jeu en 42.22.2 : le pistolet, les cellules, la boîte et la revue qui y sont rangés n'apparaissent jamais. La boîte n'a donc qu'une seule liste de butin, les munitions de l'armée, en plus des boîtes posées à côté d'un pistolet trouvé. Correction proposée pour la prochaine version : utiliser `TestingLab`, la liste propre aux laboratoires (87 laboratoires dans 13 bâtiments : Louisville, dont l'hôpital St. Peregrin et l'université, le complexe souterrain, Fallas Lake, Riverside, Rosewood, West Point, l'aéroport de Louisville, et un abattoir hors ville à l'est d'Irvington). Avec les mêmes poids : pistolet ≈ 1,6 %, cellule ≈ 3,1 %, boîte ≈ 0,8 %, revue ≈ 0,4 % par meuble de laboratoire.
+- **Les librairies ne donnent presque jamais la revue.** Sa liste `BookstoreMisc` passe après d'autres listes obligatoires : 0 % sur les 3 premières étagères. Piste : `BookstoreFantasySciFi`, une étagère de science-fiction par librairie.
+- ⚠️ **Noms d'options et description Workshop.** L'infobulle de l'option « Chance de désintégration » parle de l'option « chance de dégâts » : son nom en jeu est « Chances d'infliger des dégâts ». La description Workshop (`workshop.txt`) parle de « labs » et de « bookstores », qui ne donnent rien, et de « electronics scrap » au lieu du nom anglais du jeu « Scrap Electronics » ; elle contient aussi une ligne « Mod ID » que le jeu ajoute lui-même à la publication. À corriger dans la prochaine version.
+- **Multijoueur : jamais testé.** Le code du jeu laisse prévoir ces problèmes (⏳) :
+  - sur le serveur, `isLocal()` vaut aussi vrai pour un zombie possédé par un joueur (`NetworkZombieManager.moveZombie`) : le serveur et le joueur pourraient tous deux appeler `Kill`, et compter le zombie deux fois ;
+  - le jeu ne tue jamais un zombie côté joueur en multijoueur (`die()` sur le serveur, vérifié : `IsoGameCharacter.hitConsequences`). Piste : ne désintégrer que sur le serveur ;
+  - les autres joueurs ne voient probablement pas l'éclair vert du tir.
+- Un zombie touché par le rayon qui meurt ensuite sans nouveau coup d'arme (feu, chute…) devient quand même squelette (⏳).
+- La revue n'a pas le `OnCreate` des revues du jeu (`ItemCodeOnCreate.onCreateRecipeMagazine`), qui sert au suivi « déjà lu » (⏳ effet non vérifié).
+- Pas encore testé en jeu : les recettes d'assemblage et de cellules, la réparation, le rangement dans une boîte, le multiplicateur de butin, l'apprentissage à Électricité 8 et par recherche.
+
+## Langues
+
+| Langue | Code | Fichiers |
+|---|---|---|
+| Français | FR | `mod/.../42/media/lua/shared/Translate/FR/` (`ItemName`, `Recipes`, `Tooltip`, `Sandbox`) |
+| Anglais | EN | `mod/.../42/media/lua/shared/Translate/EN/` (mêmes fichiers) |
+
+## Questions fréquentes
+
+- **Je ne trouve jamais le pistolet.** Il est rare : voir « Où le trouver ». Le plus simple est souvent de le fabriquer. L'option « Multiplicateur de butin du pistolet à rayons » le rend plus fréquent (dans une nouvelle partie, ou pour les conteneurs pas encore générés).
+- **Mes tirs touchent mais le zombie ne bronche pas.** C'est l'option du jeu « Chances d'infliger des dégâts » : un tir qui rate son jet de précision touche à l'écran sans faire de dégâts. C'est la même chose pour toutes les armes à feu du jeu.
+- **Je n'ai jamais vu de désintégration.** Elle n'arrive que sur un tir qui blesse sans tuer, avec 10 % de chance par défaut. Pour la voir, mettre « Chance de désintégration (%) » à 100 et « Multiplicateur de dégâts du pistolet à rayons » à 0,25 dans une nouvelle partie.
+- **Puis-je retirer le mod ?** Oui, mais ses objets disparaissent de la partie. Faire une copie de la sauvegarde avant.
+
+## Signaler un bug
+
+Donner la version du jeu, la version du mod (`modversion` dans `mod.info`), la liste des mods actifs, et les lignes autour de l'erreur dans `~/Zomboid/console.txt`. Essayer d'abord avec ce mod seul. Le mod y écrit ses propres lignes `[RetroRayGun]` : deux au chargement du butin, et, avec le jeu lancé en `-debug`, une par coup du pistolet.
+
+**Astuce pour le mode debug.** Avec `-debug`, Ctrl+A et Ctrl+D sont des raccourcis cachés du jeu : apparition d'un taureau (plante en solo) et mort instantanée. Si Ctrl sert à viser, visez au clic droit.
+
+## Pour développer
 
 | Chemin | Rôle |
 |---|---|
 | `mod/` | le mod, au format d'un élément du Workshop (`workshop.txt`, `preview.png`, `Contents/mods/RetroRayGun/42/...`) |
+| `mod/.../42/media/registries.lua` | déclare la munition `retroraygun:energy_cell` |
 | `mod/.../42/media/scripts/RetroRayGun/` | objets, recettes, réparation, sons, modèles |
 | `mod/.../42/media/lua/shared/RetroRayGun/RRG_Effect.lua` | effet du rayon (squelette, désintégration) et multiplicateur de dégâts |
 | `mod/.../42/media/lua/client/RetroRayGun/RRG_ClientFX.lua` | éclairs verts et son de désintégration |
@@ -25,79 +226,170 @@ Pas encore publié sur le Workshop, multijoueur non testé. L'état des tests en
 | `make_model.py` | génère le modèle 3D du pistolet (`.x`) et sa texture |
 | `make_assets.py` | génère icônes, textures de la cellule, de la boîte et de la revue, affiche, aperçu et sons |
 | `preview_model.py` | dessine un modèle `.x` en image, pour le vérifier sans Blender |
-| `preview_RayGun.png` | rendu du modèle actuel |
-| `dev/` | outils de vérification : lecture du code du jeu, test hors jeu de l'effet du rayon, analyse des sons (voir [Sources et outils](#sources-et-outils)) |
+| `preview_RayGun.png` | rendu du modèle actuel (même image que `docs/images/rendu_pistolet.png`) |
+| `dev/` | outils de vérification : lecture du code du jeu, test hors jeu de l'effet du rayon, analyse des sons |
+| `docs/images/` | images de ce README |
 | `reports/`, `research_notes/` | recherche sur la création de mods B42, avec ses sources web |
 
-Les scripts Python n'utilisent que Python standard. Le test Lua demande un interpréteur Lua 5.1 ou plus récent (`brew install lua`).
+Les scripts Python n'utilisent que Python standard (`python3 -I -B`). Le test Lua demande un interpréteur Lua 5.1 ou plus récent (`brew install lua`).
 
-## Installation pour le développement
-
-Le jeu lit le mod dans `~/Zomboid/Workshop/RetroRayGun`. Ce dossier est un lien symbolique vers `mod/` :
+**Installation pour le développement.** Le jeu lit le mod dans `~/Zomboid/Workshop/RetroRayGun`, un lien symbolique vers `mod/` :
 
 ```sh
 ln -s "$PWD/mod" ~/Zomboid/Workshop/RetroRayGun
 ```
 
-## Regénérer les fichiers
+**Regénérer les fichiers** (`make_assets.py` utilise le modèle 3D : lancer `make_model.py` d'abord) :
 
 ```sh
-python3 -I make_model.py mod/Contents/mods/RetroRayGun/42
-python3 -I make_assets.py mod/Contents/mods/RetroRayGun mod
-python3 -I preview_model.py mod/Contents/mods/RetroRayGun/42/media/models_X/RetroRayGun/RayGun.x \
+python3 -I -B make_model.py mod/Contents/mods/RetroRayGun/42
+python3 -I -B make_assets.py mod/Contents/mods/RetroRayGun mod
+python3 -I -B preview_model.py mod/Contents/mods/RetroRayGun/42/media/models_X/RetroRayGun/RayGun.x \
     mod/Contents/mods/RetroRayGun/42/media/textures/RetroRayGun/RayGun.png preview_RayGun.png
 ```
 
-`make_assets.py` utilise le modèle 3D : lancer `make_model.py` d'abord.
+**Images de ce README** (`docs/images/`). Les icônes et la couverture sont agrandies sans flou avec `png_tools.py` du skill `pz-mod-docs` de Claude Code, le rendu avec `preview_model.py` :
+
+```sh
+M=mod/Contents/mods/RetroRayGun/42/media/textures
+PNG=~/.claude/skills/pz-mod-docs/scripts/png_tools.py
+cp mod/Contents/mods/RetroRayGun/42/poster.png docs/images/affiche.png
+for f in RayGun:pistolet EnergyCell:cellule EnergyCellBox:boite RayGunMagazine:revue; do
+    python3 -I -B $PNG upscale $M/Item_RRG_${f%%:*}.png docs/images/icone_${f##*:}.png 4
+done
+python3 -I -B $PNG upscale $M/RetroRayGun/RayGunMagazine.png docs/images/couverture_revue.png 6
+python3 -I -B preview_model.py mod/Contents/mods/RetroRayGun/42/media/models_X/RetroRayGun/RayGun.x \
+    $M/RetroRayGun/RayGun.png docs/images/rendu_pistolet.png
+```
+
+**Avant chaque version :**
+- `luac -p` sur chaque fichier Lua du mod ;
+- `lua dev/test_effect.lua mod/Contents/mods/RetroRayGun/42/media/lua/shared/RetroRayGun/RRG_Effect.lua` doit passer ;
+- les appels Lua sont vérifiés contre Umbrella et contre les fonctions de base du jeu (Kahlua et `stdlib.lua`) ;
+- les scripts sont vérifiés contre pz-scripts-data.
 
 ## Sources et outils
 
-Toutes les sources sur lesquelles le mod s'appuie. Quand elles se contredisent ou se taisent, c'est le code du jeu qui a raison.
+Toutes les sources du mod, vérifiées le 27/11/2026 avec le jeu 42.22.2. Quand elles se contredisent ou se taisent, c'est le code du jeu qui a raison.
+
+### Ressources de tiers
+
+Aucune. Tout ce que contient `mod/` vient de ce dépôt :
+
+- le modèle 3D du pistolet et sa texture sont générés par `make_model.py` ;
+- les icônes, les textures de la cellule, de la boîte et de la revue, l'affiche, l'aperçu et les 16 sons sont générés par `make_assets.py`. Les sons sont synthétisés en Python : aucun son enregistré ni importé ;
+- les scripts, le Lua, les traductions, `mod.info` et `workshop.txt` sont écrits à la main.
+
+Relancer les deux scripts redonne les 28 fichiers binaires de `mod/` à l'octet près.
+
+Le mod réutilise aussi des éléments du jeu, sans les copier. Il les désigne par leur nom, et le jeu les charge depuis ses propres fichiers :
+
+| Élément du jeu | Sert à | Où dans le mod |
+|---|---|---|
+| Maillage `WorldItems/Battery` (la pile) | Cellule d'énergie, avec une texture du mod | `RRG_Models.txt` |
+| Maillage `WorldItems/HandGunAmmoBox` (boîte de balles) | Boîte de 16 cellules, avec une texture du mod | `RRG_Models.txt` |
+| Maillage `WorldItems/Magazine` | Revue posée au sol, avec une texture du mod | `RRG_Models.txt` |
+| Modèle `Magazine` (maillage et texture du jeu) | Revue tenue en main | `RRG_Items.txt` (`StaticModel`) |
+| Points d'attache `world` et `Bip01_Prop2` du pistolet M9 (modèle `Handgun03`) | Position du pistolet dans la main et au sol : valeurs recopiées | `RRG_Models.txt` |
+| Sons `M9Break`, `M9Drop`, `BulletImpact`, `BoxOfRoundsPlaceAll`, `BoxOfRoundsPlaceOne` | Arme cassée, arme lâchée, impact, boîte posée | `RRG_Items.txt` |
+| Disposition des textures `Battery.png`, `BoxOfRounds38Special.png`, `MagazineElectronics1.png` | Les textures du mod sont dessinées aux mêmes endroits, pour coller aux maillages du jeu. Les images du jeu ne sont pas lues. | `make_assets.py` |
+
+Les recettes utilisent aussi des objets du jeu (pistolets, pièces électroniques, amplificateurs, ampoule, piles, batteries de voiture), ses actions (`MakingElectrical`, `OpenAmmoBox`, `PlaceAmmoInBox`) et ses animations (`Handgun`, `Run_Weapon2`).
 
 ### Documentation et API
 
 Rangées dans `tools/`, qui n'est pas versionné : à re-télécharger sur une autre machine.
 
-| Source | Rôle | Dans `tools/` |
+| Source | Rôle | Version |
 |---|---|---|
-| [Umbrella](https://github.com/PZ-Umbrella/Umbrella) (version 42.22.0) | API Lua du jeu pour l'éditeur : autocomplétion et erreurs dans VS Code avec l'extension EmmyLua. `.emmyrc.json` (local, non versionné) pointe dessus. Ne signale pas les fonctions Lua standard absentes du jeu (`next`). | `Umbrella/` |
-| [PZ-API-Docs](https://pz-wiki-modding.github.io/PZ-API-Docs/) et ses données [pz-scripts-data](https://github.com/PZ-Wiki-Modding/pz-scripts-data) | Chaque clé de script (objets, recettes, sons, modèles…), avec les clés obsolètes ou inutiles. Données générées pour la 42.21. | `PZ-API-Docs/` |
-| [ZomboidDecompiler](https://github.com/demiurgeQuantified/ZomboidDecompiler) | Transforme le Java du jeu en code lisible. Téléchargé, pas encore lancé : le code du jeu est lu avec `dev/jdis.py` à la place. | `ZomboidDecompiler/` |
-| [PZwiki](https://pzwiki.net/wiki/Modding) | Guides de modding. Bloque la lecture automatique, à consulter dans le navigateur. | — |
-| Rapport de recherche (`reports/`) | Création d'un mod B42 de A à Z, avec ses sources web : guides, forums de The Indie Stone, dépôts GitHub de mods. | — |
+| [Umbrella](https://github.com/PZ-Umbrella/Umbrella) | API Lua du jeu pour l'éditeur : autocomplétion et erreurs dans VS Code avec l'extension EmmyLua. `.emmyrc.json` (local, non versionné) pointe dessus. Ne signale pas les fonctions Lua standard absentes du jeu (`next`). | [release 42.22.2](https://github.com/PZ-Umbrella/Umbrella/releases) (tag 42.22.0, 9/11/2026), la même dans `tools/` |
+| [PZ-API-Docs](https://pz-wiki-modding.github.io/PZ-API-Docs/) et ses données [pz-scripts-data](https://github.com/PZ-Wiki-Modding/pz-scripts-data) | Chaque clé de script (objets, recettes, sons, modèles…), avec les clés obsolètes ou inutiles | Site en ligne : 42.22.2. Copie dans `tools/` : données de la 42.21.0 |
+| [ZomboidDecompiler](https://github.com/demiurgeQuantified/ZomboidDecompiler) | Transforme le Java du jeu en code lisible. Dépôt archivé par son auteur. Téléchargé, jamais lancé : le code du jeu est lu avec `dev/jdis.py`. | — |
+| PZwiki (pzwiki.net) | Guides de modding. Bloque la lecture automatique (erreur 403) : à consulter dans le navigateur | — |
+| Rapport de recherche (`reports/`, notes dans `research_notes/`) | Création d'un mod B42 de A à Z, écrit pendant la 0.1.0 avec le jeu 42.21 (voir « Sources web du rapport ») | — |
 
 ### Code du jeu (42.22.2)
 
-Fichiers lus : scripts vanilla (`media/scripts/generated/`), Lua vanilla (`media/lua/`) et classes Java de `projectzomboid.jar`. Les classes sont lues avec `dev/jdis.py` et `dev/members.py`. Ce qui y a été vérifié :
+Fichiers lus : scripts vanilla (`media/scripts/generated/`), Lua vanilla (`media/lua/`), `stdlib.lua` et les classes Java de `projectzomboid.jar`, lues avec `dev/jdis.py` et `dev/members.py`.
 
 | Comportement | Vérifié dans |
 |---|---|
-| Plantage en visant un squelette vivant : 35 os suivis contre 45 dans le modèle squelette | `libPZBullet` (`PZBallisticsTarget::updateSkeletonBoneTransforms`), `Male_Skeleton.x` |
-| `OnWeaponHitCharacter` se déclenche avant les dégâts. Les dégâts sont retirés de la santé pendant le coup. Un coup mortel appelle aussitôt `OnZombieDead`, puis le cadavre copie l'état squelette. | `IsoGameCharacter.Hit`, `CombatManager.applyDamage`, `IsoGameCharacter.applyDamage`, `Kill`, `IsoDeadBody` |
-| Dégâts ×3 à la tête et ×0,05 dans un membre, pour toute arme à feu | `CombatManager.applyRangeHitLocationDamage` |
-| Tirs « ignorés » avec l'option « Les armes à feu utilisent une chance de dégâts » | `CombatManager.getHitData` |
+| Viser un squelette vivant fait planter le jeu : le modèle squelette a 45 os, le moteur en suit 35 | `libPZBullet` (`PZBallisticsTarget::updateSkeletonBoneTransforms`), `models_X/Skinned/Male_Skeleton.x` |
+| `OnWeaponHitCharacter` se déclenche avant le calcul des dégâts | `IsoGameCharacter.Hit` |
+| Les dégâts sont encore réduits, puis retirés de la santé pendant le coup | `IsoGameCharacter.hitConsequences`, `CombatManager.applyGlobalDamageReductionMultipliers`, `CombatManager.applyDamage`, `IsoGameCharacter.applyDamage` |
+| Un coup mortel compte le zombie tué, puis appelle `Kill`. `OnZombieDead` arrive avant la création du cadavre. | `IsoGameCharacter.hitConsequences`, `IsoGameCharacter.Kill`, `IsoZombie.onKilled` |
+| Le cadavre copie l'état squelette du zombie et le sauvegarde | `IsoDeadBody` (constructeur, `save`, `load`) |
+| Dégâts ×3 à la tête, ×0,05 dans un bras ou une jambe, pour toute arme à feu | `CombatManager.applyRangeHitLocationDamage`, `CombatConfigKey` |
+| Tirs « ignorés » avec l'option « Chances d'infliger des dégâts » (« Zombies uniquement » ou « Toutes les cibles ») | `CombatManager.getHitData` |
 | Une poussée utilise l'arme « mains nues » | `SwipeStatePlayer.doAttack` |
-| L'événement de coup arrive aussi sur le serveur et chez les joueurs proches | `IsoGameCharacter.Hit` |
-| `isRemoteZombie()` vaut vrai en solo ; `isLocal()` est la bonne fonction | `NetworkZombieComponent.isRemote`, `IsoGameCharacter.isLocal` |
-| Le Lua du jeu n'a pas `next()` | `se/krka/kahlua/stdlib/BaseLib`, `TableLib` |
-| Un pistolet garde ses propres dégâts dans la sauvegarde | `HandWeapon` (sauvegarde des dégâts min/max) |
-| La flamme de tir utilise des textures imposées (on peut seulement la retirer) ; la couleur de la trace n'est pas modifiable | `EffectsManager` |
+| L'événement de coup part aussi quand un coup arrive par le réseau (multijoueur pas encore testé) | `IsoGameCharacter.Hit`, `zombie/network/fields/hit/Hit.process` |
+| `isRemoteZombie()` vaut vrai quand le zombie n'a pas de propriétaire réseau, donc en solo ; `isLocal()` est la bonne fonction en solo. En multijoueur, le serveur reçoit aussi le propriétaire du zombie, donc `isLocal()` y vaut vrai (⏳ voir « Limites connues ») | `IsoZombie.isRemoteZombie`, `NetworkZombieComponent.isRemote`, `NetworkComponent.isLocal`, `NetworkZombieManager.moveZombie` |
+| Le Lua du jeu n'a pas `next()` | `se/krka/kahlua/stdlib/BaseLib`, `TableLib`, `stdlib.lua` |
+| Un pistolet garde ses propres dégâts dans la sauvegarde | `HandWeapon.save`, `HandWeapon.load` |
+| `KnockdownMod`, `MultipleHitConditionAffected` et `ToHitModifier` sont lus mais jamais utilisés | `HandWeapon`, `Item` ; pz-scripts-data (`deprecated`) |
+| La flamme de tir dépend de `MuzzleFlashModelKey` (on peut seulement la retirer) ; le jeu ajoute toujours sa propre lumière de tir ; la couleur de la trace n'est pas modifiable | `EffectsManager.startMuzzleFlash`, `CombatManager.attackCollisionCheck` |
 | Un `%` dans une traduction s'écrit `%%` | `Translator` (`String.format`) |
+| Une valeur hors limites tapée dans les options de partie est refusée et notée dans le journal | `DoubleConfigOption.setValue` |
+| Un nom de recette sans module est cherché dans `Base` (d'où `RetroRayGun.RRG_OpenEnergyCellBox` pour le double-clic) | `ScriptBucketCollection.getScript`, `Item.DoParam`, `ISInventoryPane.lua` |
 | Raccourcis cachés Ctrl+A, Ctrl+D… en mode `-debug` | `NetworkPlayerAI.checkDebugInput` |
 | Le jeu charge les mods depuis le Workshop, les abonnements Steam et `~/Zomboid/mods` | `ZomboidFileSystem.getAllModFolders` |
-| Précision de base des pistolets (`HitChance 50`), dégâts des armes | `media/scripts/generated/items/weapon.txt` |
+| Déclarer la munition avant les scripts | `AmmoType.register` |
+| Relire le butin après un changement d'option | `ItemPickerJava.Parse` |
+| Éclairs de lumière | `IsoLightSource`, `IsoCell.addLamppost`, `IsoCell.removeLamppost` |
+| `OnWeaponSwingHitPoint` part à chaque attaque | `CombatManager.attackCollisionCheck` |
+| Précision de base des pistolets (`HitChance 50`), dégâts des armes (revolver de patrouille, modèle M625 : 0,95 à 1,4) | `media/scripts/generated/items/weapon.txt`, `models_weapons.txt` |
+| Repère et points d'attache du pistolet M9 (`Handgun03`, fichier `M9_Pistol.x`) | `models_weapons.txt`, `models_X/weapons/firearm/M9_Pistol.x` |
+| Recette apprise d'office à Électricité 8, comme la radio HAM de fortune | `recipes/recipes_radio.txt` |
+| Charge d'une pile (`UseDelta 0.007`) et d'une batterie de voiture (`0.00001`) | `items/drainable.txt` |
+| Réparations déclarées dans le module `Base` | `fixing.txt` |
+| Poids du butin à comparer (armes des prêteurs sur gages : 1 à 10) | `media/lua/server/Items/ProceduralDistributions.lua` |
+
+### Sources web du rapport
+
+Le rapport de recherche (`reports/`) cite ces pages, ouvertes le 27/11/2026.
+
+| Source | Sur quoi |
+|---|---|
+| Notes de version de The Indie Stone sur Steam : [42.13.0](https://store.steampowered.com/news/app/108600/view/1818752592122972), [42.15.0](https://store.steampowered.com/news/app/108600/view/1826362059930323), [42.17.0](https://steamcommunity.com/games/108600/announcements/detail/573787410484167427), [42.18.0](https://store.steampowered.com/news/app/108600/view/1832065502820909), [42.20.0](https://store.steampowered.com/news/app/108600/view/1839676055882259), [42.20.1](https://steamcommunity.com/games/108600/announcements/detail/676254354515165255), [42.20.4](https://steamcommunity.com/games/108600/announcements/detail/715662120170029188), [42.21 Unstable](https://store.steampowered.com/news/app/108600/view/1844751498218925), [42.21 Stable](https://store.steampowered.com/news/app/108600/view/1844751498231307), [42.22 Pre-Release](https://store.steampowered.com/news/app/108600/view/1847286114049399), [42.22.2](https://store.steampowered.com/news/app/108600/view/1848664643355564) | Ce qui a changé pour les mods à chaque version : registres (42.13), traductions JSON (42.15), `%%` (42.20.1), dégâts calculés par le serveur (42.22) |
+| [Plans de la B42 Stable](https://store.steampowered.com/news/app/108600/view/1839041357029453), [Patching a Zero Day Exploit](https://store.steampowered.com/news/app/108600/view/1829528821304702), [A Note on Java Mods and Modding](https://store.steampowered.com/news/app/108600/view/1847286114028340) | Branches du jeu, sécurité, position de The Indie Stone sur les mods Java |
+| [PZ-API-Docs](https://pz-wiki-modding.github.io/PZ-API-Docs/) : [item](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/item.html), [craftRecipe](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/craftrecipe.html), [model](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/model.html), [sound](https://pz-wiki-modding.github.io/PZ-API-Docs/scripts/sound.html), [traductions](https://pz-wiki-modding.github.io/PZ-API-Docs/translations/translation_files.html), [butin](https://pz-wiki-modding.github.io/PZ-API-Docs/mapping/procedural_distributions.html) | Clés des scripts, traductions, butin |
+| [PZ-JavaDocs](https://albion.codeberg.page/PZ-JavaDocs/) | Classes Java du jeu |
+| Guides de demiurgeQuantified : [Modules](https://github.com/demiurgeQuantified/PZModdingGuides/blob/main/guides/Modules.md), [SandboxOptions](https://github.com/demiurgeQuantified/PZModdingGuides/blob/main/guides/SandboxOptions.md), [LoadOrder](https://github.com/demiurgeQuantified/PZModdingGuides/blob/main/guides/LoadOrder.md), [Optimisation](https://github.com/demiurgeQuantified/PZModdingGuides/blob/main/guides/Optimisation.md), [RemoteDebugging](https://github.com/demiurgeQuantified/PZModdingGuides/blob/main/guides/RemoteDebugging.md) (dépôt archivé) ; [PZEventStubs](https://github.com/demiurgeQuantified/PZEventStubs) (archivé, ancien) | Modules, options de partie, ordre de chargement, performances, débogage Java, événements |
+| [pz-modding-guide](https://github.com/gotmayonase/pz-modding-guide) (gotmayonase) ; [guide Supercraft](https://wiki.supercraft.host/wiki/project-zomboid/build_a_project_zomboid_mod/) | Guides de modding B42 (avec quelques erreurs, relevées dans le rapport) |
+| [Guide de ZombieBuddy](https://github.com/zed-0xff/ZombieBuddy/blob/master/doc/ModdingGuide.md), [ZBHelloWorld](https://github.com/zed-0xff/ZBHelloWorld) | Mods Java (non utilisés par ce mod) |
+| [io_directx_x](https://github.com/SaintBaron/io_directx_x) | Module Blender pour les fichiers `.x` (non utilisé : le modèle est généré sans Blender) |
+| Discussions Steam : [formats 3D](https://steamcommunity.com/workshop/discussions/18446744073709551615/4699034922677165346/?appid=108600), [[B42] Homemade Things](https://steamcommunity.com/workshop/filedetails/discussion/3391325510/592888305856614524), [Starlit Library, notes de version](https://steamcommunity.com/sharedfiles/filedetails/changelog/3378285185), [accord légal du Workshop](https://steamcommunity.com/sharedfiles/workshoplegalagreement) | Import des modèles, validation des recettes, mods cassés par la 42.13, publication |
+
+Sept autres adresses du rapport n'ont pas pu être lues. Six sont sur des sites qui bloquent la lecture automatique : 2 pages PZwiki, un sujet du forum de The Indie Stone, la page « modding policy » de projectzomboid.com et 2 pages de catalogue.smods.ru. La septième est une discussion Steam supprimée. Elles ne sont pas reprises ici.
 
 ### Mods d'autres auteurs étudiés
 
-Lus dans le dossier du Workshop de Steam (`steamapps/workshop/content/108600/<numéro>`), sans rien en copier.
+Lus dans le dossier du Workshop de Steam (`steamapps/workshop/content/108600/<numéro>`). Rien n'en est copié : les seules lignes communes avec le mod sont des clés de script ou des tournures Lua courantes.
 
-| Mod (numéro Workshop) | Ce qui a servi |
+| Mod (auteur) | Ce qui a servi |
 |---|---|
-| Fletcher: Archery Overhaul (3813857786) | `media/registries.lua` (enregistrer un identifiant avant les scripts, B42.13+), éclair lumineux temporaire (`BlastFX.lua` : `IsoLightSource` + `addLamppost`), scripts de modèles |
-| US Military Grenades [B42] (3745718141) | Éclair lumineux (`FlareHandler.lua`), scripts de modèles |
-| Legendary Tactical Weapons (3689524052) | Scripts de modèles d'armes (`LTW_Models.txt`), traductions |
-| ZombieBuddy (3619862853) | Lancer le jeu avec ZombieBuddy et `-debug` (son README) |
-| ModTemplate (créé par le jeu dans `~/Zomboid/Workshop/ModTemplate`) | Structure d'un mod B42 et d'un élément du Workshop |
+| [Fletcher: Archery Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3813857786) (Fletcher team) | `media/registries.lua` (enregistrer un identifiant avant les scripts, B42.13+), éclair lumineux temporaire (`BlastFX.lua` : `IsoLightSource` + `addLamppost`), scripts de modèles |
+| [US Military Grenades [B42]](https://steamcommunity.com/sharedfiles/filedetails/?id=3745718141) (Corvus) | Éclair lumineux (`FlareHandler.lua`), scripts de modèles |
+| [Legendary Tactical Weapons](https://steamcommunity.com/sharedfiles/filedetails/?id=3689524052) | Scripts de modèles d'armes (`LTW_Models.txt`), traductions, butin relu après le chargement des options (`LTW_sandbox.lua`) |
+| [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) (Zed, [GitHub](https://github.com/zed-0xff/ZombieBuddy)) | Lancer le jeu avec ZombieBuddy et `-debug` (son README) |
+| ModTemplate (livré avec le jeu dans `Contents/Java/Workshop/`, copié dans `~/Zomboid/Workshop/`) | Structure d'un élément du Workshop (`workshop.txt`, `preview.png`, `Contents/mods/`). C'est un modèle de mod de carte, sans dossier `42/` ni `common/`. |
+
+### Outils
+
+Outils du dépôt, en Python standard (`python3 -I -B`) ou en Lua :
+
+| Outil | Rôle |
+|---|---|
+| `make_model.py` | Génère le modèle 3D du pistolet (`.x`) et sa texture, dans le repère du pistolet M9 du jeu |
+| `make_assets.py` | Génère icônes, textures, affiche, aperçu et sons (synthèse) |
+| `preview_model.py` | Dessine un modèle `.x` texturé en image, pour le vérifier sans Blender |
+| `dev/jdis.py` | Désassemble une méthode d'une classe du jeu : `python3 -I -B dev/jdis.py IsoZombie.class isRemoteZombie` |
+| `dev/members.py` | Liste les champs et méthodes d'une classe du jeu |
+| `dev/test_effect.lua` | Simule l'effet du rayon hors jeu (tir qui porte, tir ignoré, mort du tir, multijoueur), avec le comportement vérifié du jeu. Les bugs des 0.2.2 et 0.2.4 y échouent. |
+| `dev/analyse_sons.py` | Dit si un son est une note ou un bruit (part d'énergie des bandes les plus fortes) |
+
+Outils de documentation, hors du dépôt (skill `pz-mod-docs` de Claude Code) : `pz_where.py` (liste de butin → pièces → villes et coordonnées, pour « Où le trouver »), `png_tools.py` (agrandit les icônes sans flou, planches d'images), `check_readme.py` (contrôle final du README).
+
 
 ### Tests en jeu
 
@@ -105,32 +397,12 @@ Après chaque test, ces fichiers sont lus en lecture seule. Les résultats vont 
 
 | Fichier | Ce qu'on y trouve |
 |---|---|
-| `~/Zomboid/console.txt` | Journal de la dernière partie, avec les lignes `[RetroRayGun]` en mode `-debug` |
+| `~/Zomboid/console.txt` | Journal de la dernière partie, avec les lignes `[RetroRayGun]` (celles des tirs en mode `-debug`) |
 | `~/Zomboid/Logs/<date>_DebugLog.txt` | Le même journal, avec l'heure de chaque ligne : sert à savoir quelle version du mod était chargée |
-| `~/Zomboid/Saves/<mode>/<partie>/players.db` | Recettes connues du personnage (le jeu n'écrit rien quand on lit une revue) |
+| `~/Zomboid/Saves/<mode>/<partie>/players.db` | Recettes connues du personnage (le jeu n'écrit rien dans le journal quand on lit une revue) |
 | `~/Zomboid/Saves/<mode>/<partie>/map_sand.bin` | Options de la partie |
-| `~/Library/Logs/DiagnosticReports/`, `hs_err_pid*.log` | Rapports de plantage natif (macOS, Java) |
+| `~/Library/Logs/DiagnosticReports/`, `hs_err_pid*.log` (dossier `Contents/Java/` du jeu) | Rapports de plantage natif (macOS, Java) |
 
-### Outils de vérification (`dev/`)
+### Droits
 
-| Outil | Rôle |
-|---|---|
-| `dev/jdis.py` | Désassemble une méthode d'une classe du jeu : `python3 -I dev/jdis.py IsoZombie.class isRemoteZombie` |
-| `dev/members.py` | Liste les champs et méthodes d'une classe du jeu |
-| `dev/test_effect.lua` | Simule l'effet du rayon hors jeu (tir qui porte, tir ignoré, mort du tir, multijoueur), avec le comportement vérifié du jeu. Les bugs des 0.2.2 et 0.2.4 y échouent. |
-| `dev/analyse_sons.py` | Dit si un son est une note ou un bruit (part d'énergie des bandes les plus fortes) |
-
-Avant chaque version :
-- `luac -p` sur chaque fichier Lua du mod ;
-- `lua dev/test_effect.lua mod/Contents/mods/RetroRayGun/42/media/lua/shared/RetroRayGun/RRG_Effect.lua` doit passer ;
-- les appels Lua sont vérifiés contre Umbrella et contre les fonctions de base de Kahlua ;
-- les scripts sont vérifiés contre pz-scripts-data.
-
-## Notes techniques
-
-- **Jamais de squelette vivant.** Quand on vise avec une arme à feu, le moteur suit 35 os par zombie, alors que le modèle squelette du jeu en a 45. Viser un squelette vivant fait planter le jeu (`libPZBullet`). Le mod ne transforme donc les zombies qu'au moment de leur mort.
-- **Désintégration.** Le tirage se fait dans `OnWeaponHitCharacter`, qui se déclenche avant l'application des dégâts. La décision attend le tick suivant :
-  - si la santé du zombie a baissé, le tir a porté : `zombie:Kill(arme, tireur)` le tue comme le jeu le ferait ;
-  - sinon, c'est un tir dont le jeu a ignoré les dégâts (option « Les armes à feu utilisent une chance de dégâts »), et rien ne se passe.
-- **Lua du jeu.** Le jeu utilise Kahlua, un Lua 5.1 incomplet : il n'a pas la fonction standard `next()`, par exemple, et Umbrella ne le signale pas. En cas de doute, chercher le nom de la fonction dans les classes `se/krka/kahlua/stdlib/` de `projectzomboid.jar`.
-- **Mode debug.** Avec `-debug`, Ctrl+A et Ctrl+D sont des raccourcis cachés du jeu : apparition d'un taureau (plante en solo) et mort instantanée. Si Ctrl sert à viser, visez au clic droit.
+© 2026 fb1cc8d3. Tous droits réservés (dépôt privé). Le mod ne contient aucune ressource de tiers. Project Zomboid est un jeu de The Indie Stone ; ce mod n'est pas officiel.
