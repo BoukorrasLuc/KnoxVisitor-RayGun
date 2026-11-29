@@ -23,6 +23,8 @@ Demande du joueur : « le pistolet devrait être très puissant : un tir et le z
 - ✅ `luac -p` sur tous les fichiers Lua ; JSON des traductions valides ;
 - ✅ `dev/test_effect.lua` (Lua 5.5) : 16 cas OK. Nouveaux : un tir tue à 3,8, 3,5, 1,8 et 0,5 de santé, dans un bras ou une jambe, au corps, à la tête, avec des dégâts minuscules (multiplicateur 0,25) ; tir ignoré = santé rendue à l'identique ; deux tirs avant l'image suivante ; santé déjà sous 0,0001 laissée telle quelle ; désintégration seulement visuelle (jamais de `Kill` du mod, zombie compté une fois) ; une autre arme n'est pas touchée ; côté joueur et côté serveur du multijoueur ; option désactivée = les 5 cas de la 0.2.7 ; précision du script = celle du mod. La santé y est un float, comme dans le jeu ; le fichier de la 0.2.7 y échoue ;
 - ✅ `check_readme.py` : 0 erreur ;
+- ✅ en jeu (29/11/2026, avis du joueur) : le chargement des cellules dans le pistolet, avec les cellules rangées
+  dans une boîte (un conteneur), « c'est ok » ;
 - ⏳ en jeu, à tester :
   - un seul tir tue, dans un bras, une jambe, au corps et à la tête, sur des zombies « Résistants » (option du jeu « Résistance ») ;
   - le zombie tué compte une fois dans les zombies tués, son cadavre est un squelette ;
