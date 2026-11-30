@@ -437,8 +437,9 @@ local OUTFITS = {
     { "ArmyCamoGreen", 60, 20 }, { "HazardSuit", 25, 40 }, { "MadScientist", 8, 40 }, { "Doctor", 7, 50 },
 }
 
-local function outfitFor(i)
-    local r = hash(i, 7, 6) % 100
+-- Tirée au hasard pour chaque zombie (un calcul fixe par numéro ne donnait jamais de scientifique).
+local function outfitFor()
+    local r = ZombRand(100)
     local acc = 0
     for _, o in ipairs(OUTFITS) do
         acc = acc + o[2]
@@ -455,7 +456,7 @@ local function spawnZombies(n)
         local dx, dy = ZombRand(-13, 14), ZombRand(-13, 14)
         local sq = square(dx, dy)
         if sq and sq:isOutside() and sq:isFree(false) and math.abs(dx) + math.abs(dy) > 3 then
-            local outfit, female = outfitFor(made)
+            local outfit, female = outfitFor()
             local list = addZombiesInOutfit(B.x + dx, B.y + dy, B.z, 1, outfit, female)
             if list and list:size() > 0 then made = made + list:size() end
         end
@@ -568,18 +569,21 @@ local function findK7Container(d)
     return nil, sq
 end
 
--- Ce joueur a-t-il déjà son pistolet, sans que la liste le dise (liste perdue dans un arrêt brutal) : il en porte
--- un, ou la caisse en contient un à son nom ?
+-- Un de ces pistolets est-il au nom de ce compte (RRG_owner, mis quand le serveur le crée) ?
+local function ownedBy(guns, key)
+    for i = 0, guns:size() - 1 do
+        local gun = guns:get(i)
+        if gun:hasModData() and gun:getModData().RRG_owner == key then return true end
+    end
+    return false
+end
+
+-- Ce joueur a-t-il déjà son pistolet, sans que la liste le dise (liste perdue dans un arrêt brutal) : il porte le
+-- sien, ou la caisse contient le sien ? Le pistolet d'un autre ne compte pas.
 local function alreadyHasOne(player, key, container)
     local inv = player:getInventory()
-    if inv and inv:containsTypeRecurse(RRG.COURTESY) then return true end
-    if container then
-        local guns = container:getAllTypeRecurse(RRG.COURTESY)
-        for i = 0, guns:size() - 1 do
-            local gun = guns:get(i)
-            if gun:hasModData() and gun:getModData().RRG_owner == key then return true end
-        end
-    end
+    if inv and ownedBy(inv:getAllTypeRecurse(RRG.COURTESY), key) then return true end
+    if container and ownedBy(container:getAllTypeRecurse(RRG.COURTESY), key) then return true end
     return false
 end
 

@@ -1151,6 +1151,21 @@ scenario("solo : objets de l'histoire, options du site", function()
     check(notebook == 1, "objet de l'histoire dans la tente médicale")
     ok("objets de l'histoire (RetroRayGun.SITE_LORE_ITEMS) : K-7 et tente ; objet inconnu ignoré ; option zombies")
 
+    -- 60 zombies : les quatre tenues sortent (soldats, combinaisons de protection, scientifiques, médecins)
+    resetWorld()
+    SANDBOX.SiteZombies = 60
+    local many = newProcess("solo", "60 zombies"):boot()
+    local dm = siteOf(many)
+    loadArea(many, dm.x, dm.y, 18)
+    many:advance(2)
+    local outfits = {}
+    for _, z in ipairs(many.zombies) do outfits[z._outfit] = (outfits[z._outfit] or 0) + 1 end
+    check(#many.zombies == 60 and outfits.ArmyCamoGreen and outfits.HazardSuit and outfits.MadScientist and outfits.Doctor,
+        "60 zombies : les quatre tenues (" .. #many.zombies .. ")")
+    check(outfits.ArmyCamoGreen > outfits.HazardSuit and outfits.HazardSuit > outfits.MadScientist,
+        "surtout des soldats, puis des combinaisons")
+    ok("option zombies à 60 : soldats, combinaisons de protection, scientifiques et médecins")
+
     resetWorld()
     SANDBOX.SiteEnabled = false
     local off = newProcess("solo", "désactivé"):boot()
@@ -1252,6 +1267,16 @@ scenario("multijoueur : le serveur seul construit, chaque compte a son pistolet,
     server:advance(1); flush()
     check(countType(sk7, "RetroRayGun.CourtesyRayGun") == 1, "B reçoit le sien")
     check(siteOf(server).given["user:alice"] and siteOf(server).given["user:bob"], "liste par compte sur le serveur")
+    -- carol prend le pistolet de bob dans la caisse, puis arrive : le pistolet d'un autre ne compte pas, le sien arrive
+    local gunB
+    for _, it in ipairs(sk7._items) do if it._fullType == "RetroRayGun.CourtesyRayGun" then gunB = it end end
+    local sc = newPlayer(server, "carol", d.k7.x + 0.5, d.k7.y - 1.5, 13)
+    sc._inv:AddItem(gunB)
+    server.players = { sa, sb, sc }
+    server:advance(1); flush()
+    check(countType(sk7, "RetroRayGun.CourtesyRayGun") == 1 and siteOf(server).given["user:carol"],
+        "carol porte le pistolet de bob : le sien arrive quand même")
+    server.players = { sa, sb }
     -- redémarrage du serveur : la liste reste
     local saved, world = deepcopy(server.moddata), server.world
     local server2 = newProcess("server", "serveur redémarré")
@@ -1722,9 +1747,13 @@ local MUTATIONS = {
     { "scène reposée après un arrêt brutal", "server/RetroRayGun/RRG_SiteServer.lua", "    if S.findBuilt(d) then", "    if false then" },
     { "objets de la scène sans marque", "server/RetroRayGun/RRG_SiteServer.lua", "    obj:getModData().RRG_site = true", "" },
     { "2e pistolet après un arrêt brutal (porté)", "server/RetroRayGun/RRG_SiteServer.lua",
-        "if inv and inv:containsTypeRecurse(RRG.COURTESY) then return true end", "" },
+        "if inv and ownedBy(inv:getAllTypeRecurse(RRG.COURTESY), key) then return true end", "" },
     { "2e pistolet après un arrêt brutal (resté dans la caisse)", "server/RetroRayGun/RRG_SiteServer.lua",
-        "gun:getModData().RRG_owner == key", "false" },
+        "if container and ownedBy(container:getAllTypeRecurse(RRG.COURTESY), key) then return true end", "" },
+    { "le pistolet d'un autre compte", "server/RetroRayGun/RRG_SiteServer.lua",
+        "gun:getModData().RRG_owner == key then return true end", "true then return true end" },
+    { "tenues tirées par un calcul fixe", "server/RetroRayGun/RRG_SiteServer.lua",
+        "local r = ZombRand(100)", "local r = (made_ or 0) % 100" },
     { "pistolet sans nom de compte", "server/RetroRayGun/RRG_SiteServer.lua", "    gun:getModData().RRG_owner = key", "" },
     { "endroit envoyé sans le rapport", "server/RetroRayGun/RRG_SiteServer.lua",
         "if inv and inv:containsTypeRecurse(S.REPORT) then", "if true then" },

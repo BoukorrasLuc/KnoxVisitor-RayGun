@@ -4,6 +4,51 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.3.0 — 30/11/2026
+
+Demande du joueur (29/11/2026) : « ajouter du lore au pistolet laser ; on pourrait faire un crash d'OVNI et dedans on trouverait le pistolet ». Brainstorm à plusieurs agents (docs/recherche/), choix du joueur : histoire B « Quarante ans de retard » sur le fond de A, épave « sous la bâche », pistolet d'origine « Nacre et verre », version **« Goutte »**, icônes des papiers style **« le fil vert »** (plan : `docs/plan_0.3.md`).
+
+- **L'histoire** : en juillet 1993, une soucoupe tombe dans les bois du comté de Knox ; l'armée l'abat, boucle le « secteur 7 » et parle d'une « pluie de météores ». Les pistolets des magasins de BD sont des copies, montées d'après une revue de 1954 ; l'original est dans l'épave.
+- **Le site du crash « Secteur 7 »** : un seul par monde, tiré par le serveur parmi **9 endroits** choisis à la main et vérifiés case par case dans les fichiers de carte du jeu (`dev/find_sites.py`), dans des clairières à l'écart. Construit **une seule fois**, quand sa zone est chargée : cratère et sillon brûlés, bâche kaki sur l'épave, cordon de barbelés et de sacs de sable, 3 tentes, projecteurs éteints, caisses de l'armée, brancard sous un drap, débris. Zombies en tenue autour (soldats, combinaisons de protection, scientifiques ; option). Rien ne se recrée si on casse ou prend les objets.
+- **La caisse « pièce à conviction K-7 »** : cellules, objets de l'histoire, et le **pistolet de politesse**.
+- **Le pistolet de politesse** (le pistolet d'origine) : même rayon que le pistolet à rayons (un tir tue, mêmes dégâts, même précision) ; **pas de cellules** : 6 charges qui reviennent seules (une toutes les 20 minutes de jeu, option) ; **ne s'use pas** ; on ne peut pas le décharger ; ni recette, ni réparation, ni butin au hasard. **Un par compte** en multijoueur, **un par monde** en solo. Modèle 3D « Goutte » (goutte nacrée, fenêtre de verre verte, crosse fine, halo de cuivre) et son icône, choisis par le joueur sur une page de variantes.
+- **Six objets à lire**, ouverts dans la fenêtre des imprimés du jeu (textes FR/EN) : programme télé de 1954, reçu du prêteur sur gages de 1984, note de l'armée du 8 juillet 1993, **rapport du secteur 7**, carnet de bord miniature, badge « Bonjour, je m'appelle : Junior ». Icônes du mod (style « le fil vert »).
+- **Le rapport du secteur 7** : en le lisant, le joueur voit l'endroit du site marqué sur **sa carte du monde** (symbole et note). En multijoueur, chacun pour soi.
+- **Butin** : les objets de l'histoire sont rares, dans des listes vraiment tirées par des pièces du jeu (vieilles affaires et magasins de BD, prêteurs sur gages, réserves et salles de contrôle de l'armée, casiers des tentes de l'armée, bureaux de police, laboratoires) ; le carnet et le badge sont aussi dans la caisse K-7.
+- **Options de partie** (nouvelles) : « Site du crash » (activé), « Zombies du site » (18, de 0 à 60), « Recharge du pistolet de politesse » (20 minutes, de 5 à 240), « Objets de l'histoire dans le butin » (×1, de 0 à 5).
+- 3 conseils pour l'écran de chargement.
+- Outils (Python standard) : `docs/outils/visuels/` refait le modèle, la texture et les icônes à l'octet près.
+- **Relecture du code par un agent neuf** (rien de bloquant ; corrigé avant la publication) :
+  - la note « Secteur 7 » de la carte passe par `addUntranslatedText` : le jeu traduit la clé à l'affichage, comme les noms de sa carte ; avec `addTranslatedText`, la carte aurait affiché `IGUI_RRG_MapNote` ;
+  - **arrêt brutal** (plantage, serveur arrêté de force) : le jeu enregistre la carte quand on s'éloigne, mais les données du site seulement en quittant, en dormant ou à la sauvegarde du serveur. Chaque objet de la scène porte maintenant une marque : une scène déjà là est reconnue, rien n'est posé deux fois, aucun zombie n'est ajouté, et personne ne reçoit un 2e pistolet (il en porte un, ou la caisse en contient un à son nom) ;
+  - caisse K-7 : si sa case est occupée, 7 autres cases sont essayées ;
+  - multijoueur : le serveur ne donne l'endroit qu'à un joueur qui a le rapport du secteur 7 ;
+  - les abris en bâche de l'épave avaient des conteneurs que le jeu remplissait (canettes vides, bandages sales) : ils sont vides ;
+  - option « site » coupée **après** la construction : le site reste et marche (caisse, carte) ; pas de site : le personnage dit « Les coordonnées de ce rapport ne mènent nulle part. » ;
+  - le nettoyage du terrain n'enlève plus les cultures, plantes en pot, foin et haies d'un joueur (une ancienne partie peut avoir un potager à cet endroit).
+- **Relecture du README** (agents du skill) :
+  - les zombies du site n'étaient jamais des scientifiques : la tenue venait d'un calcul fixe ; elle est maintenant tirée au hasard (60 % soldats, 25 % combinaisons de protection, 8 % scientifiques, 7 % médecins) ;
+  - un joueur qui portait le pistolet de politesse d'un autre était compté comme servi : seuls comptent maintenant les pistolets à son nom ;
+  - textes : le rapport du secteur 7 dit que la caisse K-7 est « devant la tente de commandement » (et non « sous la tente ») ; son infobulle parle d'une clairière (et non d'un champ).
+- **Description** de `mod.info` et du Workshop (`workshop.txt`) : le site du crash, le pistolet de politesse, les papiers, les nouvelles options.
+- **README** (skill `pz-mod-docs`) : le site (où il peut tomber, comment le trouver, ce qu'il y a), le pistolet de politesse, les papiers et leurs chances, les options, le multijoueur, les limites, les sources ; nouvelles images (rendus, icônes, carte des endroits).
+
+**Tests** :
+- ✅ `luac -p` sur tous les fichiers Lua ; JSON des traductions valides (mêmes clés FR et EN) ;
+- ✅ `dev/test_effect.lua` : 16 cas OK ;
+- ✅ `dev/test_lore.lua` : 1 587 vérifications OK (textes FR/EN, mises en page, butin tiré par des pièces, icônes) ;
+- ✅ `dev/test_site.lua` : 20 cas OK (jeu simulé : solo, serveur et deux joueurs, redémarrage, arrêt brutal, case K-7 occupée, options, tenues des zombies) ; 42 versions cassées exprès (`--mutations`), toutes attrapées ;
+- ✅ les outils de `docs/outils/visuels/` refont le modèle, la texture et les icônes à l'octet près ;
+- ⏳ en jeu, à tester (rien n'a encore été testé en jeu pour la 0.3) :
+  - les nouvelles options dans les réglages de la partie (page « Retro Ray Gun ») ;
+  - lire le rapport du secteur 7 (le trouver, ou le faire apparaître en mode debug) : symbole vert « ! » et note « Secteur 7 » sur la carte du monde, message « Secteur 7 marqué sur la carte » ;
+  - aller au site : la scène (cratère, bâche, barbelés, tentes, caisses, brancard), les zombies en tenue, rien de bizarre (objets qui flottent, tuiles mal tournées) ;
+  - la caisse « Pièce à conviction K-7 » : cellules, carnet, badge, et le pistolet de politesse qui arrive quand on s'approche ;
+  - le pistolet de politesse : modèle « Goutte » en main et posé au sol, icône, tir (un tir tue), 6 charges, une charge revient toutes les 20 minutes, ne s'use pas, « décharger » refusé ;
+  - les six papiers : icônes, ouverture, textes FR ;
+  - quitter et recharger : rien ne se recrée ;
+  - le multijoueur (serveur et deux joueurs), jamais testé.
+
 ## 0.2.8 — 28/11/2026
 
 Demande du joueur : « le pistolet devrait être très puissant : un tir et le zombie est mort ».

@@ -12,7 +12,7 @@
     « printMedia » que le jeu lit (shared/TimedActions/ISReadABook.lua, displayPrintMedia). Même méthode que le mod
     Dragon Bloodline du même auteur (DBL_Lore.txt). Textes : Translate/<langue>/Print_Media.json (titre, mise en
     page) et Print_Text.json (texte).
-      - TVListing1954    Programme télé du 14 mars 1954 (l'Oncle Fusée)   butin : vieilles affaires, BD, librairies
+      - TVListing1954    Programme télé du 14 mars 1954 (l'Oncle Fusée)   butin : vieilles affaires, BD, cinémas
       - PawnTicket1984   Reçu du prêteur sur gages, 1984                   butin : prêteurs sur gages
       - ArmyMemoXM58     Note de l'armée du 8 juillet 1993 (XM-58)         butin : armée
       - Sector7Report    Rapport du secteur 7 : marque le site sur la carte du lecteur (RetroRayGun.Site.revealOnMap)

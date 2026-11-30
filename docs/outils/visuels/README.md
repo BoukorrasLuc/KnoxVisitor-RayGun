@@ -17,6 +17,13 @@ planches de comparaison (`planche_pistolets.py`, `planche_icones_pistolet.py`, `
 `vue_icones.py`), mannequin et main du rendu « en main » (`mannequin.py`), petit moteur de rendu (`rendu3d.py`,
 `toile.py`, `font5x7.py`, `pixlib.py`, `png_rw.py`) et mesures (`measure.py`, `palette.py`, `asciimap.py`).
 
+Images du README du dépôt (`docs/images/`), refaites par :
+
+| Image | Commande |
+|---|---|
+| `rendu_deux_pistolets.png` (les deux pistolets à la même échelle, fond transparent) | `rendu_deux_pistolets.py <dossier media du mod> <sortie.png>` |
+| `plan_site.png` (le site vu de dessus) | `lua plan_site.lua <dossier media du mod> > site.txt` (la vraie construction du mod, dans un monde simulé tout plat), puis `plan_site.py site.txt <sortie.png>` |
+
 Repère du modèle : celui du pistolet actuel (`make_model.py`, lui-même calé sur le pistolet 9 mm du jeu), pour
 garder ses points d'attache `world` et `Bip01_Prop2` (`scripts/RetroRayGun/RRG_Models.txt`, modèle
 `CourtesyRayGun`).
