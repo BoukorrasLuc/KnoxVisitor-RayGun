@@ -61,35 +61,4 @@ module RetroRayGun
         texture = RetroRayGun/RayGunMagazine,
         scale = 0.4,
     }
-
-    /* 0.3.0 : le pistolet de politesse (pistolet d'origine, pièce à conviction K-7), version « Goutte » (V1 de la
-       direction « Nacre et verre », choisie par le joueur) : goutte nacrée, fenêtre de verre verte de chaque côté,
-       crosse fine trop longue, halo de cuivre devant le canon.
-       Fichiers générés par docs/outils/visuels/make_origin_model.py : media/models_X/RetroRayGun/CourtesyPistol.x
-       (maillage) et media/textures/RetroRayGun/CourtesyPistol.png (texture 128 x 128).
-       Même repère que RayGun (celui du pistolet 9 mm du jeu) et crosse au même endroit : les points d'attache
-       world et Bip01_Prop2 sont ceux de RayGun ; muzzle = pointe du cristal vert. */
-    model CourtesyRayGun
-    {
-        mesh = RetroRayGun/CourtesyPistol,
-        texture = RetroRayGun/CourtesyPistol,
-
-        attachment muzzle
-        {
-            offset = 0.0 0.147 -0.026,
-            rotate = -90.0 0.0 0.0,
-        }
-
-        attachment world
-        {
-            offset = -0.009 0.062 0.0,
-            rotate = 0.0 0.0 0.0,
-        }
-
-        attachment Bip01_Prop2
-        {
-            offset = -0.0338 0.0424 0.0,
-            rotate = 90.0008 1.1964 -90.0396,
-        }
-    }
 }

@@ -24,30 +24,3 @@ option RetroRayGun.LootMultiplier {
     page = RetroRayGun, translation = RetroRayGun_LootMultiplier,
     type = double, min = 0.0, max = 5.0, default = 1.0,
 }
-
-/* 0.3.0 : le site du crash (lua/server/RetroRayGun/RRG_SiteServer.lua). Désactivé avant la construction : pas de
-   site, pas de pistolet de politesse (le rapport du secteur 7 ne mène nulle part). Un site déjà construit reste en
-   place et marche comme avant (caisse K-7, marque sur la carte). */
-option RetroRayGun.SiteEnabled {
-    page = RetroRayGun, translation = RetroRayGun_SiteEnabled,
-    type = boolean, default = true,
-}
-/* Nombre de zombies en tenue (soldats, combinaisons de protection, scientifiques) créés autour du site quand il
-   est construit. */
-option RetroRayGun.SiteZombies {
-    page = RetroRayGun, translation = RetroRayGun_SiteZombies,
-    type = integer, min = 0, max = 60, default = 18,
-}
-/* Minutes de jeu pour qu'une charge revienne dans le pistolet de politesse (6 charges au plus). */
-option RetroRayGun.CourtesyRechargeMinutes {
-    page = RetroRayGun, translation = RetroRayGun_CourtesyRechargeMinutes,
-    type = integer, min = 5, max = 240, default = 20,
-}
-
-/* Multiplie la fréquence des objets de l'histoire dans le butin (programme télé de 1954, reçu du prêteur,
-   note et rapport de l'armée, carnet de bord miniature ; lua/server/RetroRayGun/RRG_LoreLoot.lua) (0 = jamais).
-   Ne change pas la caisse du site de l'épave. */
-option RetroRayGun.LoreLoot {
-    page = RetroRayGun, translation = RetroRayGun_LoreLoot,
-    type = double, min = 0.0, max = 5.0, default = 1.0,
-}

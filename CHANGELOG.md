@@ -4,6 +4,35 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.4.0 — 30/11/2026
+
+Décision du joueur (30/11/2026) : le crash de la soucoupe sort de Retro Ray Gun et devient un mod à part, **Knox Visitor**. Retro Ray Gun garde seulement le pistolet rouge, **la copie humaine**. Le dépôt s'appelle maintenant `fb1cc8d3/KnoxVisitor-RayGun` (dossier local `KnoxVisitor-RayGun`) ; le nom du mod (« Retro Ray Gun ») et son identifiant (`RetroRayGun`) ne changent pas.
+
+- **Retiré** (passé dans Knox Visitor, qui le reprend depuis le tag `v0.3.0`) :
+  - le site du crash « Secteur 7 » (`RRG_Site.lua`, `RRG_SiteServer.lua`, `RRG_SiteClient.lua`) ;
+  - le pistolet de politesse et sa charge (`RRG_Courtesy.lua`, objets `CourtesyRayGun` et `CourtesyCharge`, modèle `CourtesyPistol.x`, sa texture et son icône, munition `retroraygun:courtesy_charge` de `registries.lua`) ;
+  - les six papiers de l'histoire (`RRG_Lore.lua`, `RRG_LoreClient.lua`, `RRG_LoreLoot.lua`, `RRG_Lore.txt`, leurs icônes, `Print_Media.json`, `Print_Text.json`) ;
+  - les textes du site et de la carte (`IG_UI.json`), les 4 options « Site du crash », « Zombies du site », « Recharge du pistolet de politesse » et « Objets de l'histoire dans le butin », et 2 conseils de l'écran de chargement (les « météores » du 7 juillet, et la blague sur les tout petits visiteurs) ;
+  - les bancs `dev/test_site.lua` et `dev/test_lore.lua`, et les outils du site `dev/find_sites.py` et `dev/pz_tiles.py` ;
+  - les images du README qui ne servaient qu'à eux (12 images de `docs/images/`).
+- **Gardé** : le pistolet à rayons, les cellules d'énergie, leur boîte, la revue « Récits palpitants du pistolet à rayons », les recettes, le butin, la réparation, l'effet du rayon, les sons, les 4 options du pistolet et le conseil « le pistolet à rayons ne fait des merveilles que sur la chair morte ». L'infobulle du pistolet dit toujours « Une copie, montée d'après une revue de 1954 ».
+- **Code** : `RRG_Effect.lua`, `RRG_ClientFX.lua` et `RRG_Loot.lua` reviennent exactement à leur code de la 0.2.8 (ne connaissent que le pistolet rouge : plus de `isRayWeapon`, plus de liste de deux armes). Les scripts `RRG_Items.txt`, `RRG_Models.txt`, `registries.lua` et `sandbox-options.txt` reviennent aussi à la 0.2.8.
+- **Anciennes parties** : dans une partie de la 0.3.0, les pistolets de politesse et les papiers **disparaissent** (le jeu ne connaît plus ces objets). Le site déjà construit (des tuiles du jeu) reste, avec ses cellules ; la note « Secteur 7 » de la carte risque d'afficher sa clé brute (`IGUI_RRG_MapNote`). Seules les parties de test du joueur sont concernées.
+- **Textes** : description de `mod.info` et de `workshop.txt` sans le site du crash, avec une ligne sur Knox Visitor (facultatif, on y trouve l'original extraterrestre).
+- **README** : sections du site, des papiers et du pistolet de politesse retirées ; nouveau paragraphe « Knox Visitor » (ce pistolet est la copie humaine du Rayon du Visiteur trouvé sur le site du crash de Knox Visitor ; l'autre mod est facultatif) ; « Sources et outils » sans les sources qui ne servaient qu'au site et aux papiers. Les outils d'images `docs/outils/visuels/` et les recherches `docs/recherche/` restent, pour l'historique.
+- `dev/test_effect.lua` se lance aussi sans argument (`lua dev/test_effect.lua` lit `RRG_Effect.lua` du mod).
+
+**Tests** :
+- ✅ `luac -p` sur les 4 fichiers Lua du mod ; aucune chaîne Lua avec des caractères non ASCII ;
+- ✅ JSON des traductions valides, mêmes clés en FR et en EN ; chaque option, objet, infobulle, icône et modèle des scripts a sa traduction ou son fichier ;
+- ✅ `dev/test_effect.lua` : 16 cas OK ;
+- ✅ `grep` : plus aucune référence au site, aux papiers, au pistolet de politesse ni aux options retirées dans `mod/` (seuls le README et l'historique en parlent) ;
+- ✅ `check_readme.py` : 0 erreur, 0 avertissement ;
+- ⏳ en jeu, à tester :
+  - nouvelle partie : pas d'erreur Lua au chargement ; la page « Retro Ray Gun » des options n'a plus que 4 options ; le pistolet tire et tue comme en 0.2.8 (squelette, désintégration, éclair vert) ;
+  - partie de test de la 0.3.0 : les pistolets de politesse et les papiers ont disparu sans erreur ; ce que devient la note « Secteur 7 » sur la carte ;
+  - avec Knox Visitor actif en même temps (pas encore publié).
+
 ## 0.3.0 — 30/11/2026
 
 Demande du joueur (29/11/2026) : « ajouter du lore au pistolet laser ; on pourrait faire un crash d'OVNI et dedans on trouverait le pistolet ». Brainstorm à plusieurs agents (docs/recherche/), choix du joueur : histoire B « Quarante ans de retard » sur le fond de A, épave « sous la bâche », pistolet d'origine « Nacre et verre », version **« Goutte »**, icônes des papiers style **« le fil vert »** (plan : `docs/plan_0.3.md`).

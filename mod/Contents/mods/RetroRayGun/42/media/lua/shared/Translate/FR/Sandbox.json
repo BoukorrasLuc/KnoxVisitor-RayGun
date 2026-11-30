@@ -7,13 +7,5 @@
     "Sandbox_RetroRayGun_DamageMultiplier": "Multiplicateur de dégâts du pistolet à rayons",
     "Sandbox_RetroRayGun_DamageMultiplier_tooltip": "Multiplie les dégâts du pistolet à rayons. 1 = normal. Un pistolet déjà existant est mis à jour quand on le prend en main. Avec « Un tir tue un zombie », ne change rien contre les zombies.",
     "Sandbox_RetroRayGun_LootMultiplier": "Multiplicateur de butin du pistolet à rayons",
-    "Sandbox_RetroRayGun_LootMultiplier_tooltip": "Multiplie la fréquence du pistolet, des cellules d'énergie, de leur boîte et de la revue. Ne change pas les cellules ni la boîte posées à côté d'un pistolet trouvé. 0 = jamais, 1 = normal.",
-    "Sandbox_RetroRayGun_SiteEnabled": "Site du crash (secteur 7)",
-    "Sandbox_RetroRayGun_SiteEnabled_tooltip": "Un seul site par monde, tiré parmi 9 endroits en forêt ou en champ, à l'écart des villes, et construit quand on s'en approche : cordon de l'armée abandonné, bâche sur l'épave, zombies en tenue, et la caisse « pièce à conviction K-7 » avec le pistolet de politesse (un par joueur). Désactivé : pas de nouveau site ; un site déjà construit reste en place, avec sa caisse et sa marque sur la carte.",
-    "Sandbox_RetroRayGun_SiteZombies": "Zombies du site du crash",
-    "Sandbox_RetroRayGun_SiteZombies_tooltip": "Nombre de zombies en tenue (soldats, combinaisons de protection, scientifiques) créés autour du site quand il est construit.",
-    "Sandbox_RetroRayGun_CourtesyRechargeMinutes": "Recharge du pistolet de politesse (minutes)",
-    "Sandbox_RetroRayGun_CourtesyRechargeMinutes_tooltip": "Minutes de jeu pour qu'une charge revienne dans le pistolet de politesse (6 charges au plus).",
-    "Sandbox_RetroRayGun_LoreLoot": "Objets de l'histoire dans le butin",
-    "Sandbox_RetroRayGun_LoreLoot_tooltip": "Multiplie la fréquence des papiers de l'histoire dans le butin : programme télé de 1954, reçu du prêteur sur gages, note et rapport de l'armée, carnet de bord miniature. Ne change pas la caisse du site de l'épave. 0 = jamais, 1 = normal."
+    "Sandbox_RetroRayGun_LootMultiplier_tooltip": "Multiplie la fréquence du pistolet, des cellules d'énergie, de leur boîte et de la revue. Ne change pas les cellules ni la boîte posées à côté d'un pistolet trouvé. 0 = jamais, 1 = normal."
 }
