@@ -99,7 +99,7 @@ check(nItems == #ITEM_NAMES, #ITEM_NAMES .. " objets attendus, " .. nItems .. " 
 for _, n in ipairs(ITEM_NAMES) do check(ITEMS[n] ~= nil, "objet " .. n .. " absent du script") end
 local iconList = {}
 for _, n in ipairs(ITEM_NAMES) do table.insert(iconList, n .. "=" .. tostring(ITEMS[n] and ITEMS[n].Icon)) end
-say("%d objets, champs connus du jeu ; icônes provisoires : %s", nItems, table.concat(iconList, ", "))
+say("%d objets, champs connus du jeu ; icônes : %s", nItems, table.concat(iconList, ", "))
 
 -- ================================================================== 2. traductions
 print("== 2. traductions FR / EN")

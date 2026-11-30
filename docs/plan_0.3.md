@@ -47,8 +47,8 @@ tue, cellules faciles à recharger) : l'épave donne **un lieu, un danger, un tr
 - **Un par joueur** en multijoueur (le serveur garde la liste par compte ; la caisse en donne un à chaque joueur qui
   l'ouvre la première fois, ou un objet qui apparaît pour lui) ; **un par monde** en solo.
 - Les pistolets actuels (magasins de BD, laboratoires…) ne changent pas : ce sont les « copies » (histoire).
-- Modèle 3D et icône : provisoires (le pistolet actuel teinté, ou ses fichiers) jusqu'au choix du joueur sur une page
-  de variantes « Nacre et verre ».
+- Modèle 3D et icône : choisis par le joueur sur une page de variantes « Nacre et verre » : **V1 « Goutte »**, icône
+  retouchée en aplats ; icônes des six papiers : **style C « le fil vert »** (outils : `docs/outils/visuels/`).
 
 ### Trouver le site (les indices)
 - **Objets à lire** de l'histoire B + A (rapport 01 § 4 B et § 6 : programme télé de 1954, « Bonjour, je m'appelle »,

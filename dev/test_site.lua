@@ -658,6 +658,11 @@ function Process:makeEnv()
         elseif name == "TimedActions/ISRackFirearm" then
             env.ISRackFirearm = env.ISRackFirearm or { isValid = function() return true end }
             return
+        elseif name == "TimedActions/ISReadABook" then
+            -- lecture des papiers de l'histoire (RRG_LoreClient.lua, testée par dev/test_lore.lua) : la fenêtre des
+            -- imprimés du jeu, comme ISReadABook.lua (start au début, displayPrintMedia à la fin)
+            env.ISReadABook = env.ISReadABook or { start = function() end, displayPrintMedia = function() end }
+            return
         elseif name == "Definitions/ContainerButtonIcons" then
             env.ContainerButtonIcons = env.ContainerButtonIcons or { militarycrate = "crate", floor = "floor" }
             return
@@ -1085,11 +1090,16 @@ end)
 scenario("solo : objets de l'histoire, options du site", function()
     resetWorld()
     SANDBOX.SiteZombies = 5
-    -- la table de la partie « indices » (un autre fichier du mod, absent de cette branche) : définie avant
-    local solo = newProcess("solo", "solo"):boot(function(env)
-        env.RetroRayGun = { SITE_LORE_ITEMS = { "Base.Clipboard", { type = "Base.Notebook", where = "tent" },
-            "Base.ObjetQuiNExistePas" } }
-    end)
+    -- la table de la partie « indices » (RRG_Lore.lua, fusionnée en 0.3.0) : les vrais papiers y sont ; le banc la
+    -- remplace ensuite par des cas d'essai (formes « nom », { type, where = "tent" }, objet inconnu ignoré)
+    local solo = newProcess("solo", "solo"):boot()
+    local real = solo.env.RetroRayGun.SITE_LORE_ITEMS or {}
+    local realSet = {}
+    for _, v in ipairs(real) do realSet[type(v) == "table" and v.type or v] = true end
+    check(realSet["RetroRayGun.MiniLogbook"] and realSet["RetroRayGun.NameTagJunior"],
+        "les papiers de l'histoire (RRG_Lore.lua) ne sont pas dans la liste de la caisse K-7")
+    solo.env.RetroRayGun.SITE_LORE_ITEMS = { "Base.Clipboard", { type = "Base.Notebook", where = "tent" },
+        "Base.ObjetQuiNExistePas" }
     local d = siteOf(solo)
     loadArea(solo, d.x, d.y, 18)
     solo:advance(2)
@@ -1421,11 +1431,34 @@ scenario("fichiers : options, traductions FR/EN, chaînes ASCII, syntaxe Kahlua,
     local reg = readFile(MEDIA .. "/registries.lua") or ""
     check(reg:find('AmmoType%.register%("retroraygun:courtesy_charge", "RetroRayGun%.CourtesyCharge"%)') and
         c.AmmoType == "retroraygun:courtesy_charge", "munition déclarée dans registries.lua")
+    -- modèle 3D « Goutte » : le bloc du modèle, ses fichiers, ses trois points d'attache
     local models = readFile(MEDIA .. "/scripts/RetroRayGun/RRG_Models.txt") or ""
-    check(c.WeaponSprite == "RetroRayGun.CourtesyRayGun" and models:find("model%s+CourtesyRayGun"), "modèle 3D (provisoire)")
-    check(readFile(MEDIA .. "/textures/Item_" .. c.Icon .. ".png") ~= nil, "icône (provisoire)")
+    local block = models:match("model%s+CourtesyRayGun%s*(%b{})")
+    check(c.WeaponSprite == "RetroRayGun.CourtesyRayGun" and block ~= nil, "modèle 3D CourtesyRayGun absent")
+    block = block or ""
+    local mesh, tex = block:match("mesh%s*=%s*([%w_/]+)"), block:match("texture%s*=%s*([%w_/]+)")
+    check(mesh == "RetroRayGun/CourtesyPistol" and tex == "RetroRayGun/CourtesyPistol",
+        "le modèle doit être celui du pistolet d'origine (mesh " .. tostring(mesh) .. ", texture " .. tostring(tex) .. ")")
+    local x = readFile(MEDIA .. "/models_X/" .. tostring(mesh) .. ".x") or ""
+    check(x:sub(1, 16) == "xof 0303txt 0032" and x:find("Mesh") ~= nil, "fichier du maillage absent ou illisible : " .. tostring(mesh))
+    local function pngSize(p)
+        local s = readFile(p)
+        if not s or s:sub(2, 4) ~= "PNG" then return nil end
+        local function u32(i) local a, b, c2, d = s:byte(i, i + 3); return ((a * 256 + b) * 256 + c2) * 256 + d end
+        return u32(17), u32(21), s
+    end
+    local tw, th = pngSize(MEDIA .. "/textures/" .. tostring(tex) .. ".png")
+    check(tw == 128 and th == 128, "texture du pistolet d'origine : 128 x 128 attendu")
+    for _, a in ipairs({ "muzzle", "world", "Bip01_Prop2" }) do
+        check(block:find("attachment%s+" .. a .. "%s*{") ~= nil, "point d'attache absent : " .. a)
+    end
+    -- icône : une image 32 x 32 du mod, différente de celle du pistolet à rayons
+    local iw, ih, icon = pngSize(MEDIA .. "/textures/Item_" .. c.Icon .. ".png")
+    local _, _, rayIcon = pngSize(MEDIA .. "/textures/Item_" .. r.Icon .. ".png")
+    check(iw == 32 and ih == 32, "icône du pistolet de politesse : 32 x 32 attendu")
+    check(icon ~= rayIcon, "icône du pistolet de politesse identique à celle du pistolet à rayons")
     ok("pistolet de politesse : mêmes réglages de tir que le pistolet à rayons, munition à part, ni recette, ni " ..
-        "réparation, ni butin ; modèle et icône provisoires branchés")
+        "réparation, ni butin ; modèle « Goutte » (maillage, texture 128 px, 3 attaches) et icône 32 px à lui")
 end)
 
 ---------------------------------------------------------------------------------------------------

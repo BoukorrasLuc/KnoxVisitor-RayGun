@@ -161,8 +161,8 @@ module RetroRayGun
         seules (une toutes les 20 minutes de jeu par défaut, option CourtesyRechargeMinutes, RRG_Courtesy.lua) ;
         ne s'use pas (ConditionLowerChanceOneIn énorme : le jeu tire 1 chance sur ce nombre à chaque tir,
         InventoryItem.damageCheck ; le serveur remet aussi l'état au maximum) ; pas de recette, pas de réparation.
-        Modèle 3D et icône PROVISOIRES : ceux du pistolet actuel (modèle CourtesyRayGun dans RRG_Models.txt,
-        icône Item_RRG_CourtesyRayGun.png copiée de Item_RRG_RayGun.png), en attendant le choix « Nacre et verre ».
+        Modèle 3D « Goutte » (modèle CourtesyRayGun dans RRG_Models.txt) et icône Item_RRG_CourtesyRayGun.png
+        (retouchée en aplats), choisis par le joueur sur une page de variantes.
     */
     item CourtesyRayGun
     {

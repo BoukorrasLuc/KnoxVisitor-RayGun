@@ -62,14 +62,17 @@ module RetroRayGun
         scale = 0.4,
     }
 
-    /* 0.3.0 : le pistolet de politesse. PROVISOIRE : mêmes fichiers et mêmes points d'attache que RayGun.
-       Pour brancher le modèle choisi (« Nacre et verre ») : changer mesh et texture ci-dessous
-       (media/models_X/RetroRayGun/CourtesyRayGun.x, media/textures/RetroRayGun/CourtesyRayGun.png) et, si
-       le nouveau modèle n'est pas dans le repère du pistolet 9 mm, ses points d'attache. */
+    /* 0.3.0 : le pistolet de politesse (pistolet d'origine, pièce à conviction K-7), version « Goutte » (V1 de la
+       direction « Nacre et verre », choisie par le joueur) : goutte nacrée, fenêtre de verre verte de chaque côté,
+       crosse fine trop longue, halo de cuivre devant le canon.
+       Fichiers générés par docs/outils/visuels/make_origin_model.py : media/models_X/RetroRayGun/CourtesyPistol.x
+       (maillage) et media/textures/RetroRayGun/CourtesyPistol.png (texture 128 x 128).
+       Même repère que RayGun (celui du pistolet 9 mm du jeu) et crosse au même endroit : les points d'attache
+       world et Bip01_Prop2 sont ceux de RayGun ; muzzle = pointe du cristal vert. */
     model CourtesyRayGun
     {
-        mesh = RetroRayGun/RayGun,
-        texture = RetroRayGun/RayGun,
+        mesh = RetroRayGun/CourtesyPistol,
+        texture = RetroRayGun/CourtesyPistol,
 
         attachment muzzle
         {

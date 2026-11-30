@@ -1,0 +1,22 @@
+# Outils des images de la 0.3.0
+
+Scripts en Python standard (aucune bibliothèque à installer), à lancer avec `python3 -I -B`, depuis la racine du
+dépôt. Ils ont dessiné le pistolet de politesse (version « Goutte », V1 de la direction « Nacre et verre ») et les
+icônes des six papiers de l'histoire (style C « le fil vert »), choisis par le joueur sur une page de variantes.
+Chaque commande ci-dessous refait **exactement** (octet pour octet) les fichiers du mod.
+
+| Fichier du mod (`mod/Contents/mods/RetroRayGun/42/media/`) | Commande |
+|---|---|
+| `models_X/RetroRayGun/CourtesyPistol.x`, `textures/RetroRayGun/CourtesyPistol.png` | `make_origin_model.py 1 <dossier 42>` |
+| `textures/Item_RRG_CourtesyRayGun.png` (icône retouchée en aplats) | `make_origin_model.py 1 <tmp> IconModel --epais=2.0` puis `icone_propre.py <tmp>/media/models_X/RetroRayGun/IconModel.x <tmp>/media/textures/RetroRayGun/IconModel.png <sortie.png> v1` |
+| `textures/Item_RRG_{TVListing1954,PawnTicket,ArmyMemo,Sector7Report,VisitorJournal,NameBadge}.png` | `papiers_style_c.py <dossier de sortie>` |
+
+Le reste sert aux pages de choix : variantes 2 et 3 du pistolet (`make_origin_model.py 2|3`), icône à la manière
+de `make_assets.py` (`icone_pistolet.py`), styles A et B des papiers (`papiers_style_a.py`, `papiers_style_b.py`),
+planches de comparaison (`planche_pistolets.py`, `planche_icones_pistolet.py`, `apercu_papiers.py`,
+`vue_icones.py`), mannequin et main du rendu « en main » (`mannequin.py`), petit moteur de rendu (`rendu3d.py`,
+`toile.py`, `font5x7.py`, `pixlib.py`, `png_rw.py`) et mesures (`measure.py`, `palette.py`, `asciimap.py`).
+
+Repère du modèle : celui du pistolet actuel (`make_model.py`, lui-même calé sur le pistolet 9 mm du jeu), pour
+garder ses points d'attache `world` et `Bip01_Prop2` (`scripts/RetroRayGun/RRG_Models.txt`, modèle
+`CourtesyRayGun`).

@@ -22,8 +22,9 @@
     Où les trouver : lua/server/RetroRayGun/RRG_LoreLoot.lua ; objets de la caisse du site :
     RetroRayGun.SITE_LORE_ITEMS (lua/shared/RetroRayGun/RRG_Lore.lua).
 
-    ICÔNES PROVISOIRES : icônes d'objets du jeu (Icon = X affiche l'icône Item_X du jeu), en attendant le choix du
-    joueur sur une page de variantes. Pour une icône du mod : media/textures/Item_<Icon>.png (32 × 32).
+    Icônes : style « le fil vert » choisi par le joueur (dessins à la manière des papiers du jeu, avec une touche du
+    vert du rayon sur chaque objet) ; Icon = RRG_X affiche media/textures/Item_RRG_X.png (32 × 32), dessinée par
+    docs/outils/visuels/papiers_style_c.py. Les modèles 3D (StaticModel, WorldStaticModel) restent ceux du jeu.
 */
 module RetroRayGun
 {
@@ -38,7 +39,7 @@ module RetroRayGun
         DisplayCategory = Literature,
         ItemType = base:literature,
         Weight = 0.1,
-        Icon = RecipeClipping,
+        Icon = RRG_TVListing1954,
         ReadType = newspaper,
         StaticModel = RecipeClipping,
         WorldStaticModel = RecipeClipping,
@@ -53,7 +54,7 @@ module RetroRayGun
         DisplayCategory = Literature,
         ItemType = base:literature,
         Weight = 0.05,
-        Icon = Receipt,
+        Icon = RRG_PawnTicket,
         ReadType = photo,
         StaticModel = Receipt,
         WorldStaticModel = Receipt,
@@ -68,7 +69,7 @@ module RetroRayGun
         DisplayCategory = Literature,
         ItemType = base:literature,
         Weight = 0.1,
-        Icon = Paperwork1,
+        Icon = RRG_ArmyMemo,
         ReadType = newspaper,
         StaticModel = Paperwork1,
         WorldStaticModel = Paperwork1,
@@ -83,7 +84,7 @@ module RetroRayGun
         DisplayCategory = Literature,
         ItemType = base:literature,
         Weight = 0.1,
-        Icon = PaperReport1,
+        Icon = RRG_Sector7Report,
         ReadType = newspaper,
         StaticModel = SheetOfPaper,
         WorldStaticModel = SheetOfPaper,
@@ -98,7 +99,7 @@ module RetroRayGun
         DisplayCategory = Literature,
         ItemType = base:literature,
         Weight = 0.1,
-        Icon = Diary2,
+        Icon = RRG_VisitorJournal,
         ReadType = book,
         StaticModel = Diary1_Open,
         WorldStaticModel = Diary2,
@@ -112,7 +113,7 @@ module RetroRayGun
         DisplayCategory = Memento,
         ItemType = base:literature,
         Weight = 0.01,
-        Icon = BusinessCard,
+        Icon = RRG_NameBadge,
         ReadType = photo,
         StaticModel = BusinessCard,
         WorldStaticModel = BusinessCard,
