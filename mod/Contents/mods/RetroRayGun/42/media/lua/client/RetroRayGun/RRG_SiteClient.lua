@@ -2,12 +2,17 @@
 --
 -- 1. La marque sur la carte du monde : RetroRayGun.Site.markMap(joueur, { id, x, y }) pose un symbole et une note
 --    traduite (« Secteur 7 ») sur la carte du monde du joueur. API des symboles de la carte du jeu 42.22.2 :
---    UIWorldMap:getAPIv3():getSymbolsAPIv2() (WorldMapSymbolsV2 : addTexture, addTranslatedText, getSymbolCount,
+--    UIWorldMap:getAPIv3():getSymbolsAPIv2() (WorldMapSymbolsV2 : addTexture, addUntranslatedText, getSymbolCount,
 --    getSymbolByIndex), sur les symboles de MapItem.getSingleton() : ceux de la carte du monde du joueur, que le
 --    jeu sauvegarde avec la partie (MapItem.SaveWorldMap). Si la carte est ouverte au moins une fois, on passe par
 --    elle (ISWorldMap_instance) ; sinon par une carte cachée, jamais affichée (aucune interface plein écran).
 --    Sans carte du monde (option du serveur), le personnage dit une description de l'endroit.
--- 2. La réponse du serveur en multijoueur (commande « siteReveal ») : l'endroit, pour ce joueur seul.
+--    La note est posée avec addUntranslatedText : dans le jeu, « untranslated » veut dire « clé de traduction,
+--    traduite à l'affichage » (WorldMapTextSymbol.getTranslatedText appelle Translator.getText quand translated
+--    est faux), comme les noms de la carte du jeu (media/maps/Muldraugh, KY/worldmap-annotations.lua). Avec
+--    addTranslatedText, la carte afficherait la clé IGUI_RRG_MapNote telle quelle.
+-- 2. La réponse du serveur en multijoueur (commande « siteReveal ») : l'endroit, pour ce joueur seul ; « siteNone »
+--    s'il n'y a pas de site dans ce monde (option coupée avant la construction).
 -- 3. Le titre et l'icône de la caisse « pièce à conviction K-7 » dans la fenêtre de butin.
 
 require "Definitions/ContainerButtonIcons"
@@ -67,7 +72,7 @@ function Site.markMap(player, info)
         sym:setRGBA(GREEN[1], GREEN[2], GREEN[3], 1.0)
         sym:setAnchor(0.5, 0.5)
         sym:setScale(scale)
-        local note = api:addTranslatedText(Site.MAP_NOTE, "text-note", x, y + 14)
+        local note = api:addUntranslatedText(Site.MAP_NOTE, "text-note", x, y + 14)
         note:setRGBA(GREEN[1], GREEN[2], GREEN[3], 1.0)
         note:setAnchor(0.5, 0.0)
         note:setScale(scale)
@@ -98,8 +103,18 @@ local function localPlayer(onlineID)
     return first
 end
 
+-- Pas de site dans ce monde : le personnage le dit.
+function Site.sayNoSite(player)
+    if player then player:Say(getText("IGUI_RRG_SiteNone")) end
+end
+
 local function onServerCommand(module, command, args)
-    if module ~= Site.MODULE or command ~= "siteReveal" or type(args) ~= "table" then return end
+    if module ~= Site.MODULE or type(args) ~= "table" then return end
+    if command == "siteNone" then
+        Site.sayNoSite(localPlayer(args.onlineID))
+        return
+    end
+    if command ~= "siteReveal" then return end
     if not args.x or not args.y then return end
     Site.known = { id = args.id, x = args.x, y = args.y, z = args.z or 0 }
     Site.markMap(localPlayer(args.onlineID), Site.known)

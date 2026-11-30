@@ -9,10 +9,14 @@
 --    son ModData global « RetroRayGun_Site » (le seul sauvegardé). Il ne change plus jamais.
 -- 2. Chaque minute de jeu, si la scène n'est pas encore posée et que toutes ses cases sont chargées, il la pose une
 --    seule fois (drapeau built, mis AVANT de poser : même une erreur au milieu ne la reposera pas). Ensuite, rien ne
---    se recrée, même si les joueurs prennent ou cassent tout.
+--    se recrée, même si les joueurs prennent ou cassent tout. Chaque objet posé porte la marque RRG_site dans ses
+--    données (enregistrées avec la carte) : si le jeu s'est arrêté brutalement après l'enregistrement de la carte
+--    mais avant celui du ModData global, la scène déjà là est reconnue et n'est pas posée une 2e fois.
 -- 3. La caisse « pièce à conviction K-7 » : quand un joueur arrive à 3 cases d'elle, le serveur y met UN pistolet
 --    de politesse pour lui s'il n'en a jamais reçu : un par compte en multijoueur (liste des noms de compte), un par
---    monde en solo.
+--    monde en solo. Pas de 2e pistolet non plus si le joueur en porte déjà un, ou si la caisse en contient déjà un
+--    à son nom (après un arrêt brutal). Un site déjà construit continue de donner, même si l'option « site » est
+--    coupée ensuite (l'option empêche seulement de construire).
 -- 4. Toutes les 10 minutes de jeu : les pistolets de politesse des joueurs regagnent leurs charges et leur état.
 --
 -- Appels du jeu utilisés (vérifiés dans le code du jeu 42.22.2) :
@@ -84,18 +88,26 @@ function S.choose()
     return d
 end
 
--- L'endroit pour la carte : { id, x, y, z }, ou nil si le site est désactivé.
+-- L'endroit pour la carte : { id, x, y, z }, ou nil s'il n'y a pas de site (option coupée avant la construction).
+-- Un site déjà construit reste sur la carte même si l'option est coupée ensuite.
 function S.info()
-    if not Site.enabled() then return nil end
-    local d = S.choose()
+    local d = data()
+    if not d.built then
+        if not Site.enabled() then return nil end
+        d = S.choose()
+    end
     if d.spot == nil then return nil end
     return { id = d.spot, x = d.x, y = d.y, z = d.z or 0 }
 end
 
--- Multijoueur : envoie l'endroit à ce joueur seul ; son jeu marque la carte (RRG_SiteClient.lua).
+-- Multijoueur : envoie l'endroit à ce joueur seul ; son jeu marque la carte (RRG_SiteClient.lua). Sans site, le
+-- joueur reçoit « siteNone » (son personnage dit que le rapport ne mène nulle part).
 function S.sendReveal(player)
     local info = S.info()
-    if not info then return false end
+    if not info then
+        sendServerCommand(player, Site.MODULE, "siteNone", { onlineID = player:getOnlineID() })
+        return false
+    end
     info.onlineID = player:getOnlineID()
     sendServerCommand(player, Site.MODULE, "siteReveal", info)
     return true
@@ -106,9 +118,11 @@ end
 
 -- Ce qu'on enlève pour faire place nette : arbres, buissons, herbes hautes, plantes, rochers (la carte et la
 -- génération du monde B42 en posent : media/lua/server/WorldGen/features). Ce qu'on laisse sans gêne : les fondus
--- de sol, l'herbe rase, les feuilles mortes. Tout le reste (construit par un joueur, par exemple) est laissé, et
--- rien n'est posé sur cette case.
-local REMOVE = { "vegetation_", "jumbo_tree", "e_", "f_bushes", "d_plants", "d_generic", "boulders", "crafting_ore" }
+-- de sol, l'herbe rase, les feuilles mortes. Tout le reste est laissé, et rien n'est posé sur cette case : ce qu'un
+-- joueur a construit ou posé, et ses plantes (cultures vegetation_farming_*, jardin vegetation_gardening_*, plantes
+-- en pot vegetation_indoor_*, séchoirs vegetation_drying_*, foin vegetation_farm_*, haies vegetation_ornamental_*).
+local REMOVE = { "vegetation_foliage", "vegetation_groundcover", "vegetation_trees", "jumbo_tree", "e_", "f_bushes",
+                 "d_plants", "d_generic", "boulders", "crafting_ore" }
 local KEEP = { "blends_natural", "blends_grassoverlays", "d_floorleaves", "floors_burnt" }
 
 local function startsWithAny(name, list)
@@ -172,19 +186,8 @@ local function readySquare(dx, dy)
     return sq
 end
 
--- Pose une tuile du jeu (objet du monde) et l'envoie aux joueurs. Retourne l'objet, ou nil.
-local function place(dx, dy, sprite, fill)
-    local sq = readySquare(dx, dy)
-    if not sq then return nil end
-    local obj = IsoObject.new(sq, sprite, "RetroRayGun")
-    if fill then fill(obj) end  -- conteneurs remplis AVANT l'envoi aux joueurs
-    sq:AddTileObject(obj)
-    obj:transmitCompleteItemToClients()
-    B.placed = B.placed + 1
-    return obj
-end
-
--- Conteneurs d'une tuile qui en a (caisse, tente) : créés, marqués « fouillés » (le jeu n'y met rien au hasard).
+-- Conteneurs d'une tuile qui en a (caisse, tente, abri en bâche) : créés, marqués « fouillés » (le jeu n'y met
+-- rien au hasard : sinon, au premier regard, il remplit un conteneur non fouillé avec sa liste de butin).
 local function containers(obj, kind)
     obj:createContainersFromSpriteProperties()
     local list = {}
@@ -195,6 +198,20 @@ local function containers(obj, kind)
         table.insert(list, c)
     end
     return list
+end
+
+-- Pose une tuile du jeu (objet du monde) et l'envoie aux joueurs. Retourne l'objet, ou nil.
+-- Sans fonction de remplissage, ses conteneurs éventuels sont créés vides (abris en bâche, tente).
+local function place(dx, dy, sprite, fill)
+    local sq = readySquare(dx, dy)
+    if not sq then return nil end
+    local obj = IsoObject.new(sq, sprite, "RetroRayGun")
+    obj:getModData().RRG_site = true  -- reconnu après un arrêt brutal (S.findBuilt)
+    if fill then fill(obj) else containers(obj) end  -- conteneurs remplis AVANT l'envoi aux joueurs
+    sq:AddTileObject(obj)
+    obj:transmitCompleteItemToClients()
+    B.placed = B.placed + 1
+    return obj
 end
 
 local function addItems(container, fullType, count)
@@ -298,7 +315,7 @@ local function buildCordon()
 end
 
 -- Tente verte du jeu (2 x 4 cases), posée comme RandomizedWorldBase.addTentNorthSouthNew : origine (ox, oy) =
--- coin nord-ouest ; camping_04_96 à _103. Ses deux conteneurs (_96 et _100) sont créés vides.
+-- coin nord-ouest ; camping_04_96 à _103. Son conteneur (« tent », sur camping_04_100 seulement) est créé vide.
 local function buildTent(ox, oy)
     local base = 96
     local layout = {
@@ -309,9 +326,7 @@ local function buildTent(ox, oy)
     for _, t in ipairs(layout) do
         local n = base + t[3]
         place(ox + t[1], oy + t[2], "camping_04_" .. n, function(obj)
-            if n == 96 or n == 100 then
-                for _, c in ipairs(containers(obj)) do table.insert(tentContainers, c) end
-            end
+            for _, c in ipairs(containers(obj)) do table.insert(tentContainers, c) end
         end)
     end
     B.tents = B.tents + 1
@@ -350,21 +365,32 @@ end
 
 local CRATE, CRATE2 = "location_military_generic_01_0", "location_military_generic_01_1"
 
+-- Cases possibles pour la caisse K-7, dans l'ordre : si la première est occupée (objet posé par un joueur, tuile
+-- inconnue), la suivante. Aucune n'est prise par une autre partie de la scène.
+S.K7_SPOTS = { { 4, 3 }, { 3, 3 }, { 4, 2 }, { 3, 4 }, { 5, 2 }, { 2, 3 }, { 3, 5 }, { 5, 5 } }
+
 -- Caisses de l'armée : la caisse K-7 (cellules, objets de l'histoire ; le pistolet de politesse y arrive pour
 -- chaque joueur, voir giveCourtesy) et deux caisses de matériel ordinaire.
 local function buildCrates(d)
-    local k7 = place(4, 3, CRATE, function(obj)
-        local list = containers(obj, Site.K7_TYPE)
-        local c = list[1]
-        if c then
-            addItems(c, "RetroRayGun.EnergyCell", 3 + ZombRand(3))
-            addLore(c, "k7")
+    local k7 = nil
+    for _, spot in ipairs(S.K7_SPOTS) do
+        if readySquare(spot[1], spot[2]) then
+            k7 = place(spot[1], spot[2], CRATE, function(obj)
+                local list = containers(obj, Site.K7_TYPE)
+                local c = list[1]
+                if c then
+                    addItems(c, "RetroRayGun.EnergyCell", 3 + ZombRand(3))
+                    addLore(c, "k7")
+                end
+                obj:getModData().RRG_K7 = true
+            end)
+            if k7 then
+                d.k7 = { x = B.x + spot[1], y = B.y + spot[2], z = B.z }
+                break
+            end
         end
-        obj:getModData().RRG_K7 = true
-    end)
-    if k7 then
-        d.k7 = { x = B.x + 4, y = B.y + 3, z = B.z }
     end
+    if not k7 then log("ERROR: no free square for the K-7 crate: no courtesy pistol in this world") end
     place(5, 3, CRATE2, function(obj)
         local c = containers(obj)[1]
         if c then
@@ -476,11 +502,44 @@ function S.areaLoaded(d)
     return cell:getGridSquare(d.x + R, d.y + R, d.z or 0) ~= nil
 end
 
+-- La scène est-elle déjà dans le monde (objets marqués RRG_site) ? Arrive si le jeu s'est arrêté brutalement : la
+-- carte enregistrée contient la scène, mais le ModData global (enregistré en quittant, en dormant, ou par la
+-- sauvegarde du serveur) dit encore « pas construit ». Retrouve aussi la caisse K-7. Retourne vrai si trouvée.
+function S.findBuilt(d)
+    local cell = getCell()
+    local found = false
+    for dx = -11, 11 do
+        for dy = -11, 11 do
+            local sq = cell:getGridSquare(d.x + dx, d.y + dy, d.z or 0)
+            if sq then
+                local objects = sq:getObjects()
+                for i = 0, objects:size() - 1 do
+                    local obj = objects:get(i)
+                    if obj:hasModData() then
+                        local md = obj:getModData()
+                        if md.RRG_K7 then
+                            d.k7 = { x = d.x + dx, y = d.y + dy, z = d.z or 0 }
+                            return true
+                        end
+                        if md.RRG_site then found = true end
+                    end
+                end
+            end
+        end
+    end
+    return found
+end
+
 function S.tryBuild()
     if not Site.enabled() then return false end
     local d = S.choose()
     if d.spot == nil or d.built then return false end
     if not S.areaLoaded(d) then return false end
+    if S.findBuilt(d) then
+        d.built = true
+        log("scene already in the world (saved map, global data not saved): not built again")
+        return false
+    end
     d.built = true
     d.builtAt = nowHours()
     local ok, err = pcall(S.build, d)
@@ -509,6 +568,21 @@ local function findK7Container(d)
     return nil, sq
 end
 
+-- Ce joueur a-t-il déjà son pistolet, sans que la liste le dise (liste perdue dans un arrêt brutal) : il en porte
+-- un, ou la caisse en contient un à son nom ?
+local function alreadyHasOne(player, key, container)
+    local inv = player:getInventory()
+    if inv and inv:containsTypeRecurse(RRG.COURTESY) then return true end
+    if container then
+        local guns = container:getAllTypeRecurse(RRG.COURTESY)
+        for i = 0, guns:size() - 1 do
+            local gun = guns:get(i)
+            if gun:hasModData() and gun:getModData().RRG_owner == key then return true end
+        end
+    end
+    return false
+end
+
 -- Met un pistolet de politesse dans la caisse K-7 pour ce joueur (ou au sol si la caisse a disparu).
 -- Retourne l'objet donné, ou nil s'il en a déjà reçu un.
 function S.giveCourtesy(player)
@@ -517,9 +591,15 @@ function S.giveCourtesy(player)
     if d.given[key] then return nil end
     local container, sq = findK7Container(d)
     if not container and not sq then return nil end
+    if alreadyHasOne(player, key, container) then
+        d.given[key] = true
+        log("courtesy pistol already there for " .. key .. ": none added")
+        return nil
+    end
     local gun = instanceItem(RRG.COURTESY)
     if not gun then return nil end
     C.prepareNew(gun, nowHours())
+    gun:getModData().RRG_owner = key
     if container then
         container:AddItem(gun)
         sendAddItemToContainer(container, gun)
@@ -587,10 +667,19 @@ end
 
 ---------------------------------------------------------------------------------------------------
 -- Commandes des joueurs (multijoueur).
+-- « siteReveal » : le joueur vient de lire le rapport du secteur 7 (RRG_LoreClient.lua) ; il le tient encore dans
+-- son inventaire. Sans le rapport, pas de réponse (un client modifié ne peut pas demander l'endroit).
+S.REPORT = "RetroRayGun.Sector7Report"
+
 function S.onClientCommand(module, command, player, args)
     if module ~= Site.MODULE then return end
     if command == "siteReveal" then
-        S.sendReveal(player)
+        local inv = player and player:getInventory()
+        if inv and inv:containsTypeRecurse(S.REPORT) then
+            S.sendReveal(player)
+        else
+            log("siteReveal refused (no report) for " .. tostring(player and player:getUsername()))
+        end
     end
 end
 

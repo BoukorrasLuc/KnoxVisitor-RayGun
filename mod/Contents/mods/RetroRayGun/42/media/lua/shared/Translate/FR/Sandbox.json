@@ -9,7 +9,7 @@
     "Sandbox_RetroRayGun_LootMultiplier": "Multiplicateur de butin du pistolet à rayons",
     "Sandbox_RetroRayGun_LootMultiplier_tooltip": "Multiplie la fréquence du pistolet, des cellules d'énergie, de leur boîte et de la revue. Ne change pas les cellules ni la boîte posées à côté d'un pistolet trouvé. 0 = jamais, 1 = normal.",
     "Sandbox_RetroRayGun_SiteEnabled": "Site du crash (secteur 7)",
-    "Sandbox_RetroRayGun_SiteEnabled_tooltip": "Un seul site par monde, tiré parmi 9 endroits en forêt ou en champ, à l'écart des villes, et construit quand on s'en approche : cordon de l'armée abandonné, bâche sur l'épave, zombies en tenue, et la caisse « pièce à conviction K-7 » avec le pistolet de politesse (un par joueur). Désactivé : pas de site ; un site déjà construit reste en place.",
+    "Sandbox_RetroRayGun_SiteEnabled_tooltip": "Un seul site par monde, tiré parmi 9 endroits en forêt ou en champ, à l'écart des villes, et construit quand on s'en approche : cordon de l'armée abandonné, bâche sur l'épave, zombies en tenue, et la caisse « pièce à conviction K-7 » avec le pistolet de politesse (un par joueur). Désactivé : pas de nouveau site ; un site déjà construit reste en place, avec sa caisse et sa marque sur la carte.",
     "Sandbox_RetroRayGun_SiteZombies": "Zombies du site du crash",
     "Sandbox_RetroRayGun_SiteZombies_tooltip": "Nombre de zombies en tenue (soldats, combinaisons de protection, scientifiques) créés autour du site quand il est construit.",
     "Sandbox_RetroRayGun_CourtesyRechargeMinutes": "Recharge du pistolet de politesse (minutes)",

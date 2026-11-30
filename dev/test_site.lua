@@ -131,6 +131,8 @@ local function parseItems(src)
     return items
 end
 local MOD_ITEMS = parseItems(readFile(MEDIA .. "/scripts/RetroRayGun/RRG_Items.txt") or "")
+-- les papiers de l'histoire (RRG_Lore.txt) : objets du mod eux aussi (le rapport du secteur 7 sert au serveur)
+for k, v in pairs(parseItems(readFile(MEDIA .. "/scripts/RetroRayGun/RRG_Lore.txt") or "")) do MOD_ITEMS[k] = v end
 
 ---------------------------------------------------------------------------------------------------
 -- Classes strictes du jeu simulé.
@@ -185,10 +187,13 @@ local CLIENTS = {}      -- processus joueurs connectés
 local NEXT_ID = 0
 local function newId() NEXT_ID = NEXT_ID + 1; return NEXT_ID end
 
--- Conteneurs des tuiles (propriété « container » des fichiers de tuiles du jeu, vérifiée).
+-- Conteneurs des tuiles (propriété « container » des fichiers de tuiles du jeu, vérifiée avec
+-- python3 -I dev/pz_tiles.py '<motif>' --props) : de toutes les tuiles posées par le site, seules celles-ci en ont.
+-- La tente (camping_04_96 à _103) n'en a qu'un, sur _100 ; chaque case des abris en bâche a le sien (« shelter »).
 local SPRITE_CONTAINER = {
     location_military_generic_01_0 = "militarycrate", location_military_generic_01_1 = "militarycrate",
-    camping_04_96 = "tent", camping_04_100 = "tent",
+    camping_04_100 = "tent",
+    camping_03_8 = "shelter", camping_03_9 = "shelter", camping_03_14 = "shelter", camping_03_15 = "shelter",
 }
 
 local Sprite = Class("IsoSprite")
@@ -241,6 +246,10 @@ function Container.methods:getAllTypeRecurse(fullType)
     check(fullType:find("%.") ~= nil, "getAllTypeRecurse doit recevoir le nom complet")
     return list(collectRecurse(self, fullType, {}))
 end
+function Container.methods:containsTypeRecurse(fullType)
+    check(fullType:find("%.") ~= nil, "containsTypeRecurse doit recevoir le nom complet")
+    return #collectRecurse(self, fullType, {}) > 0
+end
 
 function makeItem(proc, fullType)
     local known = MOD_ITEMS[fullType] or (GAME_ITEMS == nil) or GAME_ITEMS[fullType]
@@ -258,6 +267,7 @@ end
 function Item.methods:getFullType() return self._fullType end
 function Item.methods:getType() return self._fullType:match("%.(.+)$") end
 function Item.methods:getModData() return self._md end
+function Item.methods:hasModData() return next(self._md) ~= nil end -- le jeu : table non vide
 function Item.methods:getID() return self._id end
 function Item.methods:getContainer() return self._container end
 function Item.methods:getCurrentAmmoCount() return self._ammo end
@@ -274,6 +284,7 @@ local function newObject(proc, sq, sprite, cls)
 end
 function IsoObject.methods:getSprite() return self._sprite end
 function IsoObject.methods:getModData() return self._md end
+function IsoObject.methods:hasModData() return next(self._md) ~= nil end -- IsoObject.hasModData : table non vide
 function IsoObject.methods:getSquare() return self._sq end
 function IsoObject.methods:getContainer() return self._containers[1] end
 function IsoObject.methods:getContainerCount() return #self._containers end
@@ -413,6 +424,8 @@ function Player.methods:getOnlineID() return self._onlineID end
 function Player.methods:getPlayerNum() return self._num end
 function Player.methods:Say(text) table.insert(self._said, text) end
 
+local TRANSLATIONS_USED = {} -- clés de traduction demandées par le mod (getText, notes de carte)
+
 ---------------------------------------------------------------------------------------------------
 -- Carte du monde (symboles) : MapItem.getSingleton() → symboles ; UIWorldMap:getAPIv3():getSymbolsAPIv2().
 local MapItemC = Class("MapItem")
@@ -439,10 +452,23 @@ function SymbolsV2.methods:addTexture(id, x, y)
     table.insert(self._list, s)
     return s
 end
+-- Le jeu (WorldMapSymbols.addTranslatedText / addUntranslatedText → addText(texte, translated, ...)) :
+-- « translated » = texte déjà traduit, affiché tel quel ; « untranslated » = clé, traduite à l'affichage
+-- (WorldMapTextSymbol.getTranslatedText : Translator.getText(texte) quand translated est faux).
 function SymbolsV2.methods:addTranslatedText(text, layer, x, y)
-    local s = SymbolC.make({ _kind = "text", _text = text, _layer = layer, _x = x, _y = y })
+    local s = SymbolC.make({ _kind = "text", _text = text, _translated = true, _layer = layer, _x = x, _y = y })
     table.insert(self._list, s)
     return s
+end
+function SymbolsV2.methods:addUntranslatedText(text, layer, x, y)
+    TRANSLATIONS_USED[text] = true
+    local s = SymbolC.make({ _kind = "text", _text = text, _translated = false, _layer = layer, _x = x, _y = y })
+    table.insert(self._list, s)
+    return s
+end
+function SymbolC.methods:getTranslatedText()
+    if self._translated then return self._text end
+    return "<traduit:" .. self._text .. ">"
 end
 function SymbolsV2.methods:getSymbolCount() return #self._list end
 function SymbolsV2.methods:getSymbolByIndex(i) return self._list[i + 1] end
@@ -454,7 +480,6 @@ Process.__index = Process
 
 local SANDBOX = {}       -- options de partie (SandboxVars.RetroRayGun), communes à tous les processus
 local MAP_ALLOWED = true -- option du serveur « carte du monde »
-local TRANSLATIONS_USED = {}
 
 local ALL_PROCS = {}
 local function newProcess(kind, name)
@@ -914,8 +939,15 @@ scenario("solo : un endroit par monde, construit une seule fois quand la zone es
     check(not d.built, "pas construit tant que toute la zone n'est pas chargée")
     loadArea(solo, d.x, d.y, 18)
     local blocker = playerBuilt(solo, d.x - 9, d.y + 6)
+    -- une culture du joueur (vegetation_farming_*, posée par SPlantGlobalObject) dans la zone : laissée en place
+    local cropSq = solo.world.squares[key(d.x + 7, d.y - 3, 0)]
+    local crop = newObject(solo, cropSq, "vegetation_farming_01_5")
+    table.insert(cropSq._objects, crop)
     solo:advance(2)
     check(d.built, "construit quand la zone est chargée")
+    local cropLeft = false
+    for _, o in ipairs(cropSq._objects) do if o == crop then cropLeft = true end end
+    check(cropLeft, "la culture d'un joueur n'est pas enlevée")
     local objs = objectsIn(solo, d.x, d.y, 15)
     check(countSprites(objs, "^floors_burnt_01_") >= 40, "sol brûlé (cratère et sillon)")
     check(countSprites(objs, "^fencing_01_2[01]$") >= 60, "barbelés du cordon")
@@ -946,15 +978,20 @@ scenario("solo : un endroit par monde, construit une seule fois quand la zone es
     check(k7 and k7._explored, "caisse K-7 posée et marquée fouillée")
     check(countType(k7, "RetroRayGun.EnergyCell") >= 3, "quelques cellules dans la K-7")
     check(countType(k7, "RetroRayGun.CourtesyRayGun") == 0, "pas de pistolet tant que personne n'est venu")
-    local containers, tents = 0, 0
+    local containers, tents, shelters = 0, 0, 0
     for _, o in ipairs(objs) do
         for _, c in ipairs(o._containers) do
             containers = containers + 1
             check(c._explored, "conteneur marqué fouillé (" .. o._sprite._name .. ")")
             if c._type == "tent" then tents = tents + 1 end
+            if c._type == "shelter" then
+                shelters = shelters + 1
+                check(#c._items == 0, "abri en bâche : vide")
+            end
         end
     end
-    check(containers == 9 and tents == 6, "3 caisses et 6 conteneurs de tentes (" .. containers .. ")")
+    check(containers == 14 and tents == 3 and shelters == 8,
+        "3 caisses, 3 tentes, 8 cases d'abris en bâche (" .. containers .. "/" .. tents .. "/" .. shelters .. ")")
     local ground = itemsOnGround(solo, d.x, d.y, 15)
     local kinds = {}
     for _, it in ipairs(ground) do kinds[it._fullType] = (kinds[it._fullType] or 0) + 1 end
@@ -969,7 +1006,8 @@ scenario("solo : un endroit par monde, construit une seule fois quand la zone es
     end
     check(outfits.ArmyCamoGreen and outfits.HazardSuit, "soldats et combinaisons de protection")
     ok("solo : endroit tiré parmi " .. #spots .. ", construit une fois la zone chargée : " .. #objs ..
-        " objets, conteneurs vides et fouillés, " .. #solo.zombies .. " zombies en tenue")
+        " objets, conteneurs vides et fouillés (abris en bâche compris), " .. #solo.zombies ..
+        " zombies en tenue ; ce qu'un joueur a construit ou planté reste")
 
     -- rechargement de la partie : même ModData, même carte ; on a tout pris et tout cassé
     local saved = deepcopy(solo.moddata)
@@ -1119,7 +1157,9 @@ scenario("solo : objets de l'histoire, options du site", function()
     check(siteOf(off) == nil or siteOf(off).spot == nil, "option désactivée : pas d'endroit")
     off.players = { newPlayer(off, "solo", 0, 0, 0, 0) }
     check(off.env.RetroRayGun.Site.revealOnMap(off.players[1]) == false, "désactivé : rien sur la carte")
-    ok("option « site » désactivée : pas de site, pas de marque")
+    check(#off.players[1]._said == 1 and off.players[1]._said[1] == "IGUI_RRG_SiteNone",
+        "désactivé : le personnage dit que le rapport ne mène nulle part")
+    ok("option « site » désactivée : pas de site, pas de marque, le personnage le dit")
 end)
 
 scenario("solo : la marque sur la carte", function()
@@ -1135,7 +1175,8 @@ scenario("solo : la marque sur la carte", function()
         if s._kind == "texture" then tex = s else txt = s end
     end
     check(tex and tex._x == d.x and tex._y == d.y, "symbole posé sur le site")
-    check(txt and txt._text == "IGUI_RRG_MapNote", "note traduite sous le symbole")
+    check(txt and txt._text == "IGUI_RRG_MapNote" and txt:getTranslatedText() == "<traduit:IGUI_RRG_MapNote>",
+        "note sous le symbole : la clé, traduite à l'affichage (addUntranslatedText), pas affichée telle quelle")
     check(#pl._halo == 1, "message au joueur")
     solo.env.RetroRayGun.Site.revealOnMap(pl)
     check(#solo.mapItem._symbols == 2, "pas de doublon si on relit le rapport")
@@ -1240,13 +1281,17 @@ scenario("multijoueur : le serveur seul construit, chaque compte a son pistolet,
     check(aGun._cond == aGun._condMax, "état remis au maximum, envoyé au joueur")
     ok("multijoueur : charges et état tenus par le serveur et envoyés au joueur")
 
-    -- la carte : chacun pour soi
+    -- la carte : chacun pour soi ; le serveur ne répond qu'à un joueur qui a le rapport
     local pa, pb = a.players[1], b.players[1]
-    a.env.RetroRayGun.Site.revealOnMap(pa)
-    flush()
     local function marker(proc)
         for _, s in ipairs(proc.mapItem._symbols) do if s._kind == "texture" then return s end end
     end
+    a.env.RetroRayGun.Site.revealOnMap(pa)
+    flush()
+    check(marker(a) == nil, "sans le rapport dans son inventaire (sur le serveur), pas de réponse")
+    s2a._inv:AddItem(makeItem(server2, "RetroRayGun.Sector7Report"))
+    a.env.RetroRayGun.Site.revealOnMap(pa)
+    flush()
     check(marker(a) and marker(a)._x == d.x and marker(a)._y == d.y, "A : symbole posé à la réponse du serveur")
     check(marker(b) == nil, "B : rien")
     server2.players = { s2a, newPlayer(server2, "bob", 0, 0, 12) }
@@ -1257,7 +1302,143 @@ scenario("multijoueur : le serveur seul construit, chaque compte a son pistolet,
     local texA = 0
     for _, s in ipairs(a.mapItem._symbols) do if s._kind == "texture" then texA = texA + 1 end end
     check(texA == 1, "pas de doublon")
-    ok("multijoueur : chacun voit le site sur sa propre carte (demande au serveur, ou envoi du serveur)")
+    ok("multijoueur : chacun voit le site sur sa propre carte (demande au serveur avec le rapport, ou envoi du serveur)")
+end)
+
+scenario("arrêt brutal, caisse K-7 déplacée, option coupée après la construction", function()
+    local C = "RetroRayGun.CourtesyRayGun"
+    -- solo : la carte est enregistrée quand ses morceaux se déchargent, le ModData global seulement en quittant ou en
+    -- dormant ; après un plantage, la sauvegarde contient la scène mais dit « pas construit »
+    resetWorld()
+    local solo = newProcess("solo", "solo"):boot()
+    local d = siteOf(solo)
+    local before = deepcopy(solo.moddata)
+    loadArea(solo, d.x, d.y, 18)
+    local p = newPlayer(solo, "solo", d.x, d.y - 13, 0, 0)
+    solo.players = { p }
+    solo:advance(2)
+    check(d.built, "construit")
+    local nObjs, nItems = #sceneObjects(solo, d.x, d.y, 15), #itemsOnGround(solo, d.x, d.y, 15)
+    p._x, p._y = d.k7.x + 2.5, d.k7.y + 0.5
+    solo:advance(1)
+    local gun
+    for _, it in ipairs(k7Container(solo)._items) do if it._fullType == C then gun = it end end
+    check(gun ~= nil and gun._md.RRG_owner == "world", "pistolet dans la K-7, à son nom")
+    p._inv:AddItem(gun)
+    local function crash(name, carried)
+        local q = newProcess("solo", name)
+        q.moddata = deepcopy(before)
+        q.world = solo.world
+        q:boot()
+        local qp = newPlayer(q, "solo", d.k7.x + 1.5, d.k7.y + 0.5, 0, 0)
+        if carried then qp._inv:AddItem(carried) end
+        q.players = { qp }
+        q:advance(5)
+        return q, qp
+    end
+    local function logged(proc, text)
+        for _, l in ipairs(proc.logs) do if l:find(text, 1, true) then return true end end
+        return false
+    end
+    local q1, qp1 = crash("après plantage", gun)
+    check(siteOf(q1).built and logged(q1, "already in the world"), "scène reconnue, notée construite")
+    check(#sceneObjects(q1, d.x, d.y, 15) == nObjs and #itemsOnGround(q1, d.x, d.y, 15) == nItems and #q1.zombies == 0,
+        "rien de reposé (" .. #sceneObjects(q1, d.x, d.y, 15) .. "/" .. nObjs .. "), pas de zombies en plus")
+    check(siteOf(q1).k7 and siteOf(q1).k7.x == d.k7.x and siteOf(q1).k7.y == d.k7.y, "caisse K-7 retrouvée")
+    check(countType(k7Container(q1), C) == 0 and countType(qp1._inv, C) == 1, "il porte son pistolet : pas de 2e")
+    -- le pistolet était resté dans la caisse
+    k7Container(q1):AddItem(gun)
+    local q2 = crash("pistolet resté dans la caisse", nil)
+    check(countType(k7Container(q2), C) == 1, "pistolet à son nom déjà dans la caisse : pas de 2e")
+    -- la caisse K-7 a été emportée : les autres objets de la scène suffisent à la reconnaître
+    local ksq = solo.world.squares[key(d.k7.x, d.k7.y, 0)]
+    for i = #ksq._objects, 2, -1 do
+        if ksq._objects[i]._md.RRG_K7 then table.remove(ksq._objects, i) end
+    end
+    local q3 = crash("caisse K-7 emportée", nil)
+    check(siteOf(q3).built and #sceneObjects(q3, d.x, d.y, 15) == nObjs - 1 and #q3.zombies == 0,
+        "sans la caisse K-7 : scène reconnue, rien de reposé")
+    ok("arrêt brutal (solo) : scène reconnue par ses objets, ni reposée ni repeuplée ; pas de 2e pistolet")
+
+    -- multijoueur : le serveur s'arrête mal après avoir enregistré la carte
+    resetWorld()
+    local srv = newProcess("server", "serveur")
+    SERVER = srv
+    srv:boot()
+    local ds = siteOf(srv)
+    local beforeS = deepcopy(srv.moddata)
+    loadArea(srv, ds.x, ds.y, 18)
+    local sa, sb = newPlayer(srv, "alice", ds.x, ds.y - 13, 11), newPlayer(srv, "bob", ds.x, ds.y - 13, 12)
+    srv.players = { sa, sb }
+    srv:advance(2)
+    local nS = #sceneObjects(srv, ds.x, ds.y, 15)
+    sa._x, sa._y = ds.k7.x + 0.5, ds.k7.y + 2.5
+    sb._x, sb._y = sa._x, sa._y
+    srv:advance(1)
+    local ga
+    for _, it in ipairs(k7Container(srv)._items) do
+        if it._fullType == C and it._md.RRG_owner == "user:alice" then ga = it end
+    end
+    check(countType(k7Container(srv), C) == 2 and ga ~= nil, "un pistolet au nom de chacun")
+    sa._inv:AddItem(ga)
+    local srv2 = newProcess("server", "serveur après arrêt brutal")
+    srv2.moddata, srv2.world = deepcopy(beforeS), srv.world
+    SERVER = srv2
+    srv2:boot()
+    local s2a, s2b = newPlayer(srv2, "alice", ds.k7.x, ds.k7.y + 1, 11), newPlayer(srv2, "bob", ds.k7.x, ds.k7.y + 1, 12)
+    s2a._inv:AddItem(ga)
+    srv2.players = { s2a, s2b }
+    srv2:advance(5)
+    check(#srv2.zombies == 0 and #sceneObjects(srv2, ds.x, ds.y, 15) == nS, "serveur : rien de reposé")
+    check(countType(k7Container(srv2), C) == 1 and countType(s2a._inv, C) == 1, "ni alice ni bob n'en ont un 2e")
+    check(siteOf(srv2).given["user:alice"] and siteOf(srv2).given["user:bob"], "comptes notés à nouveau")
+    ok("arrêt brutal (multijoueur) : rien de reposé, un pistolet par compte quand même")
+
+    -- caisse K-7 : sa case est occupée (objet posé par un joueur) : la case suivante
+    resetWorld()
+    local s2 = newProcess("solo", "case K-7 occupée"):boot()
+    local d2 = siteOf(s2)
+    loadArea(s2, d2.x, d2.y, 18)
+    playerBuilt(s2, d2.x + 4, d2.y + 3)
+    local p2 = newPlayer(s2, "solo", d2.x, d2.y - 13, 0, 0)
+    s2.players = { p2 }
+    s2:advance(2)
+    check(d2.k7 and d2.k7.x == d2.x + 3 and d2.k7.y == d2.y + 3, "caisse K-7 sur la case suivante de la liste")
+    p2._x, p2._y = d2.k7.x + 0.5, d2.k7.y + 2.5
+    s2:advance(1)
+    check(countType(k7Container(s2), C) == 1, "le pistolet arrive quand même")
+    ok("caisse K-7 : case occupée, posée à côté ; le pistolet arrive")
+
+    -- option « site » coupée APRÈS la construction : le site reste et marche (caisse, carte)
+    resetWorld()
+    local s3 = newProcess("solo", "option coupée après"):boot()
+    local d3 = siteOf(s3)
+    loadArea(s3, d3.x, d3.y, 18)
+    local p3 = newPlayer(s3, "solo", d3.x, d3.y - 13, 0, 0)
+    s3.players = { p3 }
+    s3:advance(2)
+    SANDBOX.SiteEnabled = false
+    p3._x, p3._y = d3.k7.x + 0.5, d3.k7.y + 2.5
+    s3:advance(1)
+    check(countType(k7Container(s3), C) == 1, "site construit puis option coupée : la caisse donne encore le pistolet")
+    check(s3.env.RetroRayGun.Site.revealOnMap(p3) == true and #p3._said == 0, "... et le rapport marque encore la carte")
+    -- multijoueur, pas de site (option coupée avant) : le serveur répond « siteNone »
+    resetWorld()
+    SANDBOX.SiteEnabled = false
+    local srv3 = newProcess("server", "serveur sans site")
+    SERVER = srv3
+    srv3:boot()
+    local a = newProcess("client", "joueur A"); a.user = "alice"
+    CLIENTS = { a }
+    a:boot()
+    local s3a = newPlayer(srv3, "alice", 0, 0, 11)
+    s3a._inv:AddItem(makeItem(srv3, "RetroRayGun.Sector7Report"))
+    srv3.players = { s3a }
+    a.players = { newPlayer(a, "alice", 0, 0, 11) }
+    a.env.RetroRayGun.Site.revealOnMap(a.players[1])
+    flush()
+    check(#a.players[1]._said == 1 and a.players[1]._said[1] == "IGUI_RRG_SiteNone", "multijoueur sans site : le personnage le dit")
+    ok("option coupée après la construction : caisse et carte marchent ; pas de site : le personnage le dit (solo, multijoueur)")
 end)
 
 ---------------------------------------------------------------------------------------------------
@@ -1498,7 +1679,9 @@ end
 -- Mutations : chaque version cassée du mod doit faire échouer le banc.
 local MUTATIONS = {
     { "server/ ne s'arrête plus chez les joueurs", "server/RetroRayGun/RRG_SiteServer.lua", "if isClient() then return end", "" },
-    { "drapeau « construit » oublié", "server/RetroRayGun/RRG_SiteServer.lua", "    d.built = true\n", "" },
+    -- (« drapeau construit oublié » n'est plus une mutation : depuis la 0.3.0, S.findBuilt reconnaît la scène posée
+    -- à la minute suivante et met le drapeau ; rien n'est reposé, le comportement est le même. La reconnaissance
+    -- elle-même est cassée par « scène reposée après un arrêt brutal » et « objets de la scène sans marque ».)
     { "un pistolet à chaque passage", "server/RetroRayGun/RRG_SiteServer.lua", "if d.given[key] then return nil end", "" },
     { "un seul pistolet pour tout le serveur", "server/RetroRayGun/RRG_SiteServer.lua",
         'if isServer() then return "user:" .. tostring(player:getUsername()) end', "" },
@@ -1534,6 +1717,29 @@ local MUTATIONS = {
     { "le serveur envoie l'endroit à tout le monde", "server/RetroRayGun/RRG_SiteServer.lua",
         'sendServerCommand(player, Site.MODULE, "siteReveal", info)', 'sendServerCommand(Site.MODULE, "siteReveal", info)' },
     { "sans carte du monde, rien n'est dit", "client/RetroRayGun/RRG_SiteClient.lua", "if mapAllowed and api then", "if true then" },
+    { "note de carte affichée telle quelle (clé)", "client/RetroRayGun/RRG_SiteClient.lua",
+        "api:addUntranslatedText(Site.MAP_NOTE", "api:addTranslatedText(Site.MAP_NOTE" },
+    { "scène reposée après un arrêt brutal", "server/RetroRayGun/RRG_SiteServer.lua", "    if S.findBuilt(d) then", "    if false then" },
+    { "objets de la scène sans marque", "server/RetroRayGun/RRG_SiteServer.lua", "    obj:getModData().RRG_site = true", "" },
+    { "2e pistolet après un arrêt brutal (porté)", "server/RetroRayGun/RRG_SiteServer.lua",
+        "if inv and inv:containsTypeRecurse(RRG.COURTESY) then return true end", "" },
+    { "2e pistolet après un arrêt brutal (resté dans la caisse)", "server/RetroRayGun/RRG_SiteServer.lua",
+        "gun:getModData().RRG_owner == key", "false" },
+    { "pistolet sans nom de compte", "server/RetroRayGun/RRG_SiteServer.lua", "    gun:getModData().RRG_owner = key", "" },
+    { "endroit envoyé sans le rapport", "server/RetroRayGun/RRG_SiteServer.lua",
+        "if inv and inv:containsTypeRecurse(S.REPORT) then", "if true then" },
+    { "abris en bâche non fouillés", "server/RetroRayGun/RRG_SiteServer.lua",
+        "if fill then fill(obj) else containers(obj) end", "if fill then fill(obj) end" },
+    { "caisse K-7 : une seule case possible", "server/RetroRayGun/RRG_SiteServer.lua",
+        "for _, spot in ipairs(S.K7_SPOTS) do", "for _, spot in ipairs({ S.K7_SPOTS[1] }) do" },
+    { "plantes du joueur rasées", "server/RetroRayGun/RRG_SiteServer.lua",
+        '"vegetation_foliage", "vegetation_groundcover", "vegetation_trees"', '"vegetation_"' },
+    { "site construit oublié quand l'option est coupée", "server/RetroRayGun/RRG_SiteServer.lua",
+        "    if not d.built then\n        if not Site.enabled() then return nil end",
+        "    if true then\n        if not Site.enabled() then return nil end" },
+    { "pas de site : rien n'est dit (solo)", "shared/RetroRayGun/RRG_Site.lua", "if Site.sayNoSite then Site.sayNoSite(player) end", "" },
+    { "pas de site : pas de réponse (multijoueur)", "server/RetroRayGun/RRG_SiteServer.lua",
+        'sendServerCommand(player, Site.MODULE, "siteNone", { onlineID = player:getOnlineID() })', "" },
 }
 
 print("== mutations : chaque version cassée doit faire échouer le banc")

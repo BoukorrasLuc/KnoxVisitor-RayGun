@@ -25,8 +25,9 @@ option RetroRayGun.LootMultiplier {
     type = double, min = 0.0, max = 5.0, default = 1.0,
 }
 
-/* 0.3.0 : le site du crash (lua/server/RetroRayGun/RRG_SiteServer.lua). Désactivé : pas de site, pas de pistolet
-   de politesse. Le site déjà construit dans une partie reste en place. */
+/* 0.3.0 : le site du crash (lua/server/RetroRayGun/RRG_SiteServer.lua). Désactivé avant la construction : pas de
+   site, pas de pistolet de politesse (le rapport du secteur 7 ne mène nulle part). Un site déjà construit reste en
+   place et marche comme avant (caisse K-7, marque sur la carte). */
 option RetroRayGun.SiteEnabled {
     page = RetroRayGun, translation = RetroRayGun_SiteEnabled,
     type = boolean, default = true,

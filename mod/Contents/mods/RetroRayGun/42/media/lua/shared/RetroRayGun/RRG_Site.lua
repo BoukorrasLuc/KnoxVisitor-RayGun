@@ -88,7 +88,8 @@ end
 --   - joueur en multijoueur : il ne connaît pas l'endroit ; il le demande au serveur (commande « siteReveal »),
 --     qui répond à lui seul ; la carte est marquée à la réponse (RRG_SiteClient.lua) ;
 --   - serveur multijoueur (par exemple depuis la fin d'une action) : il envoie l'endroit à ce joueur.
--- Retourne vrai si la marque est posée ou demandée ; faux si le site est désactivé ou si rien n'est possible.
+-- Retourne vrai si la marque est posée ou demandée ; faux s'il n'y a pas de site (le personnage le dit) ou si rien
+-- n'est possible.
 function Site.revealOnMap(player)
     if player == nil then return false end
     if isServer() then
@@ -107,6 +108,10 @@ function Site.revealOnMap(player)
     -- solo
     if not (Site.server and Site.server.info) then return false end
     local info = Site.server.info()
-    if not info or not Site.markMap then return false end
+    if not info then
+        if Site.sayNoSite then Site.sayNoSite(player) end
+        return false
+    end
+    if not Site.markMap then return false end
     return Site.markMap(player, info)
 end
