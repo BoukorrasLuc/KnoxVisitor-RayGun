@@ -13,5 +13,7 @@
     "Sandbox_RetroRayGun_SiteZombies": "Zombies du site du crash",
     "Sandbox_RetroRayGun_SiteZombies_tooltip": "Nombre de zombies en tenue (soldats, combinaisons de protection, scientifiques) créés autour du site quand il est construit.",
     "Sandbox_RetroRayGun_CourtesyRechargeMinutes": "Recharge du pistolet de politesse (minutes)",
-    "Sandbox_RetroRayGun_CourtesyRechargeMinutes_tooltip": "Minutes de jeu pour qu'une charge revienne dans le pistolet de politesse (6 charges au plus)."
+    "Sandbox_RetroRayGun_CourtesyRechargeMinutes_tooltip": "Minutes de jeu pour qu'une charge revienne dans le pistolet de politesse (6 charges au plus).",
+    "Sandbox_RetroRayGun_LoreLoot": "Objets de l'histoire dans le butin",
+    "Sandbox_RetroRayGun_LoreLoot_tooltip": "Multiplie la fréquence des papiers de l'histoire dans le butin : programme télé de 1954, reçu du prêteur sur gages, note et rapport de l'armée, carnet de bord miniature. Ne change pas la caisse du site de l'épave. 0 = jamais, 1 = normal."
 }

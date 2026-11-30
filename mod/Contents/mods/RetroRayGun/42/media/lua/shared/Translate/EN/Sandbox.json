@@ -13,5 +13,7 @@
     "Sandbox_RetroRayGun_SiteZombies": "Crash site zombies",
     "Sandbox_RetroRayGun_SiteZombies_tooltip": "Number of zombies in uniform (soldiers, hazmat suits, scientists) created around the site when it is built.",
     "Sandbox_RetroRayGun_CourtesyRechargeMinutes": "Courtesy pistol recharge (minutes)",
-    "Sandbox_RetroRayGun_CourtesyRechargeMinutes_tooltip": "In-game minutes for one charge to come back into the courtesy pistol (6 charges at most)."
+    "Sandbox_RetroRayGun_CourtesyRechargeMinutes_tooltip": "In-game minutes for one charge to come back into the courtesy pistol (6 charges at most).",
+    "Sandbox_RetroRayGun_LoreLoot": "Story items in loot",
+    "Sandbox_RetroRayGun_LoreLoot_tooltip": "Multiplies how often the story papers are found: 1954 TV listings, pawn ticket, Army memo and report, miniature logbook. Does not change the crate at the crash site. 0 = never, 1 = normal."
 }
