@@ -8,7 +8,7 @@ from rendu3d import read_png
 from toile import Toile
 
 R = sys.argv[1]
-MOD = os.path.expanduser("~/Documents/Dev/Repo/Projet/RetroRayGun/mod/Contents/mods/RetroRayGun/42/media/textures")
+MOD = os.path.expanduser("~/Documents/Dev/Repo/Projet/KnoxVisitor-RayGun/mod/Contents/mods/RetroRayGun/42/media/textures")
 A = read_png(MOD + "/Item_RRG_RayGun.png")
 CELL = read_png(MOD + "/Item_RRG_EnergyCell.png")
 MAG = read_png(MOD + "/Item_RRG_RayGunMagazine.png")

@@ -4,7 +4,7 @@ gris-bleu (40, 44, 58)). preview_model.py est importé (lecture seule) depuis le
     python3 -I -B icone_pistolet.py <modele.x> <texture.png> <sortie.png> [dossier RetroRayGun]"""
 import os, sys, struct, zlib
 x, tex, out = sys.argv[1:4]
-repo = sys.argv[4] if len(sys.argv) > 4 else os.path.expanduser("~/Documents/Dev/Repo/Projet/RetroRayGun")
+repo = sys.argv[4] if len(sys.argv) > 4 else os.path.expanduser("~/Documents/Dev/Repo/Projet/KnoxVisitor-RayGun")
 sys.path.insert(0, repo)
 from preview_model import parse_x, read_png, render, rot, mul, apply  # noqa: E402
 
