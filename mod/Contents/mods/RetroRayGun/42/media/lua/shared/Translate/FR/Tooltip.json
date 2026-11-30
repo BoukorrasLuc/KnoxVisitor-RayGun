@@ -1,6 +1,12 @@
 {
-    "Tooltip_RRG_RayGun": "Un tir qui porte tue un zombie (option de partie).<br>Les zombies tués par le rayon se changent en squelettes ; certains se désintègrent.<br>Munitions : cellules d'énergie. Ne s'enraye jamais. Plus discret qu'une arme à feu.",
+    "Tooltip_RRG_RayGun": "Une copie, montée d'après une revue de 1954.<br>Un tir qui porte tue un zombie (option de partie).<br>Les zombies tués par le rayon se changent en squelettes ; certains se désintègrent.<br>Munitions : cellules d'énergie. Ne s'enraye jamais. Plus discret qu'une arme à feu.",
     "Tooltip_RRG_EnergyCell": "Munition pour le pistolet à rayons.",
     "Tooltip_RRG_EnergyCellBox": "Contient 16 cellules d'énergie.",
-    "Tooltip_RRG_RayGunMagazine": "Une revue pulp des années 50. Ses pages centrales expliquent comment transformer un pistolet en pistolet à rayons."
+    "Tooltip_RRG_RayGunMagazine": "Une revue pulp des années 50. Ses pages centrales expliquent comment transformer un pistolet en pistolet à rayons.",
+    "Tooltip_RRG_TVListing1954": "Une page jaunie arrachée à un journal de 1954. Quelqu'un a écrit dans la marge, au crayon.",
+    "Tooltip_RRG_PawnTicket1984": "Un reçu de prêteur sur gages, plié en quatre.",
+    "Tooltip_RRG_ArmyMemoXM58": "Une note de l'armée, tapée à la machine. Tamponnée DIFFUSION RESTREINTE.",
+    "Tooltip_RRG_Sector7Report": "Un rapport de l'armée, avec le croquis d'un champ. Le lire note l'endroit sur votre carte.",
+    "Tooltip_RRG_MiniLogbook": "Un carnet minuscule, écrit avec un soin extrême.",
+    "Tooltip_RRG_NameTagJunior": "Un badge autocollant, trop petit pour un adulte."
 }

@@ -7,5 +7,7 @@
     "Sandbox_RetroRayGun_DamageMultiplier": "Multiplicateur de dégâts du pistolet à rayons",
     "Sandbox_RetroRayGun_DamageMultiplier_tooltip": "Multiplie les dégâts du pistolet à rayons. 1 = normal. Un pistolet déjà existant est mis à jour quand on le prend en main. Avec « Un tir tue un zombie », ne change rien contre les zombies.",
     "Sandbox_RetroRayGun_LootMultiplier": "Multiplicateur de butin du pistolet à rayons",
-    "Sandbox_RetroRayGun_LootMultiplier_tooltip": "Multiplie la fréquence du pistolet, des cellules d'énergie, de leur boîte et de la revue. Ne change pas les cellules ni la boîte posées à côté d'un pistolet trouvé. 0 = jamais, 1 = normal."
+    "Sandbox_RetroRayGun_LootMultiplier_tooltip": "Multiplie la fréquence du pistolet, des cellules d'énergie, de leur boîte et de la revue. Ne change pas les cellules ni la boîte posées à côté d'un pistolet trouvé. 0 = jamais, 1 = normal.",
+    "Sandbox_RetroRayGun_LoreLoot": "Objets de l'histoire dans le butin",
+    "Sandbox_RetroRayGun_LoreLoot_tooltip": "Multiplie la fréquence des papiers de l'histoire dans le butin : programme télé de 1954, reçu du prêteur sur gages, note et rapport de l'armée, carnet de bord miniature. Ne change pas la caisse du site de l'épave. 0 = jamais, 1 = normal."
 }

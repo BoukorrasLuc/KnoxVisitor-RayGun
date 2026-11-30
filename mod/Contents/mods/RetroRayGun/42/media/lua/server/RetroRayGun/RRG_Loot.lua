@@ -42,7 +42,6 @@ local LOOT = {
     },
 }
 
-local PREFIX = "RetroRayGun."
 local touched = {}
 local appliedMultiplier
 
@@ -68,11 +67,13 @@ local function insertLoot(multiplier)
     end
 end
 
+-- Retire seulement les objets de LOOT : les objets de l'histoire ont leur propre option (RRG_LoreLoot.lua) et
+-- doivent rester dans les listes quand celle-ci change.
 local function removeLoot()
     for list in pairs(touched) do
         local items = list.items
         for i = #items - 1, 1, -2 do
-            if type(items[i]) == "string" and string.sub(items[i], 1, #PREFIX) == PREFIX then
+            if type(items[i]) == "string" and LOOT[items[i]] ~= nil then
                 table.remove(items, i + 1)
                 table.remove(items, i)
             end

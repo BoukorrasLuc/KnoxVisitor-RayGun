@@ -24,3 +24,10 @@ option RetroRayGun.LootMultiplier {
     page = RetroRayGun, translation = RetroRayGun_LootMultiplier,
     type = double, min = 0.0, max = 5.0, default = 1.0,
 }
+/* Multiplie la fréquence des objets de l'histoire dans le butin (programme télé de 1954, reçu du prêteur,
+   note et rapport de l'armée, carnet de bord miniature ; lua/server/RetroRayGun/RRG_LoreLoot.lua) (0 = jamais).
+   Ne change pas la caisse du site de l'épave. */
+option RetroRayGun.LoreLoot {
+    page = RetroRayGun, translation = RetroRayGun_LoreLoot,
+    type = double, min = 0.0, max = 5.0, default = 1.0,
+}
