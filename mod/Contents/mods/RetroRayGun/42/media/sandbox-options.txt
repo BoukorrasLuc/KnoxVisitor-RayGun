@@ -24,3 +24,21 @@ option RetroRayGun.LootMultiplier {
     page = RetroRayGun, translation = RetroRayGun_LootMultiplier,
     type = double, min = 0.0, max = 5.0, default = 1.0,
 }
+
+/* 0.3.0 : le site du crash (lua/server/RetroRayGun/RRG_SiteServer.lua). Désactivé : pas de site, pas de pistolet
+   de politesse. Le site déjà construit dans une partie reste en place. */
+option RetroRayGun.SiteEnabled {
+    page = RetroRayGun, translation = RetroRayGun_SiteEnabled,
+    type = boolean, default = true,
+}
+/* Nombre de zombies en tenue (soldats, combinaisons de protection, scientifiques) créés autour du site quand il
+   est construit. */
+option RetroRayGun.SiteZombies {
+    page = RetroRayGun, translation = RetroRayGun_SiteZombies,
+    type = integer, min = 0, max = 60, default = 18,
+}
+/* Minutes de jeu pour qu'une charge revienne dans le pistolet de politesse (6 charges au plus). */
+option RetroRayGun.CourtesyRechargeMinutes {
+    page = RetroRayGun, translation = RetroRayGun_CourtesyRechargeMinutes,
+    type = integer, min = 5, max = 240, default = 20,
+}

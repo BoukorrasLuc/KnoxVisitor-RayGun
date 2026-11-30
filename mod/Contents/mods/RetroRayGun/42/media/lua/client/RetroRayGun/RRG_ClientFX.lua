@@ -47,7 +47,7 @@ end
 
 -- Un tir (le jeu déclenche cet événement au moment où le coup part).
 local function onWeaponSwingHitPoint(character, weapon)
-    if not weapon or weapon:getFullType() ~= RRG.WEAPON then return end
+    if not weapon or not RRG.isRayWeapon(weapon) then return end -- les deux pistolets à rayons
     addFlash(character:getX(), character:getY(), character:getZ(), 0.25, 1.0, 0.35, 5, 140)
 end
 

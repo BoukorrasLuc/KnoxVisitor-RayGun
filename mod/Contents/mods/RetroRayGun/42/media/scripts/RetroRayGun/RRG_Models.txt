@@ -61,4 +61,32 @@ module RetroRayGun
         texture = RetroRayGun/RayGunMagazine,
         scale = 0.4,
     }
+
+    /* 0.3.0 : le pistolet de politesse. PROVISOIRE : mêmes fichiers et mêmes points d'attache que RayGun.
+       Pour brancher le modèle choisi (« Nacre et verre ») : changer mesh et texture ci-dessous
+       (media/models_X/RetroRayGun/CourtesyRayGun.x, media/textures/RetroRayGun/CourtesyRayGun.png) et, si
+       le nouveau modèle n'est pas dans le repère du pistolet 9 mm, ses points d'attache. */
+    model CourtesyRayGun
+    {
+        mesh = RetroRayGun/RayGun,
+        texture = RetroRayGun/RayGun,
+
+        attachment muzzle
+        {
+            offset = 0.0 0.147 -0.026,
+            rotate = -90.0 0.0 0.0,
+        }
+
+        attachment world
+        {
+            offset = -0.009 0.062 0.0,
+            rotate = 0.0 0.0 0.0,
+        }
+
+        attachment Bip01_Prop2
+        {
+            offset = -0.0338 0.0424 0.0,
+            rotate = 90.0008 1.1964 -90.0396,
+        }
+    }
 }
