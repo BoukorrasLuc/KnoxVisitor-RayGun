@@ -1,5 +1,5 @@
 {
-    "Sandbox_RetroRayGun": "Retro Ray Gun",
+    "Sandbox_RetroRayGun": "Knox Retro Ray Gun",
     "Sandbox_RetroRayGun_OneHitKill": "One shot kills a zombie",
     "Sandbox_RetroRayGun_OneHitKill_tooltip": "A ray gun shot that lands kills the zombie, whatever its health, even in an arm or a leg. Shots whose damage the game ignores (Firearms Use Damage Chance option) do not kill. Off: the ray gun deals its normal damage.",
     "Sandbox_RetroRayGun_DisintegrateChance": "Disintegration chance (%%)",

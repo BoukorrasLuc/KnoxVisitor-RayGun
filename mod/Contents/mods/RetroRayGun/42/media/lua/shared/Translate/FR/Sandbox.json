@@ -1,5 +1,5 @@
 {
-    "Sandbox_RetroRayGun": "Retro Ray Gun",
+    "Sandbox_RetroRayGun": "Knox Retro Ray Gun",
     "Sandbox_RetroRayGun_OneHitKill": "Un tir tue un zombie",
     "Sandbox_RetroRayGun_OneHitKill_tooltip": "Un tir du pistolet à rayons qui porte tue le zombie, quelle que soit sa santé, même dans un bras ou une jambe. Un tir dont le jeu ignore les dégâts (option du jeu « Chances d'infliger des dégâts ») ne tue pas. Désactivé : le pistolet fait ses dégâts normaux.",
     "Sandbox_RetroRayGun_DisintegrateChance": "Chance de désintégration (%%)",

@@ -4,6 +4,18 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.4.2 — 01/12/2026
+
+**Nom du mod : « Knox Retro Ray Gun ».** Demande du joueur : les mods de la série Knox Visitor portent « Knox » devant
+leur nom dans la liste des mods du jeu. Changent : `mod.info` (`name`), la page d'options de la partie
+(`Sandbox_RetroRayGun`, FR et EN), le titre et la liste des mods liés de `workshop.txt`, le README. Ne changent pas :
+le Mod ID `RetroRayGun`, les objets et leurs noms (« Pistolet à rayons »), donc une partie existante garde tout.
+
+- ✅ 0.4.1 : se charge sans erreur (01/12/2026, solo, `-debug`, avec Knox Visitor, Ray Saber, Ray Generator, Dragon
+  Bloodline et Knox Parachute ; `console.txt`).
+- ⏳ 0.4.2 : le nom « Knox Retro Ray Gun » dans la liste des mods et sur la page d'options.
+- Bancs : `lua dev/test_effect.lua` 16 cas ✅ ; `check_readme` 0 erreur ✅.
+
 ## 0.4.1 — 01/12/2026
 
 **Nouvelle peinture, dans l'esprit du jeu.** Le joueur a demandé que tous ses mods ressemblent au style de Project Zomboid : des objets ordinaires, usés et sales, aux couleurs sourdes, sans néon. Le 01/12/2026, il a choisi sur la page de choix la version **A « émail passé »**, parmi trois. Le code du pistolet ne change pas.

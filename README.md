@@ -1,4 +1,4 @@
-# Retro Ray Gun — mod Project Zomboid (Build 42)
+# Knox Retro Ray Gun — mod Project Zomboid (Build 42)
 
 ![Retro Ray Gun : un pistolet à rayons à l'émail rouge passé et aux chromes ternis, devant une planète couleur rouille](docs/images/affiche.png)
 
@@ -6,8 +6,8 @@ Un pistolet à rayons des années 50, à trouver ou à fabriquer. **Un tir qui p
 
 Il va avec le mod **Knox Visitor**, facultatif : dans l'histoire, ce pistolet rouge est la copie humaine du Rayon du Visiteur, l'original trouvé sur le site du crash de Knox Visitor (voir [La série Knox Visitor](#la-série-knox-visitor)).
 
-Version **0.4.1** · jeu 42.22 et plus (testé en 42.22.2 ; le code du pistolet est celui de la 0.2.8, la 0.4.1 ne change que son aspect ; ni la 0.4.0 ni la 0.4.1 n'ont encore été chargées en jeu ⏳) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
-Identifiants : Mod ID `RetroRayGun` · Workshop ID : pas encore publié.
+Version **0.4.2** · jeu 42.22 et plus (testé en 42.22.2 ; le code du pistolet est celui de la 0.2.8 : la 0.4.1 a changé son aspect, la 0.4.2 son nom dans la liste des mods ; la 0.4.1 se charge sans erreur (01/12/2026), le pistolet repeint n'a pas encore été vu en jeu ⏳) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
+Identifiants : Mod ID `RetroRayGun` (nom dans la liste des mods : « Knox Retro Ray Gun ») · Workshop ID : pas encore publié.
 L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
 
 ## Aperçu
@@ -47,9 +47,11 @@ Retro Ray Gun fait partie d'une série de **quatre mods liés par la même histo
 
 | Original du Visiteur (Knox Visitor) | Copie humaine | Mod de la copie (dépôt) | Comment on obtient la copie |
 |---|---|---|---|
-| **Rayon du Visiteur** | un pistolet à rayons des années 50, à l'émail rouge passé | **Retro Ray Gun**, ce mod ([fb1cc8d3/KnoxVisitor-RayGun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)) | à trouver ou à fabriquer ; marche avec des cellules d'énergie fabriquées avec une pile ou une batterie de voiture |
-| **Lame du Visiteur** | un sabre à lame d'énergie | **Ray Saber**, autrefois Plasma Saber ([fb1cc8d3/KnoxVisitor-RaySaber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)) | à trouver ou à fabriquer ; marche avec une cellule rechargée sur le chargeur de batterie du jeu |
-| **Cœur du Visiteur** | un générateur fait maison, rouge et chrome | **Ray Generator** ([fb1cc8d3/KnoxVisitor-RayGenerator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)) | à fabriquer (recette apprise dans une revue rare) ; marche avec des cellules à rayons |
+| **Rayon du Visiteur** | un pistolet à rayons des années 50, à l'émail rouge passé | **Knox Retro Ray Gun**, ce mod ([fb1cc8d3/KnoxVisitor-RayGun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)) | à trouver ou à fabriquer ; marche avec des cellules d'énergie fabriquées avec une pile ou une batterie de voiture |
+| **Lame du Visiteur** | un sabre à lame d'énergie | **Knox Ray Saber**, autrefois Plasma Saber ([fb1cc8d3/KnoxVisitor-RaySaber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)) | à trouver ou à fabriquer ; marche avec une cellule rechargée sur le chargeur de batterie du jeu |
+| **Cœur du Visiteur** | un générateur fait maison, rouge et chrome | **Knox Ray Generator** ([fb1cc8d3/KnoxVisitor-RayGenerator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)) | à fabriquer (recette apprise dans une revue rare) ; marche avec des cellules à rayons |
+
+Dans la liste des mods du jeu, les trois copies s'appellent « Knox Retro Ray Gun », « Knox Ray Saber » et « Knox Ray Generator » (depuis le 01/12/2026, pour coller à la série). Leurs Mod ID ne changent pas.
 
 L'original et sa copie : l'original ne s'use pas, se recharge tout seul et ne se trouve qu'au site du crash ; la copie se trouve ou se fabrique, et demande des cellules.
 

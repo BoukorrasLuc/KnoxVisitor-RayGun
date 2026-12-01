@@ -1,6 +1,6 @@
 version=1
-title=Retro Ray Gun
-description=[h1]Retro Ray Gun[/h1]
+title=Knox Retro Ray Gun
+description=[h1]Knox Retro Ray Gun[/h1]
 description=A 1950s sci-fi ray gun for Build 42. One shot that lands kills a zombie, even in an arm or a leg, and zombies killed by the ray turn into skeletons; some disintegrate.
 description=
 description=[h2]Features[/h2]
@@ -20,7 +20,7 @@ description=[b]Repair it[/b] with 3 Scrap Electronics or another ray gun (Electr
 description=
 description=[h2]The Knox Visitor series[/h2]
 description=This ray gun goes with the mod Knox Visitor (optional): in the story, it is the human copy of the Visitor's Ray, the alien original you find at the Knox Visitor crash site. Retro Ray Gun works on its own.
-description=It is one of four linked mods: Knox Visitor (the alien Ray, Blade and Core), Retro Ray Gun, Ray Saber and Ray Generator. Each works alone; together, the crash site's K-7 crate also holds 3 to 5 Energy Cells, and the Ray Generator runs on Energy Cells too (sandbox option).
+description=It is one of four linked mods: Knox Visitor (the alien Ray, Blade and Core), Knox Retro Ray Gun, Knox Ray Saber and Knox Ray Generator. Each works alone; together, the crash site's K-7 crate also holds 3 to 5 Energy Cells, and the Ray Generator runs on Energy Cells too (sandbox option).
 description=
 description=[h2]Stats[/h2]
 description=A shot that lands kills (sandbox option; otherwise damage close to the Patrol Revolver). Accurate (base hit chance 90, pistols 50), longer range, half the noise of a pistol, never jams, 8 shots per load, wears out faster.
