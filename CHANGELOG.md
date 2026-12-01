@@ -21,6 +21,7 @@ Décision du joueur (30/11/2026) : le crash de la soucoupe sort de Retro Ray Gun
 - **Textes** : description de `mod.info` et de `workshop.txt` sans le site du crash, avec une ligne sur Knox Visitor (facultatif, on y trouve l'original extraterrestre).
 - **README** : sections du site, des papiers et du pistolet de politesse retirées ; nouveau paragraphe « Knox Visitor » (ce pistolet est la copie humaine du Rayon du Visiteur trouvé sur le site du crash de Knox Visitor ; l'autre mod est facultatif) ; « Sources et outils » sans les sources qui ne servaient qu'au site et aux papiers. Les outils d'images `docs/outils/visuels/` et les recherches `docs/recherche/` restent, pour l'historique.
 - `dev/test_effect.lua` se lance aussi sans argument (`lua dev/test_effect.lua` lit `RRG_Effect.lua` du mod).
+- **Série** : section « La série Knox Visitor » du README, la même dans les quatre mods (tableau original ↔ copie avec les dépôts, chaque mod marche seul, caisse K-7, cellules acceptées ou refusées par Ray Generator), et une ligne sur la série dans `workshop.txt`.
 
 **Tests** :
 - ✅ `luac -p` sur les 4 fichiers Lua du mod ; aucune chaîne Lua avec des caractères non ASCII ;

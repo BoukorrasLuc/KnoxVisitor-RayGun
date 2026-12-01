@@ -4,7 +4,7 @@
 
 Un pistolet à rayons des années 50, à trouver ou à fabriquer. **Un tir qui porte tue le zombie**, même dans un bras ou une jambe (option de partie, activée par défaut), et le zombie tué par le rayon tombe en squelette ; certains se désintègrent. Il se recharge avec des cellules d'énergie, fabriquées avec la charge d'une pile ou d'une batterie de voiture.
 
-Il va avec le mod **Knox Visitor**, facultatif : dans l'histoire, ce pistolet rouge est la copie humaine du Rayon du Visiteur, l'original trouvé sur le site du crash de Knox Visitor (voir [Knox Visitor](#knox-visitor)).
+Il va avec le mod **Knox Visitor**, facultatif : dans l'histoire, ce pistolet rouge est la copie humaine du Rayon du Visiteur, l'original trouvé sur le site du crash de Knox Visitor (voir [La série Knox Visitor](#la-série-knox-visitor)).
 
 Version **0.4.0** · jeu 42.22 et plus (testé en 42.22.2 ; le code du pistolet de la 0.4.0 est celui de la 0.2.8, la 0.4.0 n'a pas encore été chargée en jeu ⏳) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
 Identifiants : Mod ID `RetroRayGun` · Workshop ID : pas encore publié.
@@ -35,13 +35,26 @@ L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md)
 
 </details>
 
-## Knox Visitor
+## La série Knox Visitor
 
-Retro Ray Gun fait partie d'une petite série autour du mod **Knox Visitor**. L'autre mod est **facultatif** : Retro Ray Gun marche seul, et rien n'y manque sans lui.
+Retro Ray Gun fait partie d'une série de **quatre mods liés par la même histoire**, autour du mod **Knox Visitor** ([fb1cc8d3/KnoxVisitor](https://github.com/fb1cc8d3/KnoxVisitor)) : les visiteurs sont arrivés avec trois objets, et les humains les ont copiés. **Ce mod est la copie humaine du Rayon du Visiteur** : le pistolet à rayons rouge, monté d'après une revue pulp de 1954 (son infobulle le dit : « Une copie, montée d'après une revue de 1954 »). L'original ne se trouve qu'au site du crash de Knox Visitor.
 
-- **L'histoire.** En juillet 1993, une soucoupe tombe dans les bois du comté de Knox. Sur le site du crash de Knox Visitor, on trouve le **Rayon du Visiteur**, l'arme d'origine. Le pistolet à rayons rouge de ce mod en est la **copie humaine**, montée d'après une revue pulp de 1954 (son infobulle le dit : « Une copie, montée d'après une revue de 1954 »).
-- **Ce qui a déménagé.** Le site du crash (« Secteur 7 », devenu la « Zone Juliette »), le pistolet d'origine (le « pistolet de politesse », devenu le Rayon du Visiteur) et les six papiers de l'histoire, ajoutés ici en 0.3.0, sont passés dans Knox Visitor en 0.4.0. Retro Ray Gun garde le pistolet rouge, ses cellules, leur boîte, la revue, les recettes, le butin et l'effet du rayon.
-- **Les deux mods ensemble.** D'après le plan de Knox Visitor 0.1.0, la caisse du site du crash y donne aussi quelques cellules d'énergie quand Retro Ray Gun est actif (⏳ prévu dans Knox Visitor, pas encore testé).
+| Original du Visiteur (Knox Visitor) | Copie humaine | Mod de la copie (dépôt) | Comment on obtient la copie |
+|---|---|---|---|
+| **Rayon du Visiteur** | un pistolet à rayons rouge et chromé des années 50 | **Retro Ray Gun**, ce mod ([fb1cc8d3/KnoxVisitor-RayGun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)) | à trouver ou à fabriquer ; marche avec des cellules d'énergie fabriquées avec une pile ou une batterie de voiture |
+| **Lame du Visiteur** | un sabre à lame de plasma | **Ray Saber**, autrefois Plasma Saber ([fb1cc8d3/KnoxVisitor-RaySaber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)) | à trouver ou à fabriquer ; marche avec une cellule rechargée sur le chargeur de batterie du jeu |
+| **Cœur du Visiteur** | un générateur fait maison, rouge et chrome | **Ray Generator** ([fb1cc8d3/KnoxVisitor-RayGenerator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)) | à fabriquer (recette apprise dans une revue rare) ; marche avec des cellules à rayons |
+
+L'original et sa copie : l'original ne s'use pas, se recharge tout seul et ne se trouve qu'au site du crash ; la copie se trouve ou se fabrique, et demande des cellules.
+
+**Chaque mod marche seul** : Retro Ray Gun n'a besoin d'aucun des trois autres, et rien n'y manque sans eux. En installer plusieurs ajoute des liens :
+- **la caisse « pièce à conviction K-7 »** du site du crash de Knox Visitor donne un Rayon et une Lame du Visiteur **par compte** en multijoueur, directement dans l'inventaire (un de chaque par monde en solo), et **un seul Cœur par monde** ; elle donne aussi des cellules pour les autres mods de la série installés : 3 à 5 cellules d'énergie de Retro Ray Gun (`RetroRayGun.EnergyCell`), 1 à 2 cellules de Ray Saber (`PlasmaSaber.SaberCell` : le mod a changé de nom, pas ses objets), 1 à 2 cellules à rayons de Ray Generator (`RayGenerator.RayCell`) ;
+- **Ray Generator accepte les cellules d'énergie de Retro Ray Gun**, une cellule chacune (option `RayGunCells` de Ray Generator, activée par défaut) ; il refuse la cellule de Ray Saber, qui se recharge sur le chargeur de batterie du jeu, que ce générateur peut alimenter ;
+- **les papiers de l'histoire**, dans Knox Visitor, expliquent d'où viennent les copies : la revue de 1954 qui apprend à monter un pistolet à rayons, le jouet rouge « de l'armée » laissé chez un prêteur sur gages, les projecteurs XM-58 de l'armée, « copies de l'objet 57-E ».
+
+⏳ Ces liens sont écrits dans Knox Visitor 0.1.0 et Ray Generator 0.1.0, mais pas encore essayés en jeu.
+
+**Ce qui a déménagé.** Retro Ray Gun 0.3.0 contenait lui-même le crash de la soucoupe : le site (« Secteur 7 », devenu la « Zone Juliette »), le pistolet d'origine (le « pistolet de politesse », devenu le Rayon du Visiteur) et les six papiers de l'histoire. En 0.4.0, tout cela est passé dans Knox Visitor ; Retro Ray Gun garde le pistolet rouge, ses cellules, leur boîte, la revue, les recettes, le butin et l'effet du rayon.
 
 L'histoire est originale, dans l'esprit des films de soucoupes volantes des années 1950.
 
@@ -312,7 +325,7 @@ Pour les joueurs, rien ne change : tout le monde doit avoir le mod, à la même 
 - **Mes tirs touchent mais le zombie ne bronche pas.** C'est l'option du jeu « Chances d'infliger des dégâts » : un tir qui rate son jet de précision touche à l'écran sans faire de dégâts, et ce tir-là ne tue pas. C'est la même chose pour toutes les armes à feu du jeu. Avec sa précision de 90, le pistolet à rayons rate rarement, sauf de loin, en courant, dans le noir ou paniqué.
 - **Le pistolet est trop fort.** Désactiver « Un tir tue un zombie » dans les options de partie : il fait alors ses dégâts normaux (2 à 3 tirs au corps).
 - **Je n'ai jamais vu de désintégration.** Par défaut, 1 zombie sur 10 tué par le rayon tombe avec l'effet de désintégration (éclair et crépitement plus longs). Pour la voir à coup sûr, mettre « Chance de désintégration (%) » à 100 dans une nouvelle partie.
-- **Où sont passés le site du crash et le pistolet de politesse ?** Dans le mod Knox Visitor, depuis la 0.4.0 : voir [Knox Visitor](#knox-visitor).
+- **Où sont passés le site du crash et le pistolet de politesse ?** Dans le mod Knox Visitor, depuis la 0.4.0 : voir [La série Knox Visitor](#la-série-knox-visitor).
 - **Puis-je retirer le mod ?** Oui, mais ses objets disparaissent de la partie. Faire une copie de la sauvegarde avant.
 
 ## Signaler un bug
