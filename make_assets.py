@@ -1,20 +1,27 @@
 """Génère les images et les sons du mod Retro Ray Gun (Python standard, sans dépendance).
 
-Usage (après make_model.py, dont il utilise le modèle 3D) :
+Usage (après make_model.py, dont il utilise le modèle 3D et les deux icônes) :
     python3 -I make_assets.py <dossier Contents/mods/RetroRayGun> <dossier racine Workshop/RetroRayGun>
 
 Produit :
-- icônes 32x32 (media/textures/Item_RRG_*.png) : le pistolet est rendu depuis son modèle 3D ;
+- icônes 32x32 de la boîte et de la revue (media/textures/Item_RRG_*.png). Celles du pistolet et de la
+  cellule viennent de make_model.py (icone.py) : ce script ne les touche pas ;
 - textures 3D de la cellule, de la boîte et de la revue (media/textures/RetroRayGun/*.png),
   dessinées sur la même disposition que les textures du jeu (pile, boîte de munitions, magazine)
   dont elles réutilisent les maillages ;
-- icon.png (64x64), poster.png (512x512), preview.png (256x256) ;
-- les sons .wav (media/sound/RRG_*.wav)."""
+- icon.png (64x64 : l'icône du pistolet agrandie deux fois sans flou), poster.png (512x512),
+  preview.png (256x256) ;
+- les sons .wav (media/sound/RRG_*.wav).
+
+Depuis la 0.4.1, les images suivent l'esprit graphique du jeu (pz-mod-docs/references/style-pz.md) :
+couleurs sourdes, aucun néon, aucun blanc pur, grain, usure et crasse."""
 import math, os, random, struct, sys, wave, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)  # python3 -I n'ajoute pas le dossier du script
 from preview_model import parse_x, read_png, render, rot, mul, apply  # noqa: E402
+from rendu3d import read_png as read_rgba  # noqa: E402
+from texkit import fbm3, hsh, smoothstep, mix as cmix, scale as cscale  # noqa: E402  (mix : nom pris par les sons)
 
 MOD, ROOT = sys.argv[1], sys.argv[2]
 V42 = os.path.join(MOD, "42")
@@ -35,50 +42,50 @@ def write_png(path, img):
         f.write(data)
 
 
-# ---------------------------------------------------------------- couleurs
-K = (24, 22, 34, 255)     # contour des icônes dessinées
-OUT = (40, 44, 58, 255)   # contour des icônes rendues (gris-bleu foncé, comme les icônes B42)
-W = (250, 252, 255, 255)  # reflet
-S = (196, 202, 214, 255)  # chrome
-D = (112, 120, 138, 255)  # chrome sombre
-R = (214, 52, 44, 255)    # rouge
-r = (138, 28, 26, 255)    # rouge sombre
-G = (140, 255, 110, 255)  # vert lumineux
-g = (40, 170, 60, 255)    # vert sombre
-Y = (240, 255, 210, 255)  # cœur de la lueur
-GOLD = (255, 214, 64, 255)
-NAVY = (28, 34, 72, 255)
-GLOW = {G, g, Y}
+# ---------------------------------------------------------------- couleurs (esprit du jeu, 0.4.1)
+# Couleurs sourdes : pas de néon, pas de blanc pur (règles : pz-mod-docs/references/style-pz.md).
+INK = (34, 28, 23, 255)        # contour des icônes (#221c17), le même que icone.py
+CAP = (76, 77, 78)             # métal sombre usé (bouchons de la cellule)
+CAP_HI = (124, 124, 120)       # arête frottée, rayures
+ENAMEL = (124, 50, 42)         # émail rouge passé, celui du pistolet (anneaux des bouchons)
+RUST = (98, 64, 46)
+DIRT = (70, 61, 49)
+LIQ = (112, 132, 112)          # liquide vert pâle : les tons de l'icône de la cellule (icone.py)
+LIQ_HI = (150, 164, 146)
+LIQ_LO = (84, 104, 88)
+SPIRE = (60, 74, 64)
+CAP_RED = ((150, 74, 62), (124, 46, 38), (88, 32, 28))   # bouchons de l'icône de la cellule (style A)
+CARD = (58, 64, 84)            # carton bleu marine passé
+CARD_LO = (42, 46, 62)
+CARD_HI = (76, 82, 102)
+PAPER = (206, 198, 176)        # papier vieilli (étiquette, pages) : jamais de blanc pur
+PAPER_LO = (176, 168, 148)
+PRINT_RED = (148, 54, 44)      # rouge d'imprimerie passé
+OCHRE = (182, 150, 80)         # jaune d'imprimerie passé (l'ancien doré)
+CREAM = (214, 204, 178)
+SPACE = (38, 42, 64)           # bleu nuit de la couverture
+STAR = (176, 176, 182)
+PLANET = (158, 98, 74)
+PLANET_LO = (126, 72, 54)
 
 
-def blank(n=32):
-    return [[None] * n for _ in range(n)]
+def grain(x, y, seed, k=4.5):
+    """Grain peint : ±k niveaux par pixel."""
+    return (hsh(x, y, seed) - 0.5) * 2 * k
 
 
-def outline(grid, color=K, skip=GLOW):
-    n = len(grid)
-    out = [row[:] for row in grid]
-    for y in range(n):
-        for x in range(len(grid[0])):
-            if grid[y][x] is None:
-                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    xx, yy = x + dx, y + dy
-                    if 0 <= yy < n and 0 <= xx < len(grid[0]) and grid[yy][xx] is not None and grid[yy][xx] not in skip:
-                        out[y][x] = color
-                        break
-    return out
+def addg(c, g):
+    return (c[0] + g, c[1] + g, c[2] + g * 0.9)
 
 
-def to_rgba(grid, scale=1):
-    size = len(grid) * scale
-    img = [[(0, 0, 0, 0)] * size for _ in range(size)]
-    for y, row in enumerate(grid):
-        for x, c in enumerate(row):
-            if c:
-                for yy in range(y * scale, (y + 1) * scale):
-                    for xx in range(x * scale, (x + 1) * scale):
-                        img[yy][xx] = c
-    return img
+def rgba(c):
+    return tuple(max(0, min(255, int(round(v)))) for v in c[:3]) + (255,)
+
+
+def paint(ids, painters):
+    """ids : lignes de clés (nom de matière) ou de couleurs ; chaque clé est peinte pixel par pixel."""
+    return [[rgba(painters[k](x, y) if isinstance(k, str) else addg(k, grain(x, y, 90, 2.5)))
+             for x, k in enumerate(row)] for y, row in enumerate(ids)]
 
 
 # ---------------------------------------------------------------- petite police 3x5
@@ -135,55 +142,44 @@ def ellipse(img, cx, cy, rx, ry, c, inner=0.0):
                 put(img, x, y, c)
 
 
-def shade(c, k):
-    return tuple(max(0, min(255, int(v * k))) for v in c[:3]) + (255,)
+def icon_outline(grid, seed):
+    """Grille de couleurs (None = vide) -> icône RGBA : léger grain (pas d'aplat), contour sombre de 1 px."""
+    n = len(grid)
+    out = [[(0, 0, 0, 0)] * n for _ in range(n)]
+    for y in range(n):
+        for x in range(n):
+            if grid[y][x]:
+                out[y][x] = rgba(addg(grid[y][x], grain(x, y, seed, 3.0)))
+            elif any(0 <= x + dx < n and 0 <= y + dy < n and grid[y + dy][x + dx]
+                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                out[y][x] = INK
+    return out
 
 
 # ---------------------------------------------------------------- icônes dessinées
-def cell_icon():
-    """Cellule d'énergie : verre vert lumineux, capuchons ROUGES (pour ne pas la confondre avec une pile)."""
-    g_ = blank()
-    def p(x, y, c):
-        g_[y][x] = c
-    for x in range(14, 18):
-        for y in range(3, 6):
-            p(x, y, W if x == 14 else D if x == 17 else S)
-    for y in list(range(6, 10)) + list(range(24, 28)):
-        for x in range(12, 20):
-            p(x, y, (255, 120, 100, 255) if x == 13 else r if x >= 18 else R)
-    glass = [g, G, Y, G, G, G, g, g]
-    for y in range(10, 24):
-        for i, x in enumerate(range(12, 20)):
-            p(x, y, D if y in (10, 23) else glass[i])
-    for y in (14, 19):
-        for x in range(12, 20):
-            p(x, y, g)
-    return outline(g_)
-
-
+# L'icône du pistolet et celle de la cellule sont faites par make_model.py (icone.py, pixel art tiré du modèle).
 def cell_box_icon():
-    """Boîte bleu marine avec une cellule verte dessinée dessus."""
-    NL = (60, 70, 130, 255)
-    ND = (20, 24, 52, 255)
-    g_ = blank()
-    def p(x, y, c):
-        g_[y][x] = c
-    for y in range(8, 12):
+    """Boîte en carton bleu marine passé, étiquette de papier vieilli avec la cellule dessinée (comme son icône :
+    bouchons rouge passé, verre vert pâle) ; lumière en haut à gauche."""
+    g_ = [[None] * 32 for _ in range(32)]
+    for y in range(8, 12):                                     # dessus
         for x in range(6, 26):
-            p(x, y, NL)
-    for y in range(12, 27):
+            g_[y][x] = (110, 116, 136) if x == 6 or y == 8 else (96, 102, 124)
+    for y in range(12, 27):                                    # face avant, côté droit dans l'ombre
         for x in range(6, 26):
-            p(x, y, ND if x >= 23 else NAVY)
+            g_[y][x] = (52, 56, 74) if x >= 23 else (82, 88, 110) if x == 6 else (70, 76, 98)
     for x in range(6, 26):
-        p(x, 12, ND)
-    for y in range(15, 25):
+        g_[12][x] = (46, 50, 66)                               # arête du couvercle
+        g_[26][x] = (48, 50, 62)                               # bas, sali
+    for y in range(15, 25):                                    # étiquette
         for x in range(9, 21):
-            p(x, y, (236, 230, 210, 255))
-    for x in range(13, 17):
-        p(x, 16, R); p(x, 23, R)
+            g_[y][x] = PAPER_LO if (y == 24 or x == 20) else PAPER
+    for x in range(13, 17):                                    # cellule dessinée
+        g_[16][x] = g_[23][x] = CAP_RED[0] if x == 13 else CAP_RED[1]
         for y in range(17, 23):
-            p(x, y, Y if x == 14 else G if x < 16 else g)
-    return outline(g_)
+            g_[y][x] = LIQ_HI if x == 13 else LIQ if x < 16 else LIQ_LO
+    g_[8][24] = g_[13][25] = (124, 128, 140)                   # coins frottés
+    return icon_outline(g_, 61)
 
 
 # ---------------------------------------------------------------- rendu du modèle 3D
@@ -232,7 +228,7 @@ def downscale(img, k):
     return out
 
 
-def rgba_outline(img, color=OUT):
+def rgba_outline(img, color=INK):
     h, w = len(img), len(img[0])
     out = [row[:] for row in img]
     for y in range(h):
@@ -246,139 +242,268 @@ def rgba_outline(img, color=OUT):
     return out
 
 
-def gun_icon(size):
-    k = 4
-    return rgba_outline(downscale(render_gun(size * k, gun_view(), fill=0.88), k))
+def gun_icon_pixels():
+    """L'icône du pistolet (32 x 32, pixel art), écrite par make_model.py."""
+    return read_rgba(os.path.join(TEX, "Item_RRG_RayGun.png"))
+
+
+def gun_icon_16():
+    """L'icône du pistolet réduite à 16 px pour l'icône de la revue : couleur médiane de chaque bloc de 2 x 2 (sans
+    le contour), puis un nouveau contour sombre de 1 px."""
+    src = gun_icon_pixels()
+    out = [[(0, 0, 0, 0)] * 16 for _ in range(16)]
+    for y in range(16):
+        for x in range(16):
+            inner = sorted((p for p in (src[2 * y + j][2 * x + i] for j in (0, 1) for i in (0, 1)) if p[3] and p != INK),
+                           key=lambda p: 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2])
+            if len(inner) >= 2:
+                out[y][x] = inner[len(inner) // 2]
+    return rgba_outline(out)
+
+
+def upscale(img, k):
+    """Agrandit sans flou (chaque pixel devient un carré de k x k)."""
+    return [[p for p in row for _ in range(k)] for row in img for _ in range(k)]
 
 
 # ---------------------------------------------------------------- textures des modèles 3D
+def worn_metal(x, y, seed, wear=1.0):
+    """Métal sombre usé : marbrure lente, rayures claires, piqûres de rouille, grain."""
+    c = cmix(CAP, cscale(CAP, 0.84), fbm3(x * 0.15, y * 0.08, 0.37, seed))
+    c = cscale(c, 0.92 + 0.16 * fbm3(x * 0.4, y * 0.2, 0.71, seed + 1))
+    if hsh(y, 7, seed) < 0.10 * wear and abs(x - 64 * hsh(y, 9, seed)) < 6:
+        c = cmix(c, CAP_HI, 0.45)                                     # rayure
+    if fbm3(x * 0.5, y * 0.5, 0.13, seed + 2) > 0.70:
+        c = cmix(c, RUST, 0.5 * wear)                                 # piqûres de rouille
+    return addg(c, grain(x, y, seed + 3))
+
+
+def enamel(x, y, seed):
+    """Émail rouge passé, écaillé ; None là où un éclat montre le métal."""
+    if fbm3(x * 0.35, y * 0.5, 0.29, seed) > 0.66:
+        return None
+    return addg(cscale(ENAMEL, 0.88 + 0.22 * fbm3(x * 0.2, y * 0.3, 0.53, seed + 1)), grain(x, y, seed + 2, 3.5))
+
+
+def cell_body(x, y):
+    """Corps de la cellule (y 0 à 59 ; x = le tour, 8 pans) : bouchons de métal sombre et leur anneau d'émail,
+    sertissages, verre terne et liquide vert pâle, spires, reflet terne, poussière."""
+    if y <= 7 or y >= 52:
+        c = worn_metal(x, y, 21)
+        if y in (3, 4, 55, 56):
+            c = enamel(x, y, 27) or c                                 # anneau d'émail rouge passé
+        if y in (0, 59):
+            c = cmix(c, CAP_HI, 0.35)                                 # arête usée
+        if y in (7, 52):
+            c = cscale(c, 0.74)                                       # ombre du sertissage
+        return c
+    if y in (8, 51):
+        return addg(cscale(CAP, 0.6), grain(x, y, 22, 3))             # sertissage sombre
+    c = cscale(LIQ, 0.84 + 0.16 * smoothstep(9, 14, y) * smoothstep(50, 45, y))     # ombre peinte vers les bouchons
+    c = cscale(c, 0.92 + 0.16 * fbm3(x * 0.12, y * 0.10, 0.41, 23))                 # liquide trouble
+    if y in (20, 30, 40) or (y in (21, 31, 41) and hsh(x, y, 24) < 0.5):
+        c = cmix(c, SPIRE, 0.7)                                       # spires vues à travers le verre
+    if 8 <= x <= 10 and 12 <= y <= 47:
+        c = cmix(c, LIQ_HI, 0.45)                                     # reflet terne du verre
+    c = cmix(c, DIRT, 0.35 * smoothstep(0.55, 0.80, fbm3(x * 0.20, y * 0.16, 0.77, 25)))   # poussière, doigts
+    return addg(c, grain(x, y, 26, 4))
+
+
+def cell_ends(x, y):
+    """Bas de la texture (y 60 à 127) : bout plat (ellipse de centre (11, 94), 7 x 15), épaulement du bout +
+    (centre (47, 94), 15,5 x 31) et son contact (8 x 16), flanc du contact (x 21 à 29). Disposition relevée dans les
+    uv de models_X/WorldItems/Battery.fbx du jeu (Knox Visitor, docs/outils/visuels/charge_style.py)."""
+    d1 = math.hypot((x + 0.5 - 11) / 7.0, (y + 0.5 - 94) / 15.0)
+    d2 = math.hypot((x + 0.5 - 47) / 15.5, (y + 0.5 - 94) / 31.0)
+    if d2 <= 1.05:
+        if d2 < 0.52:                                                 # contact : métal plus clair, terni
+            c = cmix((136, 136, 130), (98, 98, 94), smoothstep(0.0, 0.52, d2))
+            c = cmix(c, DIRT, 0.25 * smoothstep(0.5, 0.8, fbm3(x * 0.3, y * 0.2, 0.19, 31)))
+            return addg(c, grain(x, y, 32, 4))
+        if d2 < 0.60:
+            return addg((46, 46, 46), grain(x, y, 33, 3))             # sertissage
+        c = worn_metal(x, y, 34)
+        if d2 > 0.93:
+            c = enamel(x, y, 28) or c                                 # anneau d'émail au bord
+        return c
+    if d1 <= 1.05:
+        c = worn_metal(x, y, 35)
+        if 0.70 < d1 < 0.80:
+            c = cscale(c, 0.75)                                       # anneau embouti
+        elif d1 < 0.25:
+            c = cscale(c, 0.85)
+        return c
+    c = worn_metal(x, y, 36, wear=0.6)
+    if 21 <= x <= 29 and 61 <= y <= 126 and (y - 61) % 8 == 0:
+        c = cscale(c, 0.78)                                           # stries du flanc du contact
+    return c
+
+
 def cell_texture():
-    """64x128, disposition de textures/WorldItems/Battery.png : corps en haut (y 0-59),
-    les deux bouts en bas (ellipses centrées en (11, 93) et (47, 93))."""
-    img = [[(0, 0, 0, 255)] * 64 for _ in range(128)]
-    for y in range(60):
-        for x in range(64):
-            t = abs(x - 22) / 42
-            img[y][x] = shade((90, 240, 110), 1.08 - 0.45 * t)
-    rect(img, 0, 0, 64, 6, R); rect(img, 0, 54, 64, 60, R)
-    rect(img, 0, 6, 64, 8, r); rect(img, 0, 52, 64, 54, r)
-    rect(img, 8, 8, 12, 52, (235, 255, 225, 255))           # reflet du verre
-    for y in (20, 30, 40):
-        rect(img, 0, y, 64, y + 1, (40, 150, 60, 255))        # spires internes
-    rect(img, 0, 60, 64, 128, (200, 205, 215, 255))           # bouts : métal clair
-    ellipse(img, 11, 93, 10, 23, R)
-    ellipse(img, 11, 93, 6.5, 15, (170, 176, 190, 255))
-    ellipse(img, 47, 93, 17, 33, R)
-    ellipse(img, 47, 93, 12, 23, (220, 226, 236, 255))
-    ellipse(img, 47, 93, 6, 12, G)
-    ellipse(img, 47, 93, 3, 6, Y)
-    return img
+    """64x128, disposition de textures/WorldItems/Battery.png (la cellule posée réutilise le maillage de la pile du
+    jeu) : fiole de verre terne, liquide vert pâle, bouchons de métal sombre avec un anneau d'émail rouge passé."""
+    return [[rgba(cell_body(x, y) if y < 60 else cell_ends(x, y)) for x in range(64)] for y in range(128)]
+
+
+def cardboard(base, seed):
+    """Carton peint : taches larges, éraflures plus claires, crasse, grain."""
+    def f(x, y):
+        c = cscale(base, 0.92 + 0.14 * fbm3(x * 0.10, y * 0.10, 0.23, seed))
+        c = cmix(c, CARD_HI, 0.35 * smoothstep(0.66, 0.82, fbm3(x * 0.35, y * 0.35, 0.61, seed + 1)))
+        c = cmix(c, DIRT, 0.30 * smoothstep(0.70, 0.86, fbm3(x * 0.18, y * 0.18, 0.47, seed + 2)))
+        return addg(c, grain(x, y, seed + 3, 4.0))
+    return f
+
+
+def printed(base, seed, k=3.5):
+    """Papier ou encre d'imprimerie : un peu irrégulier, jauni par endroits, grain."""
+    def f(x, y):
+        c = cscale(base, 0.94 + 0.08 * fbm3(x * 0.15, y * 0.15, 0.43, seed))
+        c = cmix(c, (170, 152, 116), 0.25 * smoothstep(0.62, 0.80, fbm3(x * 0.22, y * 0.22, 0.83, seed + 1)))
+        return addg(c, grain(x, y, seed + 2, k))
+    return f
 
 
 def box_texture():
-    """64x128, disposition de textures/WorldItems/BoxOfRounds38Special.png : étiquette en haut
-    (y 0-17), faces (y 18-95, panneau avant x 6-36), dessus avec les munitions (y 96-127, x 0-43)."""
-    img = [[NAVY] * 64 for _ in range(128)]
-    rect(img, 0, 0, 64, 18, (44, 52, 104, 255))
-    rect(img, 4, 4, 34, 17, (236, 230, 210, 255))             # étiquette blanche
-    draw_text(img, 6, 7, "CELLS", R)
+    """64x128, disposition de textures/WorldItems/BoxOfRounds38Special.png : étiquette en haut (y 0-17), faces
+    (y 18-95, panneau avant x 6-36), dessus avec les munitions (y 96-127, x 0-43). Carton bleu marine passé,
+    étiquette de papier vieilli, cellule dessinée comme son icône, éclair ocre."""
+    img = [["carton"] * 64 for _ in range(128)]
+    rect(img, 0, 0, 64, 18, "carton_clair")
+    rect(img, 4, 4, 34, 17, "papier")                                 # étiquette
+    draw_text(img, 6, 7, "CELLS", "rouge")
     for x in range(37, 62, 3):
-        rect(img, x, 5, x + 2, 15, (20, 24, 52, 255))          # aérations
-    rect(img, 6, 28, 37, 90, (236, 230, 210, 255))            # panneau avant
-    rect(img, 7, 29, 36, 89, (250, 246, 232, 255))
-    rect(img, 15, 36, 28, 40, R); rect(img, 15, 78, 28, 82, R)  # cellule dessinée
+        rect(img, x, 5, x + 2, 15, "carton_sombre")                   # aérations
+    rect(img, 6, 28, 37, 90, "papier_sombre")                         # panneau avant
+    rect(img, 7, 29, 36, 89, "papier")
+    rect(img, 15, 36, 28, 40, "bouchon"); rect(img, 15, 78, 28, 82, "bouchon")   # cellule dessinée
     for y in range(40, 78):
         for x in range(15, 28):
-            put(img, x, y, Y if x == 17 else G if x < 25 else g)
-    rect(img, 19, 32, 24, 36, (196, 202, 214, 255))
-    draw_text(img, 16, 84, "16", NAVY)
-    for y in range(24, 92):                                   # éclair sur le côté
+            put(img, x, y, "verre_clair" if x == 17 else "verre" if x < 25 else "verre_sombre")
+    rect(img, 19, 32, 24, 36, "contact")
+    draw_text(img, 16, 84, "16", "carton")
+    for y in range(24, 92):                                           # éclair sur le côté
         x = 50 + int(6 * math.sin(y / 6.0))
-        rect(img, x - 1, y, x + 2, y + 1, GOLD)
-    rect(img, 0, 96, 44, 128, (40, 46, 70, 255))               # dessus : rangées de cellules
+        rect(img, x - 1, y, x + 2, y + 1, "ocre")
+    rect(img, 0, 96, 44, 128, "carton_sombre")                        # dessus : rangées de cellules
     for cy in range(100, 128, 8):
         for cx in range(4, 44, 8):
-            ellipse(img, cx, cy, 3.4, 3.4, (196, 202, 214, 255))
-            ellipse(img, cx, cy, 1.8, 1.8, G)
-    rect(img, 44, 96, 64, 128, (60, 70, 130, 255))
-    return img
+            ellipse(img, cx, cy, 3.4, 3.4, "contact")
+            ellipse(img, cx, cy, 1.8, 1.8, "verre")
+    rect(img, 44, 96, 64, 128, "carton_clair")
+    return paint(img, {
+        "carton": cardboard(CARD, 101), "carton_clair": cardboard(CARD_HI, 105),
+        "carton_sombre": cardboard(CARD_LO, 109), "papier": printed(PAPER, 113), "papier_sombre": printed(PAPER_LO, 116),
+        "rouge": printed(PRINT_RED, 119), "ocre": printed(OCHRE, 122), "bouchon": printed(CAP_RED[1], 125),
+        "verre": printed(LIQ, 128), "verre_clair": printed(LIQ_HI, 131), "verre_sombre": printed(LIQ_LO, 134),
+        "contact": printed((128, 128, 124), 137)})
 
 
 def magazine_cover(w=52, h=64):
-    """Couverture pulp : bandeau rouge, espace étoilé, planète rouge, le pistolet."""
+    """Couverture pulp, imprimée et vieillie : bandeau rouge passé, titre ocre et crème, espace bleu nuit étoilé,
+    planète rouille, le pistolet (son icône en pixel art) ; bords frottés, coin corné, jaunissement."""
     rnd = random.Random(7)
-    img = [[NAVY] * w for _ in range(h)]
-    for y in range(18, h):
-        for x in range(w):
-            img[y][x] = shade((24, 28, 66), 0.8 + 0.5 * (y - 18) / (h - 18))
+    img = [["espace"] * w for _ in range(h)]
     for _ in range(40):
-        put(img, rnd.randrange(w), rnd.randrange(18, h), (230, 230, 255, 255))
-    ellipse(img, w - 6, h - 4, 16, 16, (205, 88, 52, 255))
-    ellipse(img, w - 11, h - 10, 3, 3, (150, 60, 40, 255))
-    rect(img, 0, 0, w, 18, (196, 36, 32, 255))
-    draw_text(img, (w - text_width("THRILLING")) // 2, 1, "THRILLING", GOLD)
-    draw_text(img, (w - text_width("RAY GUN", 2, 1)) // 2, 7, "RAY GUN", (255, 246, 214, 255), 2, 2, 1)
-    gun = gun_icon(32)
+        put(img, rnd.randrange(w), rnd.randrange(18, h), "etoile")
+    ellipse(img, w - 6, h - 4, 16, 16, "planete")
+    ellipse(img, w - 11, h - 10, 3, 3, "cratere")
+    rect(img, 0, 0, w, 18, "rouge")
+    draw_text(img, (w - text_width("THRILLING")) // 2, 1, "THRILLING", "ocre")
+    draw_text(img, (w - text_width("RAY GUN", 2, 1)) // 2, 7, "RAY GUN", "creme", 2, 2, 1)
+    gun = gun_icon_pixels()
     for y in range(32):
         for x in range(32):
             if gun[y][x][3]:
                 put(img, x + (w - 32) // 2, y + 22, gun[y][x])
-    draw_text(img, 2, h - 7, "VOL.1", GOLD)
+    draw_text(img, 2, h - 7, "VOL.1", "ocre")
+
+    def space(x, y):
+        c = cscale(SPACE, 0.85 + 0.30 * max(0, y - 18) / (h - 18))
+        c = cscale(c, 0.94 + 0.12 * fbm3(x * 0.2, y * 0.2, 0.31, 141))   # encre irrégulière
+        return addg(c, grain(x, y, 142, 3.5))
+
+    def planet(x, y):
+        lit = max(0.0, -((x - (w - 6)) + (y - (h - 4)))) / (16 * 1.4)     # éclairée en haut à gauche
+        return addg(cscale(PLANET, 0.78 + 0.30 * lit + 0.06 * fbm3(x * 0.3, y * 0.3, 0.57, 146)), grain(x, y, 147, 3.5))
+
+    img = paint(img, {"espace": space, "etoile": printed(STAR, 144, 6), "planete": planet,
+                      "cratere": printed(PLANET_LO, 149), "rouge": printed(PRINT_RED, 151),
+                      "ocre": printed(OCHRE, 154), "creme": printed(CREAM, 157)})
+    for y in range(h):
+        for x in range(w):
+            c = img[y][x][:3]
+            e = min(x, y, w - 1 - x, h - 1 - y)
+            rub = (0.32 if e == 0 else 0.12 if e == 1 else 0.0) * (0.6 + 0.8 * fbm3(x * 0.5, y * 0.5, 0.11, 161))
+            corner = x + (h - 1 - y)
+            if corner <= 5:
+                rub = max(rub, 0.30)                                  # coin corné, frotté
+            elif corner == 6:
+                c = cscale(c, 0.82)                                   # pli du coin
+            c = cmix(c, PAPER_LO, rub)
+            c = cmix(c, (150, 130, 96), 0.18 * smoothstep(0.60, 0.80, fbm3(x * 0.12, y * 0.12, 0.29, 163)))
+            img[y][x] = rgba(c)
     return img
 
 
 def magazine_texture():
     """64x64, disposition de textures/WorldItems/MagazineElectronics1.png : tranche à gauche
     (x 0-3), couverture (x 4-55), bord des pages à droite (x 56-63)."""
-    img = [[(60, 20, 20, 255)] * 64 for _ in range(64)]
     cover = magazine_cover()
-    for y in range(64):
-        for x in range(52):
-            img[y][4 + x] = cover[y][x]
-    for x in range(56, 64):
-        for y in range(64):
-            img[y][x] = (236, 236, 230, 255) if x % 2 == 0 else (200, 200, 196, 255)
-    return img
+    spine = printed((92, 40, 34), 171)
+    pages = (printed(PAPER, 173, 3.0), printed(PAPER_LO, 175, 3.0))
+    return [[rgba(spine(x, y)) if x < 4 else cover[y][x - 4] if x < 56 else rgba(pages[x % 2](x, y))
+             for x in range(64)] for y in range(64)]
 
 
 def magazine_icon():
-    """Version simplifiée de la couverture (le titre serait illisible en 32 px) : bandeau rouge
-    avec un trait doré, espace étoilé, planète, petit pistolet, tranche des pages à droite."""
-    img = [[(0, 0, 0, 0)] * 32 for _ in range(32)]
-    rect(img, 5, 2, 26, 30, NAVY)
-    rect(img, 5, 2, 26, 9, (196, 36, 32, 255))
-    rect(img, 7, 4, 24, 6, GOLD)
-    rect(img, 9, 7, 22, 8, (255, 246, 214, 255))
+    """Version simplifiée de la couverture (le titre serait illisible en 32 px) : bandeau rouge passé avec un trait
+    ocre et une ligne crème, espace étoilé, planète, petit pistolet (son icône réduite), tranche des pages à droite."""
+    g_ = [[None] * 32 for _ in range(32)]
+    for y in range(2, 30):
+        for x in range(5, 26):
+            g_[y][x] = (76, 80, 106) if x == 5 else (64, 68, 94)       # espace, bord gauche éclairé
+    for y in range(2, 9):
+        for x in range(5, 26):
+            g_[y][x] = (160, 80, 68) if (y == 2 or x == 5) else (150, 56, 46)   # bandeau
+    for y in (4, 5):
+        for x in range(7, 24):
+            g_[y][x] = OCHRE
+    for x in range(9, 22):
+        g_[7][x] = CREAM
     for x, y in ((7, 12), (22, 11), (12, 26), (20, 15), (8, 20)):
-        put(img, x, y, (230, 230, 255, 255))
+        g_[y][x] = STAR
     for y in range(22, 30):
         for x in range(17, 26):
             if (x - 26) ** 2 + (y - 31) ** 2 <= 64:
-                img[y][x] = (205, 88, 52, 255)
-    gun = gun_icon(16)
+                g_[y][x] = PLANET if (x - 26) + (y - 31) < -7 else PLANET_LO
+    gun = gun_icon_16()
     for y in range(16):
         for x in range(16):
             if gun[y][x][3]:
-                put(img, 8 + x, 10 + y, gun[y][x])
+                g_[10 + y][8 + x] = gun[y][x]
     for y in range(3, 30):
-        img[y][26] = (236, 236, 230, 255)
-    return rgba_outline(img)
+        g_[y][26] = PAPER
+    return icon_outline(g_, 67)
 
 
 # ---------------------------------------------------------------- affiche et aperçu
 def poster():
+    """512 x 512 : espace sombre, étoiles ternes, planète rouille, le pistolet rendu depuis son modèle et une lueur
+    vert pâle à la bouche du canon (l'éclair du tir). Couleurs sourdes, sans blanc pur (esprit du jeu)."""
     N = 512
     rnd = random.Random(42)
     img = []
     for y in range(N):
         t = y / (N - 1)
-        img.append([(int(10 + 30 * t), int(8 + 4 * t), int(30 + 30 * t), 255)] * N)
+        img.append([rgba(addg((14 + 24 * t, 13 + 8 * t, 26 + 22 * t), grain(x, y, 180, 2.5)
+                             + 6 * fbm3(x * 0.012, y * 0.012, 0.5, 179))) for x in range(N)])   # grain, voile
     for _ in range(260):
         x, y = rnd.randrange(N), rnd.randrange(N)
-        b = rnd.randint(140, 255)
-        img[y][x] = (b, b, b, 255)
+        b = rnd.randint(110, 190)
+        img[y][x] = (b, b, b - 6, 255)
         if rnd.random() < 0.15 and x + 1 < N and y + 1 < N:
-            img[y][x + 1] = img[y + 1][x] = img[y + 1][x + 1] = (b, b, b, 255)
+            img[y][x + 1] = img[y + 1][x] = img[y + 1][x + 1] = (b, b, b - 6, 255)
     pcx, pcy, pr = 440, 500, 150
     for y in range(N):
         for x in range(N):
@@ -386,20 +511,21 @@ def poster():
             if math.hypot(dx, dy) <= pr:
                 k = 0.55 + 0.45 * max(0.0, -(dx + dy) / (pr * 1.4))
                 crater = any(math.hypot(x - cx, y - cy) < cr for cx, cy, cr in ((390, 420, 16), (470, 395, 10), (420, 470, 22), (500, 450, 12)))
-                img[y][x] = shade((150, 60, 40) if crater else (205, 88, 52), k)
+                k *= 0.92 + 0.16 * fbm3(x * 0.03, y * 0.03, 0.5, 181)
+                img[y][x] = rgba(addg(cscale(PLANET_LO if crater else PLANET, k), grain(x, y, 182, 3.0)))
     view = gun_view()
     gun = downscale(render_gun(440 * 2, view, fill=0.9), 2)
     ox, oy = 20, 50
-    # lueur verte autour de l'embout : point le plus haut à droite du pistolet
+    # lueur vert pâle autour de l'embout : point le plus haut à droite du pistolet
     tip = max(((x, y) for y in range(len(gun)) for x in range(len(gun)) if gun[y][x][3]), key=lambda p: p[0] - p[1])
     gx, gy = ox + tip[0], oy + tip[1]
-    for y in range(max(0, gy - 70), min(N, gy + 70)):
-        for x in range(max(0, gx - 70), min(N, gx + 70)):
+    for y in range(max(0, gy - 60), min(N, gy + 60)):
+        for x in range(max(0, gx - 60), min(N, gx + 60)):
             d = math.hypot(x - gx, y - gy)
-            a = max(0.0, 1 - d / 70) ** 2 * 0.9
+            a = max(0.0, 1 - d / 60) ** 2 * 0.55
             if a > 0:
                 p = img[y][x]
-                img[y][x] = tuple(int(p[i] * (1 - a) + (150, 255, 120)[i] * a) for i in range(3)) + (255,)
+                img[y][x] = tuple(int(p[i] * (1 - a) + (138, 168, 124)[i] * a) for i in range(3)) + (255,)
     for y, row in enumerate(gun):
         for x, c in enumerate(row):
             if c[3] and 0 <= oy + y < N and 0 <= ox + x < N:
@@ -600,14 +726,13 @@ def sounds():
 # ---------------------------------------------------------------- tout générer
 def main():
     os.makedirs(os.path.join(TEX, "RetroRayGun"), exist_ok=True)
-    write_png(os.path.join(TEX, "Item_RRG_RayGun.png"), gun_icon(32))
-    write_png(os.path.join(TEX, "Item_RRG_EnergyCell.png"), to_rgba(cell_icon()))
-    write_png(os.path.join(TEX, "Item_RRG_EnergyCellBox.png"), to_rgba(cell_box_icon()))
+    # Item_RRG_RayGun.png et Item_RRG_EnergyCell.png : écrites par make_model.py (icone.py), pas ici.
+    write_png(os.path.join(TEX, "Item_RRG_EnergyCellBox.png"), cell_box_icon())
     write_png(os.path.join(TEX, "Item_RRG_RayGunMagazine.png"), magazine_icon())
     write_png(os.path.join(TEX, "RetroRayGun", "EnergyCell.png"), cell_texture())
     write_png(os.path.join(TEX, "RetroRayGun", "EnergyCellBox.png"), box_texture())
     write_png(os.path.join(TEX, "RetroRayGun", "RayGunMagazine.png"), magazine_texture())
-    write_png(os.path.join(V42, "icon.png"), gun_icon(64))
+    write_png(os.path.join(V42, "icon.png"), upscale(gun_icon_pixels(), 2))
     big = poster()
     write_png(os.path.join(V42, "poster.png"), big)
     write_png(os.path.join(ROOT, "preview.png"), downscale2(big))
