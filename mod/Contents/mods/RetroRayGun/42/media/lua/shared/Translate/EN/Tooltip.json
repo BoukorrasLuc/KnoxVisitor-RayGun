@@ -1,6 +1,6 @@
 {
-    "Tooltip_RRG_RayGun": "A copy, built from a 1954 magazine.<br>A shot that lands kills a zombie (sandbox option).<br>Zombies killed by the ray turn into skeletons; some disintegrate.<br>Ammo: energy cells. Never jams. Quieter than a firearm.",
+    "Tooltip_RRG_RayGun": "Built from the plans in a 1954 pulp magazine.<br>A shot that lands kills a zombie (sandbox option).<br>Zombies killed by the ray turn into skeletons; some disintegrate.<br>Ammo: energy cells. Never jams. Quieter than a firearm.",
     "Tooltip_RRG_EnergyCell": "Ammunition for the ray gun.",
     "Tooltip_RRG_EnergyCellBox": "Contains 16 energy cells.",
-    "Tooltip_RRG_RayGunMagazine": "A 1950s pulp magazine. Its centre pages explain how to build a ray gun from a handgun."
+    "Tooltip_RRG_RayGunMagazine": "A 1954 pulp magazine. Its centre pages, signed \"Doctor Tuesday\", explain how to build a ray gun from a handgun. In 1954, nobody got it to work."
 }

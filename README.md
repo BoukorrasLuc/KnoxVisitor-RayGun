@@ -1,12 +1,12 @@
 # Knox Retro Ray Gun — mod Project Zomboid (Build 42)
 
-![Retro Ray Gun : un pistolet à rayons à l'émail rouge passé et aux chromes ternis, devant une planète couleur rouille](docs/images/affiche.png)
+![Knox Retro Ray Gun : un pistolet à rayons à l'émail rouge passé et aux chromes ternis, devant une planète couleur rouille](docs/images/affiche.png)
 
 Un pistolet à rayons des années 50, à trouver ou à fabriquer. **Un tir qui porte tue le zombie**, même dans un bras ou une jambe (option de partie, activée par défaut), et le zombie tué par le rayon tombe en squelette ; certains se désintègrent. Il se recharge avec des cellules d'énergie, fabriquées avec la charge d'une pile ou d'une batterie de voiture.
 
-Il va avec le mod **Knox Visitor**, facultatif : dans l'histoire, ce pistolet rouge est la copie humaine du Rayon du Visiteur, l'original trouvé sur le site du crash de Knox Visitor (voir [La série Knox Visitor](#la-série-knox-visitor)).
+Il va avec le mod **Knox Visitor**, facultatif : dans l'histoire, c'est le pistolet à rayons des bricoleurs, monté d'après une revue pulp de 1954 ; les visiteurs de Knox Visitor portent leur propre version, bien meilleure, le Rayon du Visiteur (voir [La série Knox Visitor](#la-série-knox-visitor)).
 
-Version **0.4.2** · jeu 42.22 et plus (testé en 42.22.2 ; le code du pistolet est celui de la 0.2.8 : la 0.4.1 a changé son aspect, la 0.4.2 son nom dans la liste des mods ; la 0.4.1 se charge sans erreur (01/12/2026), le pistolet repeint n'a pas encore été vu en jeu ⏳) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
+Version **0.4.3** · jeu 42.22 et plus (testé en 42.22.2 ; le code du pistolet est celui de la 0.2.8 : la 0.4.1 a changé son aspect, la 0.4.2 son nom dans la liste des mods, la 0.4.3 ses textes d'histoire ; la 0.4.1 se charge sans erreur (01/12/2026), le pistolet repeint n'a pas encore été vu en jeu ⏳) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
 Identifiants : Mod ID `RetroRayGun` (nom dans la liste des mods : « Knox Retro Ray Gun ») · Workshop ID : pas encore publié.
 L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -43,33 +43,52 @@ L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md)
 
 ## La série Knox Visitor
 
-Retro Ray Gun fait partie d'une série de **quatre mods liés par la même histoire**, autour du mod **Knox Visitor** ([fb1cc8d3/KnoxVisitor](https://github.com/fb1cc8d3/KnoxVisitor)) : les visiteurs sont arrivés avec trois objets, et les humains les ont copiés. **Ce mod est la copie humaine du Rayon du Visiteur** : le pistolet à rayons rouge, monté d'après une revue pulp de 1954 (son infobulle le dit : « Une copie, montée d'après une revue de 1954 »). L'original ne se trouve qu'au site du crash de Knox Visitor.
+Dans les années 50, les revues pulp et la télé pour enfants promettaient des pistolets à rayons, des sabres à rayons et l'énergie sans fin. Des bricoleurs en ont monté des copies qui marchent à moitié. Le 4 juillet 1993 au soir, quelque chose est tombé dans le comté de Knox avec les vrais. La série compte **cinq mods** ; chacun marche seul.
 
-| Original du Visiteur (Knox Visitor) | Copie humaine | Mod de la copie (dépôt) | Comment on obtient la copie |
-|---|---|---|---|
-| **Rayon du Visiteur** | un pistolet à rayons des années 50, à l'émail rouge passé | **Knox Retro Ray Gun**, ce mod ([fb1cc8d3/KnoxVisitor-RayGun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)) | à trouver ou à fabriquer ; marche avec des cellules d'énergie fabriquées avec une pile ou une batterie de voiture |
-| **Lame du Visiteur** | un sabre à lame d'énergie | **Knox Ray Saber**, autrefois Plasma Saber ([fb1cc8d3/KnoxVisitor-RaySaber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)) | à trouver ou à fabriquer ; marche avec une cellule rechargée sur le chargeur de batterie du jeu |
-| **Cœur du Visiteur** | un générateur fait maison, rouge et chrome | **Knox Ray Generator** ([fb1cc8d3/KnoxVisitor-RayGenerator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)) | à fabriquer (recette apprise dans une revue rare) ; marche avec des cellules à rayons |
+Les vrais objets, faits par les visiteurs, sont dans le mod **Knox Visitor** ([fb1cc8d3/KnoxVisitor](https://github.com/fb1cc8d3/KnoxVisitor)), au site du crash : ils ne s'usent pas et se rechargent seuls. Les copies humaines n'ont pas été faites d'après eux : des bricoleurs les ont montées d'après les mêmes promesses des années 50, bien avant le 4 juillet 1993. Elles demandent des cellules et s'usent.
+
+| La promesse des années 50 | Le vrai objet, fait par les visiteurs (Knox Visitor) | La version humaine | Mod (dépôt) | Comment l'obtenir |
+|---|---|---|---|---|
+| le pistolet à rayons (revue pulp de 1954, télé pour enfants) | **Rayon du Visiteur** | **Pistolet à rayons rétro**, à l'émail rouge passé | **Knox Retro Ray Gun** ([fb1cc8d3/KnoxVisitor-RayGun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)) | à trouver ou à fabriquer ; marche avec des cellules d'énergie fabriquées avec une pile ou une batterie de voiture |
+| le sabre à rayons (couvertures pulp) | **Lame du Visiteur** | **Sabre à rayons**, à lame blanc chaud | **Knox Ray Saber** ([fb1cc8d3/KnoxVisitor-RaySaber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)) | à trouver ou à fabriquer ; marche avec une cellule rechargée sur le chargeur de batterie du jeu |
+| l'énergie sans fin (revue de bricolage) | **Cœur du Visiteur**, un seul par monde | **Générateur à rayons**, rouge et chrome | **Knox Ray Generator** ([fb1cc8d3/KnoxVisitor-RayGenerator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)) | à fabriquer (recette apprise dans une revue rare, ou d'office à Électricité 8) ; marche avec des cellules à rayons |
+| — | — | **Parachute** | **Knox Parachute** ([fb1cc8d3/KnoxParachute](https://github.com/fb1cc8d3/KnoxParachute)) | à coudre, ou à trouver dans les surplus de l'armée |
+
+**Ce mod fait le pistolet à rayons des bricoleurs** : le Pistolet à rayons rétro, monté d'après les plans d'une
+revue pulp de 1954 (son infobulle : « Monté d'après les plans d'une revue pulp de 1954. »). On le trouve aussi
+dans les réserves de l'armée et aux scellés de la police. Les visiteurs de Knox Visitor portent leur propre
+version, bien meilleure : le Rayon du Visiteur, qui ne se trouve qu'au site du crash.
 
 Dans la liste des mods du jeu, les trois copies s'appellent « Knox Retro Ray Gun », « Knox Ray Saber » et « Knox Ray Generator » (depuis le 01/12/2026, pour coller à la série). Leurs Mod ID ne changent pas.
 
-L'original et sa copie : l'original ne s'use pas, se recharge tout seul et ne se trouve qu'au site du crash ; la copie se trouve ou se fabrique, et demande des cellules.
+**Chaque mod marche seul** : Knox Retro Ray Gun n'a besoin d'aucun des quatre autres, et rien n'y manque sans eux.
+En installer plusieurs ajoute des liens :
+- **la caisse « pièce à conviction K-7 »** du site du crash de Knox Visitor donne un Rayon et une Lame du Visiteur
+  **par compte** en multijoueur, directement dans l'inventaire (un de chaque par monde en solo), et **un seul Cœur
+  par monde** ; elle donne aussi des cellules pour les autres mods de la série installés : 3 à 5 cellules
+  d'énergie de Knox Retro Ray Gun (`RetroRayGun.EnergyCell`), 1 à 2 cellules de Knox Ray Saber (`PlasmaSaber.SaberCell` :
+  le mod a changé de nom, pas ses objets), 1 à 2 cellules à rayons de Knox Ray Generator (`RayGenerator.RayCell`) ;
+- **Knox Ray Generator accepte les cellules d'énergie de Knox Retro Ray Gun**, une cellule chacune (option
+  `RayGunCells` de Knox Ray Generator, activée par défaut) ; il **refuse la cellule de Knox Ray Saber**, qui se
+  recharge sur le chargeur de batterie du jeu : ce générateur peut alimenter le chargeur, et l'accepter en ferait
+  un générateur sans fin ;
+- **les papiers de l'histoire**, dans Knox Visitor, expliquent d'où viennent les copies : la revue de 1954 qui
+  apprend à monter un pistolet à rayons, le jouet rouge « de l'armée » laissé chez un prêteur sur gages, les
+  projecteurs XM-58 de l'armée, « copies de l'objet 57-E ».
 
-**Chaque mod marche seul** : Retro Ray Gun n'a besoin d'aucun des trois autres, et rien n'y manque sans eux. En installer plusieurs ajoute des liens :
-- **la caisse « pièce à conviction K-7 »** du site du crash de Knox Visitor donne un Rayon et une Lame du Visiteur **par compte** en multijoueur, directement dans l'inventaire (un de chaque par monde en solo), et **un seul Cœur par monde** ; elle donne aussi des cellules pour les autres mods de la série installés : 3 à 5 cellules d'énergie de Retro Ray Gun (`RetroRayGun.EnergyCell`), 1 à 2 cellules de Ray Saber (`PlasmaSaber.SaberCell` : le mod a changé de nom, pas ses objets), 1 à 2 cellules à rayons de Ray Generator (`RayGenerator.RayCell`) ;
-- **Ray Generator accepte les cellules d'énergie de Retro Ray Gun**, une cellule chacune (option `RayGunCells` de Ray Generator, activée par défaut) ; il refuse la cellule de Ray Saber, qui se recharge sur le chargeur de batterie du jeu, que ce générateur peut alimenter ;
-- **les papiers de l'histoire**, dans Knox Visitor, expliquent d'où viennent les copies : la revue de 1954 qui apprend à monter un pistolet à rayons, le jouet rouge « de l'armée » laissé chez un prêteur sur gages, les projecteurs XM-58 de l'armée, « copies de l'objet 57-E ».
+Knox Parachute n'a pas encore de lien en jeu avec les autres mods.
 
 ⏳ Ces liens sont écrits dans Knox Visitor 0.1.0 et Ray Generator 0.1.0, mais pas encore essayés en jeu.
 
 **Ce qui a déménagé.** Retro Ray Gun 0.3.0 contenait lui-même le crash de la soucoupe : le site (« Secteur 7 », devenu la « Zone Juliette »), le pistolet d'origine (le « pistolet de politesse », devenu le Rayon du Visiteur) et les six papiers de l'histoire. En 0.4.0, tout cela est passé dans Knox Visitor ; Retro Ray Gun garde le pistolet rouge, ses cellules, leur boîte, la revue, les recettes, le butin et l'effet du rayon.
 
-L'histoire est originale, dans l'esprit des films de soucoupes volantes des années 1950.
+L'histoire est originale, dans l'esprit des films de soucoupes volantes des années 1950 : rien n'est repris d'un
+film, d'une série, d'un livre ou d'un jeu.
 
 ## Installer
 
 1. Le mod n'est pas encore sur le Workshop. Copier le dossier `mod/Contents/mods/RetroRayGun` (avec ses sous-dossiers `common/` et `42/`) dans `Zomboid/mods/` : `C:\Users\<nom>\Zomboid\mods\` sous Windows, `~/Zomboid/mods/` sur Mac et Linux. On doit obtenir `Zomboid/mods/RetroRayGun/42/mod.info`.
-2. Menu principal > **Mods** : cocher **Retro Ray Gun**. Pour une partie existante : **Charger** > choisir la partie > « Choisir les mods ».
+2. Menu principal > **Mods** : cocher **Knox Retro Ray Gun**. Pour une partie existante : **Charger** > choisir la partie > « Choisir les mods ».
 3. Dépendances : aucune. Ordre de chargement : aucun.
 
 Pour jouer à plusieurs, tout le monde doit avoir la même version (`modversion` dans `mod.info`).
@@ -232,7 +251,7 @@ En pratique : un tir, un zombie mort. Option désactivée : 2 à 3 tirs au corps
 
 ### Options de partie
 
-Page **Retro Ray Gun** des options de la partie (le jeu affiche aussi le minimum, le maximum et la valeur par défaut).
+Page **Knox Retro Ray Gun** des options de la partie (le jeu affiche aussi le minimum, le maximum et la valeur par défaut).
 
 | Option | Par défaut | Min | Max | Effet |
 |---|---|---|---|---|
@@ -587,6 +606,10 @@ Historique : ces recherches ont mené au site du crash de la 0.3.0, passé dans 
 
 - [Plan des versions 0.3 et 0.4](docs/plan_0.3.md) : les choix du joueur (histoire, ampleur, épave, pistolet d'origine).
 - [01 — Histoire du crash](docs/recherche/01_histoire_crash.md), [02 — Faisabilité du site](docs/recherche/02_faisabilite_site.md), [03 — Jeu et visuel](docs/recherche/03_jeu_et_visuel.md) (2026-11-29), avec leurs [croquis](docs/recherche/images/).
+- **Histoire de la série** (01/12/2026) : la bible de l'histoire de la série Knox Visitor et sa relecture, faites
+  par des agents et validées par le joueur (hors dépôt). Elles fixent la règle des textes : une seule promesse des
+  années 50 et deux constructeurs (les bricoleurs et les visiteurs), rien de repris d'un film, d'une série, d'un
+  livre ou d'un jeu. Les textes de la 0.4.3 en viennent.
 
 ### Tests en jeu
 

@@ -4,6 +4,41 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.4.3 — 01/12/2026
+
+**Textes de l'histoire de la série.** Le 01/12/2026, le joueur a validé l'histoire de la série Knox Visitor (relecture
+de la bible, décisions 1A 2A 3A 4C 5A) : une seule promesse des années 50 et deux constructeurs. Des bricoleurs ont
+monté, d'après les revues et la télé, des copies qui marchent à moitié ; les visiteurs ont fait les vrais objets. Le
+pistolet à rayons n'est donc pas copié sur le Rayon du Visiteur : son plan date de 1954. Seuls des textes changent ;
+le code, les objets, leurs noms, les clés de traduction et le butin ne changent pas.
+
+- **Infobulle du pistolet** (`Tooltip_RRG_RayGun`, 1re ligne) : « Une copie, montée d'après une revue de 1954. »
+  devient « Monté d'après les plans d'une revue pulp de 1954. » (EN "Built from the plans in a 1954 pulp
+  magazine."). Pas « à la maison » : on le trouve aussi dans les réserves de l'armée et aux scellés de la police.
+- **Infobulle de la revue** (`Tooltip_RRG_RayGunMagazine`) : « Une revue pulp de 1954. Ses pages centrales, signées
+  « Docteur Mardi », expliquent comment transformer un pistolet en pistolet à rayons. En 1954, personne n'y est
+  arrivé. » (EN avec "Doctor Tuesday"). Elle fait écho au programme télé de Knox Visitor sans le nommer, et se
+  comprend seule.
+- **Description dans la liste des mods** (`mod.info`) : « …where you find the alien original » devient « …where the
+  visitors carry their own, better version ».
+- **Section « La série Knox Visitor »** du README et de `workshop.txt`, la même mot pour mot dans les quatre mods
+  (Knox Retro Ray Gun, Knox Ray Saber, Knox Ray Generator, Knox Parachute) : la phrase de la série (« Dans les
+  années 50, les revues pulp et la télé pour enfants promettaient… », **cinq mods**), un paragraphe sur les vrais
+  objets, et un tableau promesse / vrai objet / version humaine / mod / comment l'obtenir, avec la ligne de Knox
+  Parachute. Ensuite, un paragraphe propre à ce mod. Noms longs « Knox … » dans `workshop.txt`. Plus de « les
+  visiteurs sont arrivés avec trois objets, et les humains les ont copiés ».
+- README : introduction, ligne de version, nom à cocher dans la liste des mods et nom de la page d'options
+  (« Knox Retro Ray Gun »), source « Histoire de la série ».
+- Pas changé, en attente de l'avis du joueur : la revue reste dans le butin des présentoirs à magazines.
+
+Tests :
+- ✅ 0.4.1 : se charge sans erreur (01/12/2026, solo, `-debug`, avec les autres mods de la série ; `console.txt`).
+- ⏳ 0.4.2 et 0.4.3 : pas encore chargées en jeu.
+- ⏳ en jeu : les deux nouvelles infobulles (pistolet, revue) en français et en anglais, la description dans la liste
+  des mods.
+- Bancs : `lua dev/test_effect.lua` 16 cas ✅ ; `kahlua_limits.py` 0 fonction au-dessus de 200 locales ✅ ;
+  `check_readme` 0 erreur ✅ ; JSON lus, mêmes clés en FR et en EN ✅.
+
 ## 0.4.2 — 01/12/2026
 
 **Nom du mod : « Knox Retro Ray Gun ».** Demande du joueur : les mods de la série Knox Visitor portent « Knox » devant
