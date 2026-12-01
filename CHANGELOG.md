@@ -4,6 +4,24 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.4.4 — 01/12/2026
+
+**Butin : la revue de 1954 quitte les présentoirs.** Le joueur a validé ce changement (relecture de l'histoire, point
+m8) : une revue pulp de **1954** n'a rien à faire en juillet 1993 sur le présentoir d'une supérette ou d'une
+station-service, à côté des magazines du mois. La liste `MagazineRackMixed` (poids 0,3) est retirée de
+`RRG_Loot.lua`. La revue reste là où de vieux numéros sont crédibles :
+- magasins de BD (`ComicStoreMagazines`, 2) : ≈ 1,9 % au 1er présentoir ;
+- étagère de science-fiction des librairies (`BookstoreFantasySciFi`, 2) : ≈ 0,4 % ;
+- laboratoires (`TestingLab`, 0,5) : ≈ 0,4 % ;
+- cartons et caisses de vieux magazines des maisons (`CrateMagazines`, 0,3) : 0,02 à 0,25 %.
+
+Chances recalculées avec `loot_chance.py` (algorithme `ItemPickerJava` de 42.22.2, préréglage Apocalypse). README
+(« Où le trouver ») et `workshop.txt` mis à jour. Le code du pistolet ne change pas.
+
+- ⏳ 0.4.4 : la revue ne sort plus des présentoirs des supérettes et stations-service ; elle sort toujours des
+  magasins de BD, librairies, laboratoires et cartons de magazines.
+- Bancs : `lua dev/test_effect.lua` 16 cas ✅ ; `check_readme` 0 erreur ✅ ; `kahlua_limits` 19 locales au plus ✅.
+
 ## 0.4.3 — 01/12/2026
 
 **Textes de l'histoire de la série.** Le 01/12/2026, le joueur a validé l'histoire de la série Knox Visitor (relecture

@@ -35,7 +35,6 @@ local LOOT = {
     },
     ["RetroRayGun.RayGunMagazine"] = {
         { 2,   "ComicStoreMagazines" },    -- revues des magasins de BD
-        { 0.3, "MagazineRackMixed" },      -- présentoirs à magazines
         { 2,   "BookstoreFantasySciFi" },  -- étagère de science-fiction des librairies (une par pièce)
         { 0.3, "CrateMagazines" },         -- caisses de magazines
         { 0.5, "TestingLab" },

@@ -6,7 +6,7 @@ Un pistolet à rayons des années 50, à trouver ou à fabriquer. **Un tir qui p
 
 Il va avec le mod **Knox Visitor**, facultatif : dans l'histoire, c'est le pistolet à rayons des bricoleurs, monté d'après une revue pulp de 1954 ; les visiteurs de Knox Visitor portent leur propre version, bien meilleure, le Rayon du Visiteur (voir [La série Knox Visitor](#la-série-knox-visitor)).
 
-Version **0.4.3** · jeu 42.22 et plus (testé en 42.22.2 ; le code du pistolet est celui de la 0.2.8 : la 0.4.1 a changé son aspect, la 0.4.2 son nom dans la liste des mods, la 0.4.3 ses textes d'histoire ; la 0.4.1 se charge sans erreur (01/12/2026), le pistolet repeint n'a pas encore été vu en jeu ⏳) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
+Version **0.4.4** · jeu 42.22 et plus (testé en 42.22.2 ; le code du pistolet est celui de la 0.2.8 : la 0.4.1 a changé son aspect, la 0.4.2 son nom dans la liste des mods, la 0.4.3 ses textes d'histoire, la 0.4.4 son butin (plus de revue de 1954 sur les présentoirs) ; la 0.4.1 se charge sans erreur (01/12/2026), le pistolet repeint n'a pas encore été vu en jeu ⏳) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
 Identifiants : Mod ID `RetroRayGun` (nom dans la liste des mods : « Knox Retro Ray Gun ») · Workshop ID : pas encore publié.
 L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -122,7 +122,7 @@ Chances par meuble, calculées avec le code du jeu pour le préréglage Apocalyp
 | **Récits palpitants du pistolet à rayons, vol. 1** | Présentoirs à magazines des magasins de BD | les 4 magasins de BD ci-dessus | ≈ 1,9 % (1er présentoir), 1,4 % (2e), 0,9 % (3e) |
 | | Étagère de science-fiction des librairies : une par pièce de librairie, environ 1 étagère sur 11 | 20 librairies : Louisville (11, dont une au 7e étage de la tour du magasin de BD), Rosewood (2), Brandenburg, Fallas Lake, Muldraugh (Wilson St), Riverside, Valley Station, West Point (Main St), et une hors ville vers Valley Station | ≈ 4,7 % sur cette étagère |
 | | Bureaux et autres meubles des laboratoires | les 13 laboratoires du pistolet | ≈ 0,4 % |
-| | Présentoirs à magazines des supérettes, stations-service, épiceries ; cartons des maisons | partout | 0,02 à 0,7 % |
+| | Cartons et caisses de vieux magazines des maisons (salle de bain, chambre, grenier, garde-meuble…) | partout | 0,02 à 0,25 % |
 
 Un pistolet trouvé dans un camp militaire ou chez le prêteur est vide. Au comptoir d'un magasin de BD ou dans un laboratoire, il est parfois chargé, avec une boîte ou 1 à 4 cellules à côté. L'option « Multiplicateur de butin du pistolet à rayons » multiplie les chances des listes de butin, pas celles de la boîte ou des cellules posées à côté d'un pistolet, qui sont fixées par le jeu.
 
