@@ -1,12 +1,12 @@
 # Retro Ray Gun — mod Project Zomboid (Build 42)
 
-![Retro Ray Gun : un pistolet à rayons rouge et chromé devant une planète rouge](docs/images/affiche.png)
+![Retro Ray Gun : un pistolet à rayons à l'émail rouge passé et aux chromes ternis, devant une planète couleur rouille](docs/images/affiche.png)
 
 Un pistolet à rayons des années 50, à trouver ou à fabriquer. **Un tir qui porte tue le zombie**, même dans un bras ou une jambe (option de partie, activée par défaut), et le zombie tué par le rayon tombe en squelette ; certains se désintègrent. Il se recharge avec des cellules d'énergie, fabriquées avec la charge d'une pile ou d'une batterie de voiture.
 
 Il va avec le mod **Knox Visitor**, facultatif : dans l'histoire, ce pistolet rouge est la copie humaine du Rayon du Visiteur, l'original trouvé sur le site du crash de Knox Visitor (voir [La série Knox Visitor](#la-série-knox-visitor)).
 
-Version **0.4.0** · jeu 42.22 et plus (testé en 42.22.2 ; le code du pistolet de la 0.4.0 est celui de la 0.2.8, la 0.4.0 n'a pas encore été chargée en jeu ⏳) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
+Version **0.4.1** · jeu 42.22 et plus (testé en 42.22.2 ; le code du pistolet est celui de la 0.2.8, la 0.4.1 ne change que son aspect ; ni la 0.4.0 ni la 0.4.1 n'ont encore été chargées en jeu ⏳) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
 Identifiants : Mod ID `RetroRayGun` · Workshop ID : pas encore publié.
 L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -19,17 +19,23 @@ L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md)
 | <img src="docs/images/icone_boite.png" width="64" alt="Icône de la boîte de cellules"> | **Boîte de cellules d'énergie** (`RetroRayGun.EnergyCellBox`) | 16 cellules. Double-clic pour l'ouvrir. |
 | <img src="docs/images/icone_revue.png" width="64" alt="Icône de la revue"> | **Récits palpitants du pistolet à rayons, vol. 1** (`RetroRayGun.RayGunMagazine`) | Revue pulp : la lire apprend à assembler le pistolet. |
 
-![Rendu 3D du pistolet à rayons, vu de côté, de dessus et de trois quarts](docs/images/rendu_pistolet.png)
+**Nouvelle peinture en 0.4.1.** Le pistolet, ses cellules, leur boîte et la revue sont repeints dans l'esprit du jeu : un vieil objet des années 50, usé et sali, aux couleurs passées, sans couleur fluo. C'est la version « émail passé », choisie par le joueur le 01/12/2026 parmi trois :
+- le pistolet : émail rouge passé, petits éclats aux arêtes, chromes ternis et rayés, verres verts éteints ;
+- la cellule : une fiole de verre terne au liquide vert pâle, bouchons de métal sombre cerclés d'émail rouge ;
+- la boîte : carton bleu marine passé, étiquette jaunie ;
+- la revue : une couverture imprimée et vieillie.
 
-*Le pistolet à rayons, rendu par `preview_model.py`.*
+![Rendu 3D du pistolet à rayons, vu de côté, de dessus et de trois quarts : émail rouge passé, chromes ternis](docs/images/rendu_pistolet.png)
+
+*Le pistolet à rayons, peinture de la 0.4.1, rendu par `preview_model.py`. La texture est lissée, comme le jeu la lisse.*
 
 ![Photo d'écran : le personnage braque le pistolet à rayons sur un groupe de zombies](docs/images/jeu_pistolet_en_main.jpg)
 
-*En jeu, pendant le test de la 0.2.0 (photo de l'écran prise au téléphone).*
+*En jeu, pendant le test de la 0.2.0 (photo de l'écran prise au téléphone) : ancienne peinture (0.4.0), rouge vif et chrome.*
 
 <details><summary>Plus d'images</summary>
 
-<img src="docs/images/couverture_revue.png" width="192" alt="Couverture de la revue : THRILLING RAY GUN VOL.1, un pistolet à rayons devant une planète rouge">
+<img src="docs/images/couverture_revue.png" width="192" alt="Couverture de la revue, imprimée et vieillie : THRILLING RAY GUN VOL.1, un pistolet à rayons devant une planète couleur rouille">
 
 *La couverture de la revue, visible quand elle est posée au sol. En main, le jeu lui donne l'apparence d'une revue ordinaire.*
 
@@ -41,7 +47,7 @@ Retro Ray Gun fait partie d'une série de **quatre mods liés par la même histo
 
 | Original du Visiteur (Knox Visitor) | Copie humaine | Mod de la copie (dépôt) | Comment on obtient la copie |
 |---|---|---|---|
-| **Rayon du Visiteur** | un pistolet à rayons rouge et chromé des années 50 | **Retro Ray Gun**, ce mod ([fb1cc8d3/KnoxVisitor-RayGun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)) | à trouver ou à fabriquer ; marche avec des cellules d'énergie fabriquées avec une pile ou une batterie de voiture |
+| **Rayon du Visiteur** | un pistolet à rayons des années 50, à l'émail rouge passé | **Retro Ray Gun**, ce mod ([fb1cc8d3/KnoxVisitor-RayGun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)) | à trouver ou à fabriquer ; marche avec des cellules d'énergie fabriquées avec une pile ou une batterie de voiture |
 | **Lame du Visiteur** | un sabre à lame d'énergie | **Ray Saber**, autrefois Plasma Saber ([fb1cc8d3/KnoxVisitor-RaySaber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)) | à trouver ou à fabriquer ; marche avec une cellule rechargée sur le chargeur de batterie du jeu |
 | **Cœur du Visiteur** | un générateur fait maison, rouge et chrome | **Ray Generator** ([fb1cc8d3/KnoxVisitor-RayGenerator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)) | à fabriquer (recette apprise dans une revue rare) ; marche avec des cellules à rayons |
 
@@ -260,6 +266,29 @@ En une phrase : le mod écoute chaque coup du pistolet, descend la santé du zom
   - Un pistolet trouvé hors réserve d'armes (laboratoire, comptoir de BD) est chargé ou accompagné de munitions 9 fois sur 10 au plus ; en réserve d'armes (`gunStorage`), il est vide (vérifié : `ItemPickerJava.doRollItemInternal`).
 - **Revue.** Comme les revues du jeu, elle appelle `ItemCodeOnCreate.onCreateRecipeMagazine` à sa création, qui note son titre (`literatureTitle`). Une fois lue, le menu propose « Relire » (« Lu(e) récemment »), et la relire ne réduit plus l'ennui ni le stress. Une revue créée avant la 0.2.7 n'a pas ce titre. La coche sur l'icône, elle, vient des recettes déjà connues (vérifié : `ISReadABook.lua`, `IsoGameCharacter.ReadLiterature`, `ISInventoryPane.lua` ; ⏳ pas testé en jeu).
 - **Recettes.** Pour une entrée qui se vide (pile, batterie), le nombre compte des utilisations : `71 [Base.Battery]` = la moitié d'une pile (`UseDelta 0.007`), `2000` = 2 % d'une batterie de voiture (`UseDelta 0.00001`). Les 2 piles de l'assemblage portent `ItemCount` : ce sont des piles entières (vérifié : `InputScript.isUsesPartialItem`). Le double-clic sur la boîte demande le nom complet de la recette, `RetroRayGun.RRG_OpenEnergyCellBox` (❌ en 0.1.0, corrigé en 0.2.0).
+- **Modèle 3D, texture et icônes** (refaits en 0.4.1, ⏳ pas encore vus en jeu).
+  1. Le pistolet est construit par `make_model.py` dans le repère du Pistolet M9 du jeu (`M9_Pistol.x`) : la crosse est au même endroit, l'axe du canon à la même hauteur. Les points d'attache de `RRG_Models.txt` (`Bip01_Prop2` dans la main, `world` au sol, `muzzle` au bout du canon) sont donc repris tels quels. En 0.4.1, la boîte qui entoure le modèle n'a pas bougé (vérifié : même boîte au dixième de millimètre près, bout du canon toujours à 0,147 m) : les points d'attache restent bons.
+  2. Avant la 0.4.1, la texture était une palette : chaque couleur dépendait seulement de l'orientation de la face. Maintenant, chaque pièce a sa propre place dans la texture, à l'échelle (`texkit.py`), soit 330 pixels par mètre dans une texture de 128 x 128. La Machette du jeu est à 294 pixels par mètre.
+  3. La texture est peinte pixel par pixel :
+     - la couleur de la matière ;
+     - des reflets en bandes sur le métal ;
+     - l'usure des arêtes, les éclats et les rayures ;
+     - la crasse dans les creux, calculée par l'occlusion ambiante ;
+     - un grain fin.
+  4. Le maillage est allégé de 2 672 à 920 triangles :
+     - 12 côtés au lieu de 16 ;
+     - les faces cachées dans une autre pièce sont retirées ;
+     - les bagues de la crosse et du canon, en relief de moins de 2 mm, sont maintenant peintes.
+
+     Les armes du jeu en ont le plus souvent de 80 à 558, et 936 au plus.
+  5. Les icônes du pistolet et de la cellule sont dessinées en pixel art à partir du modèle (`icone.py`) :
+     - 3 ou 4 tons par matière, pris dans la texture ;
+     - un contour sombre de 1 pixel ;
+     - pas de pixel à moitié transparent.
+
+     `icon.png` (64 x 64, l'image du mod dans le menu Mods) est l'icône du pistolet agrandie deux fois, sans flou.
+  6. La cellule, la boîte et la revue gardent les maillages du jeu (pile, boîte de balles, magazine) ; `make_assets.py` repeint leurs textures sur la même disposition que celles du jeu. Celle de la cellule suit la disposition relevée dans le maillage de la pile du jeu (`WorldItems/Battery`) par Knox Visitor (`charge_style.py`).
+  7. Chaque image est mesurée par `pz_style.py` (skill `pz-mod-docs`), qui la compare aux fichiers du jeu 42.22.2 : couleurs, pixels fluo, blanc pur, grain, aplats. Le rendu au sol passe de 70 à 100 sur 100 ; toutes les mesures sont dans le [CHANGELOG](CHANGELOG.md) de la 0.4.1.
 - **Sons.** Tous synthétisés par `make_assets.py`, sans enregistrement. Les sons de rechargement n'ont aucune note de musique (refaits en 0.2.6). Plusieurs `clip` dans un son = une variante au hasard.
 - **Conseil de l'écran de chargement.** Le jeu prend toutes les clés de traduction qui commencent par `UI_quick_tip` : celle du mod (`UI.json`) s'y ajoute (vérifié : `GameLoadingState.loadQuickTipList`, jar 42.22.2).
 
@@ -275,7 +304,7 @@ En une phrase : le mod écoute chaque coup du pistolet, descend la santé du zom
 
 ## Multijoueur
 
-**État : jamais testé à plusieurs** (⏳, version 0.4.0). Le mod est écrit pour marcher sur un serveur dédié comme dans une partie hébergée, mais rien n'a encore été vérifié en jeu à plusieurs. Le banc `dev/test_effect.lua` simule le côté joueur et le côté serveur d'un tir. Les risques connus sont listés plus bas.
+**État : jamais testé à plusieurs** (⏳, version 0.4.1). Le mod est écrit pour marcher sur un serveur dédié comme dans une partie hébergée, mais rien n'a encore été vérifié en jeu à plusieurs. Le banc `dev/test_effect.lua` simule le côté joueur et le côté serveur d'un tir. Les risques connus sont listés plus bas.
 
 Pour les joueurs, rien ne change : tout le monde doit avoir le mod, à la même version (`modversion` dans `mod.info`).
 
@@ -284,6 +313,7 @@ Pour les joueurs, rien ne change : tout le monde doit avoir le mod, à la même 
 | Un tir tue un zombie (santé à 0,0001 au coup, rendue si le tir est ignoré) | le serveur et chaque joueur (`shared/`) : l'événement de coup arrive chez le tireur, sur le serveur et chez les joueurs proches | le serveur applique les dégâts et tue le zombie (`die()`), puis envoie sa mort aux joueurs. Chez un joueur, le jeu ignore les dégâts d'un zombie qu'il ne contrôle pas : le mod lui rend sa santé à l'image suivante, et la mort du serveur le tue quand même (vérifié : `IsoGameCharacter.hitConsequences`, `IsoZombie.hitConsequences`, `DeadCharacterPacket.processClient`, `IsoGameCharacter.dieNetwork`). ⏳ |
 | Squelette à la mort | le serveur et chaque joueur (`OnZombieDead`) | le serveur pose l'état squelette, qui fait partie des variables du zombie envoyées aux joueurs (vérifié : `NetworkZombieVariables`). ⏳ |
 | Tirage de la désintégration | le serveur et chaque joueur | même résultat partout : il est calculé à partir du numéro réseau du zombie et des dégâts du coup, pas au hasard |
+| Modèle, texture et icônes (0.4.1) | chaque joueur, depuis ses propres fichiers du mod | chacun voit la peinture de sa version du mod : tout le monde doit avoir la 0.4.1 pour voir la même chose. Rien ne passe par le réseau. ⏳ |
 | Éclair vert et crépitement de la mort, éclair du tir | chaque joueur (`client/`), pour lui | lumières locales (`IsoLightSource`). ⚠️ Le son de la mort est joué par chaque joueur proche avec `getEmitter():playSound` (`RRG_ClientFX.lua:57`), que le jeu relaie aux voisins : chacun l'entendrait une fois par joueur proche (voir Limites connues) ⏳ |
 | Désintégration, option « Un tir tue un zombie » **désactivée** | le côté qui contrôle le zombie (`isLocal()`) | ⚠️ risque : voir plus bas |
 | Butin (pistolet, cellules, boîte, revue) | le serveur (`server/`) | les meubles se remplissent sur le serveur ⏳ |
@@ -310,7 +340,7 @@ Pour les joueurs, rien ne change : tout le monde doit avoir le mod, à la même 
 
 - Un zombie touché par le rayon qui meurt ensuite sans nouveau coup d'arme (feu, chute…) devient quand même squelette (⏳).
 - ⚠️ Multijoueur, depuis la 0.2.x : le son de la mort d'un zombie tué par le rayon est joué par chaque joueur proche avec `getEmitter():playSound` (`RRG_ClientFX.lua:57`), que le jeu relaie aux voisins (règle du skill `pz-mod-docs`, `references/multijoueur.md` § 3) : il serait entendu une fois par joueur proche. Correction à étudier : le jouer seulement en local (l'émetteur d'un personnage a `playSoundImpl(nom, objet)`, à vérifier dans le jeu). ⏳ à confirmer en jeu.
-- Pas encore testé en jeu : le chargement de la 0.4.0 (mod allégé), « Un tir tue un zombie » et la précision 90 (0.2.8), les recettes d'assemblage et de cellules, la réparation, le rangement dans une boîte, le multiplicateur de butin, l'apprentissage à Électricité 8 et par recherche, le butin des laboratoires et des librairies (0.2.7), « Relire » sur la revue (0.2.7).
+- Pas encore testé en jeu : la nouvelle peinture de la 0.4.1 (pistolet en main et au sol, tir depuis le bout du canon, cellule au sol, boîte, revue, icônes), le chargement de la 0.4.0 (mod allégé), « Un tir tue un zombie » et la précision 90 (0.2.8), les recettes d'assemblage et de cellules, la réparation, le rangement dans une boîte, le multiplicateur de butin, l'apprentissage à Électricité 8 et par recherche, le butin des laboratoires et des librairies (0.2.7), « Relire » sur la revue (0.2.7).
 
 ## Langues
 
@@ -345,9 +375,10 @@ Donner la version du jeu, la version du mod (`modversion` dans `mod.info`), la l
 | `mod/.../42/media/lua/client/RetroRayGun/RRG_ClientFX.lua` | éclairs verts et son de désintégration |
 | `mod/.../42/media/lua/server/RetroRayGun/RRG_Loot.lua` | butin du pistolet, des cellules, de la boîte et de la revue |
 | `mod/.../42/media/sandbox-options.txt` | options de partie |
-| `make_model.py` | génère le modèle 3D du pistolet à rayons (`.x`) et sa texture |
-| `make_assets.py` | génère icônes, textures de la cellule, de la boîte et de la revue, affiche, aperçu et sons |
-| `preview_model.py` | dessine un modèle `.x` en image, pour le vérifier sans Blender |
+| `make_model.py` | le constructeur du pistolet : génère le modèle 3D (`.x`), sa texture peinte et les icônes du pistolet et de la cellule ; style A « émail passé » par défaut (`--style=B` ou `--style=C` pour les deux autres variantes montrées au joueur) |
+| `texkit.py`, `icone.py`, `rendu3d.py` | utilisés par `make_model.py` : uv dépliées et peinture de la texture ; icônes en pixel art ; petit moteur de rendu des icônes |
+| `make_assets.py` | génère les icônes de la boîte et de la revue, les textures de la cellule, de la boîte et de la revue, `icon.png`, l'affiche, l'aperçu et les sons |
+| `preview_model.py` | dessine un modèle `.x` en image, texture lissée comme en jeu, pour le vérifier sans Blender |
 | `preview_RayGun.png` | rendu du modèle actuel (même image que `docs/images/rendu_pistolet.png`) |
 | `dev/` | outils de vérification : lecture du code du jeu, banc d'essai hors jeu, analyse des sons |
 | `docs/outils/visuels/` | historique : outils des images de la 0.3.0 (pistolet de politesse, icônes des papiers, planches de choix), passés avec le crash dans Knox Visitor ([leur README](docs/outils/visuels/README.md)) |
@@ -363,18 +394,25 @@ Les scripts Python n'utilisent que Python standard (`python3 -I -B`). Le banc Lu
 ln -s "$PWD/mod" ~/Zomboid/Workshop/RetroRayGun
 ```
 
-**Regénérer les fichiers** (`make_assets.py` utilise le modèle 3D : lancer `make_model.py` d'abord) :
+**Regénérer les fichiers** (`make_assets.py` utilise le modèle 3D et l'icône du pistolet : lancer `make_model.py` d'abord) :
 
 ```sh
-python3 -I -B make_model.py mod/Contents/mods/RetroRayGun/42
+python3 -I -B make_model.py mod/Contents/mods/RetroRayGun/42      # style A « émail passé », celui du mod
 python3 -I -B make_assets.py mod/Contents/mods/RetroRayGun mod
 python3 -I -B preview_model.py mod/Contents/mods/RetroRayGun/42/media/models_X/RetroRayGun/RayGun.x \
     mod/Contents/mods/RetroRayGun/42/media/textures/RetroRayGun/RayGun.png preview_RayGun.png
 ```
 
+Options du constructeur `make_model.py` :
+- `--style=A` (par défaut), `--style=B` (« tôle écaillée ») ou `--style=C` (« bakélite ») : les trois variantes montrées au joueur le 01/12/2026. Seule A est dans le mod.
+- `--sortie=<dossier>` : écrit `RayGun.x` et `RayGun.png` dans ce dossier, pour un essai, sans toucher au mod ni aux icônes.
+- `--sans-icones` : refait le modèle et la texture, pas les deux icônes.
+
+Ces commandes redonnent les fichiers du mod à l'octet près (vérifié pour la 0.4.1 : 28 fichiers binaires).
+
 Les fichiers de la 0.3.0 (pistolet de politesse, son icône, icônes des papiers) ne sont plus dans ce mod depuis la 0.4.0. Leurs outils restent dans [docs/outils/visuels/](docs/outils/visuels/README.md), pour l'historique : ils refont les fichiers du tag `v0.3.0`.
 
-**Images de ce README** (`docs/images/`). Les icônes et la couverture sont agrandies sans flou avec `png_tools.py` du skill `pz-mod-docs` de Claude Code, le rendu avec `preview_model.py`, les cartes avec `pz_map.py` du même skill :
+**Images de ce README** (`docs/images/`). Les icônes et la couverture sont agrandies sans flou avec `png_tools.py` du skill `pz-mod-docs` de Claude Code, le rendu avec `preview_model.py` (texture lissée), les cartes avec `pz_map.py` du même skill. La photo d'écran `jeu_pistolet_en_main.jpg` (test de la 0.2.0, ancienne peinture) n'est pas regénérée :
 
 ```sh
 M=mod/Contents/mods/RetroRayGun/42/media/textures
@@ -398,14 +436,14 @@ Les cartes de « Où le trouver » (0.2.7) ont été dessinées par `pz_map.py` 
 
 ## Sources et outils
 
-Toutes les sources du mod, vérifiées les 27 et 28/11/2026 avec le jeu 42.22.2. La 0.4.0 retire le site du crash, le pistolet de politesse et les papiers de la 0.3.0 (passés dans Knox Visitor), avec les sources qui ne servaient qu'à eux ; elle n'en ajoute aucune. Quand elles se contredisent ou se taisent, c'est le code du jeu qui a raison.
+Toutes les sources du mod, vérifiées les 27 et 28/11/2026 avec le jeu 42.22.2. La 0.4.0 retire le site du crash, le pistolet de politesse et les papiers de la 0.3.0 (passés dans Knox Visitor), avec les sources qui ne servaient qu'à eux ; elle n'en ajoute aucune. La 0.4.1 ajoute les outils de la nouvelle peinture : le constructeur (`make_model.py`, `texkit.py`, `icone.py`, `rendu3d.py`) et la mesure du style (`pz_style.py`). Quand elles se contredisent ou se taisent, c'est le code du jeu qui a raison.
 
 ### Ressources de tiers
 
 Aucune. Tout ce que contient `mod/` vient de ce dépôt :
 
-- le modèle 3D du pistolet et sa texture sont générés par `make_model.py` ;
-- les icônes, les textures de la cellule, de la boîte et de la revue, l'affiche, l'aperçu et les 16 sons sont générés par `make_assets.py`. Les sons sont synthétisés en Python : aucun son enregistré ni importé ;
+- le modèle 3D du pistolet, sa texture et les icônes du pistolet et de la cellule sont générés par `make_model.py` (avec `texkit.py`, `icone.py` et `rendu3d.py`) ;
+- les icônes de la boîte et de la revue, les textures de la cellule, de la boîte et de la revue, `icon.png`, l'affiche, l'aperçu et les 16 sons sont générés par `make_assets.py`. Les sons sont synthétisés en Python : aucun son enregistré ni importé ;
 - les scripts, le Lua, les traductions, `mod.info` et `workshop.txt` sont écrits à la main.
 
 Relancer ces scripts redonne les 28 fichiers binaires de `mod/` à l'octet près. Les images de ce README sont générées par les outils cités plus bas, sauf la photo d'écran du test de la 0.2.0, prise par l'auteur.
@@ -420,7 +458,7 @@ Le mod réutilise aussi des éléments du jeu, sans les copier. Il les désigne 
 | Modèle `Magazine` (maillage et texture du jeu) | Revue tenue en main | `RRG_Items.txt` (`StaticModel`) |
 | Points d'attache `world` et `Bip01_Prop2` du pistolet M9 (modèle `Handgun03`) | Position du pistolet dans la main et au sol : valeurs recopiées | `RRG_Models.txt` |
 | Sons `M9Break`, `M9Drop`, `BulletImpact`, `BoxOfRoundsPlaceAll`, `BoxOfRoundsPlaceOne` | Arme cassée, arme lâchée, impact, boîte posée | `RRG_Items.txt` |
-| Disposition des textures `Battery.png`, `BoxOfRounds38Special.png`, `MagazineElectronics1.png` | Les textures du mod sont dessinées aux mêmes endroits, pour coller aux maillages du jeu. Les images du jeu ne sont pas lues. | `make_assets.py` |
+| Disposition des textures `Battery.png`, `BoxOfRounds38Special.png`, `MagazineElectronics1.png` | Les textures du mod sont dessinées aux mêmes endroits, pour coller aux maillages du jeu. Celle de la pile a été relevée dans les uv de `models_X/WorldItems/Battery.fbx` (Knox Visitor, `docs/outils/visuels/charge_style.py`). Les images du jeu ne sont pas lues par les scripts. | `make_assets.py` |
 
 Les recettes utilisent aussi des objets du jeu (pistolets, pièces électroniques, amplificateurs, ampoule, piles, batteries de voiture), ses actions (`MakingElectrical`, `OpenAmmoBox`, `PlaceAmmoInBox`) et ses animations (`Handgun`, `Run_Weapon2`).
 
@@ -519,9 +557,12 @@ Outils du dépôt, en Python standard (`python3 -I -B`) ou en Lua :
 
 | Outil | Rôle |
 |---|---|
-| `make_model.py` | Génère le modèle 3D du pistolet (`.x`) et sa texture, dans le repère du pistolet M9 du jeu |
-| `make_assets.py` | Génère icônes, textures, affiche, aperçu et sons (synthèse) |
-| `preview_model.py` | Dessine un modèle `.x` texturé en image, pour le vérifier sans Blender |
+| `make_model.py` | Constructeur du pistolet (0.4.1) : modèle 3D (`.x`) dans le repère du pistolet M9 du jeu, texture peinte, icônes du pistolet et de la cellule ; `--style=A` (par défaut), `B` ou `C` |
+| `texkit.py` | Maillages aux uv vraiment dépliées (une place à l'échelle pour chaque pièce) et peinture de la texture texel par texel : matière, reflets, usure des arêtes, éclats, crasse par occlusion ambiante (grille de voxels), grain |
+| `icone.py` | Icônes 32 x 32 en pixel art tirées du modèle : carte des matières, 3 ou 4 tons par matière pris dans la texture, contour sombre de 1 px, alpha tout ou rien (même méthode que l'icône de la Lame du Visiteur de Knox Visitor) |
+| `rendu3d.py` | Petit moteur de rendu (caméra orthographique, éclairage de jour) utilisé par `icone.py` |
+| `make_assets.py` | Génère les icônes de la boîte et de la revue, les textures de la cellule, de la boîte et de la revue, `icon.png`, l'affiche, l'aperçu et les sons (synthèse) |
+| `preview_model.py` | Dessine un modèle `.x` texturé en image, texture lissée (bilinéaire) comme en jeu, pour le vérifier sans Blender |
 | `dev/jdis.py` | Désassemble une méthode d'une classe du jeu : `python3 -I -B dev/jdis.py IsoZombie.class isRemoteZombie` |
 | `dev/members.py` | Liste les champs et méthodes d'une classe du jeu |
 | `dev/test_effect.lua` | Simule l'effet du rayon hors jeu, avec le comportement vérifié du jeu : un tir tue (santé 0,5 à 3,8, bras ou jambe, corps, tête, dégâts minuscules), tir ignoré, deux tirs, désintégration visuelle, autre arme, côtés joueur et serveur du multijoueur ; option désactivée (tir qui porte, tir ignoré, mort du tir, zombie contrôlé ailleurs) ; précision du script = celle du mod. Les bugs des 0.2.2 et 0.2.4 y échouent. Lua 5.3 ou plus récent. |
@@ -535,6 +576,7 @@ Outils de documentation, hors du dépôt (skill `pz-mod-docs` de Claude Code) :
 - `pz_map.py` : les cartes de « Où le trouver », dessinées depuis les fichiers de carte du jeu (`worldmap.xml`, `streets.xml`), avec `--point x,y,z,libellé --by-label` et les coordonnées de « Coordonnées » ;
 - `pz_lotheader.py` : lecture des pièces de la carte ;
 - `png_tools.py` : agrandit les icônes sans flou, planches d'images ;
+- `pz_style.py` et son guide `references/style-pz.md` : mesurent l'esprit graphique du jeu (couleurs sourdes, pas de fluo ni de blanc pur, grain, usure), en comparant une texture, une icône ou un rendu aux fichiers du jeu 42.22.2. Ils ont servi à la peinture de la 0.4.1 ;
 - `check_readme.py` : contrôle final du README.
 
 ### Recherches

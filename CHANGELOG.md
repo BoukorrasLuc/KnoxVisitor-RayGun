@@ -4,6 +4,61 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.4.1 — 01/12/2026
+
+**Nouvelle peinture, dans l'esprit du jeu.** Le joueur a demandé que tous ses mods ressemblent au style de Project Zomboid : des objets ordinaires, usés et sales, aux couleurs sourdes, sans néon. Le 01/12/2026, il a choisi sur la page de choix la version **A « émail passé »**, parmi trois. Le code du pistolet ne change pas.
+
+- **Le pistolet** (`RayGun.x`, `RayGun.png`), refait par le nouveau constructeur `make_model.py` (avec `texkit.py`, `icone.py`, `rendu3d.py`) :
+  - émail rouge 1950 (`#8a2a22`), passé sur les faces exposées, avec de petits éclats aux arêtes qui montrent l'apprêt gris et un peu de rouille ;
+  - chromes ternis gris moyen, avec des reflets en bandes, des rayures et des piqûres ; bagues gris canon ; verres verts éteints (aucune lueur : rien n'est allumé) ;
+  - texture vraiment peinte : chaque pièce a sa place dans la texture (128 x 128, 330 pixels par mètre), avec usure, crasse dans les creux et grain. Avant, c'était une palette de dégradés ;
+  - maillage allégé de 2 672 à 920 triangles (12 côtés au lieu de 16, faces cachées retirées, bagues de moins de 2 mm peintes au lieu d'être modelées) ;
+  - même repère, mêmes pièces aux mêmes endroits : la boîte qui entoure le modèle n'a pas bougé et le bout du canon est toujours à 0,147 m. `RRG_Models.txt` ne change pas (`Bip01_Prop2`, `world`, `muzzle`) ;
+  - style A par défaut : `python3 -I -B make_model.py mod/Contents/mods/RetroRayGun/42`. `--style=B` (« tôle écaillée ») et `--style=C` (« bakélite ») refont les deux autres variantes de la page de choix.
+- **Les icônes** du pistolet et de la cellule sont faites par le constructeur, en pixel art tiré du modèle (3 ou 4 tons par matière, contour sombre de 1 px, alpha tout ou rien). `make_assets.py` ne les écrase plus (ses deux lignes `Item_RRG_RayGun.png` et `Item_RRG_EnergyCell.png` sont retirées). `icon.png` (64 x 64) est maintenant l'icône du pistolet agrandie deux fois, sans flou.
+- **La cellule posée au sol** (`EnergyCell.png`, sur le maillage de la pile du jeu) : elle était vert néon. C'est maintenant une fiole de verre terne au liquide vert pâle, avec des spires sombres vues à travers le verre, un reflet terne et de la poussière ; bouchons de métal sombre usé, cerclés d'un anneau d'émail rouge écaillé (le rouge du pistolet) ; contact de métal terni. Disposition relevée dans les uv du maillage `WorldItems/Battery` du jeu, comme la charge de Knox Visitor.
+- **La boîte** (`EnergyCellBox.png` et son icône) : carton bleu marine passé, éraflé et sali ; étiquette de papier jauni (plus de blanc pur) ; la cellule dessinée sur l'étiquette a les couleurs de son icône ; éclair ocre au lieu de doré vif.
+- **La revue** (`RayGunMagazine.png` et son icône) : même couverture, imprimée et vieillie : rouge et ocre passés, espace bleu nuit, étoiles ternes, planète couleur rouille, bords frottés, coin corné. Le pistolet de la couverture est sa nouvelle icône en pixel art ; celui de l'icône de la revue est cette icône réduite à 16 px.
+- **L'affiche** (`poster.png`, `preview.png`) : le pistolet est rendu depuis le nouveau modèle, texture lissée ; planète couleur rouille, étoiles ternes, lueur vert pâle au bout du canon au lieu du vert fluo.
+- `preview_model.py` lit la texture lissée (bilinéaire), comme le jeu : sans ça, les rendus agrandis montraient les pixels de la texture en gros carrés.
+- **Sons** : inchangés, identiques à l'octet près.
+- **Textes** : les infobulles, `mod.info` et `workshop.txt` ne décrivaient pas l'aspect : rien à changer. README : « rouge et chromé » devient « émail rouge passé » (affiche, tableau de la série).
+- **README** : paragraphe « Nouvelle peinture » dans l'aperçu, images refaites (rendu, icônes, affiche, couverture de la revue), photo du test de la 0.2.0 gardée avec la légende « ancienne peinture (0.4.0) » ; « Comment ça marche » (modèle, texture, icônes), « Multijoueur », « Pour développer » (constructeur, `--style`) et « Sources et outils » (constructeur, `pz_style.py`) à jour.
+
+**Mesures** (`pz_style.py` du skill `pz-mod-docs`, comparées aux fichiers du jeu 42.22.2 ; note sur 100, 90 visé) :
+
+| Image | Note avant → après | Pixels vifs (néon) | Saturation p90 | Pixels presque blancs | Point le plus clair (lum. p99) |
+|---|---|---|---|---|---|
+| Pistolet au sol, caméra du jeu (contre les objets du jeu) | 70 → 100 | 21,5 % → 0 % | 82 % → 67 % | 0 % → 0 % | 199 → 113 |
+| Texture du pistolet (contre le métal du jeu) | 82 → 100 | 19,5 % → 0 % | 78 % → 66 % | 17,0 % → 0 % | 251 → 137 |
+| Texture de la cellule (contre le métal du jeu) | 79 → 100 | 40,3 % → 0 % | 63 % → 18 % | 3,6 % → 0 % | 249 → 131 |
+| Texture de la boîte (contre les objets posés du jeu) | 86 → 100 | 8,7 % → 0 % | 62 % → 33 % | 21,5 % → 0 % | 246 → 198 |
+| Texture de la revue (contre les objets posés du jeu) | 92 → 100 | 28,0 % → 0,1 % | 84 % → 67 % | 12,0 % → 0 % | 246 → 201 |
+| Icône du pistolet | 98 → 100 | 18,8 % → 0 % | 80 % → 66 % | 0 % → 0 % | 209 → 138 |
+| Icône de la cellule | 77 → 100 | 41,2 % → 0 % | 79 % → 69 % | 5,7 % → 0 % | 251 → 160 |
+| Icône de la boîte | 90 → 100 | 3,1 % → 0 % | 62 % → 30 % | 1,3 % → 0 % | 249 → 200 |
+| Icône de la revue | 83 → 100 | 25,6 % → 1,0 % | 84 % → 69 % | 5,6 % → 0 % | 246 → 204 |
+| Affiche (512 x 512) | 58 → 99 | 10,7 % → 0 % | 81 % → 66 % | 0 % → 0 % | 206 → 111 |
+
+Le pistolet : 2 672 → 920 triangles ; surface de la texture sans détail (dégradé selon la face) 100 % → 0 %.
+
+**Tests** :
+- ✅ le constructeur refait les 4 fichiers du pistolet (modèle, texture, deux icônes) identiques à l'octet près à la variante A de la page de choix ;
+- ✅ `make_model.py` puis `make_assets.py` refont les 28 fichiers binaires du mod à l'octet près ; les 16 sons n'ont pas changé (aucune différence pour git) ;
+- ✅ boîte englobante de `RayGun.x` identique à celle de la 0.4.0 ; bout du canon à y = 0,147 (point d'attache `muzzle`) ;
+- ✅ `luac -p` sur les 4 fichiers Lua ; JSON des traductions valides ;
+- ✅ `dev/test_effect.lua` : 16 cas OK (code inchangé) ;
+- ✅ `check_readme.py` : 0 erreur, 0 avertissement ;
+- ⏳ en jeu, à tester :
+  - **dans la main** : le pistolet est tenu comme avant (même place dans la main), avec la nouvelle peinture ; de jour et de nuit, les couleurs ne sont ni trop sombres ni trop claires ;
+  - **au sol** : le pistolet posé, la cellule (fiole terne, bouchons sombres), la boîte et la revue (couverture vieillie) ;
+  - **le tir** : l'éclair vert part bien du bout du canon (la petite boule de verre) ;
+  - au zoom maximum : pas de petit trou au talon de la crosse ni entre deux pièces (faces cachées retirées) ;
+  - **icônes dans l'inventaire** : pistolet, cellule, boîte, revue ; l'image du mod (`icon.png`, `poster.png`) dans le menu Mods ;
+  - **la revue** : sa couverture posée au sol, et sa lecture (apprend toujours la recette) ;
+  - une partie existante : les pistolets, cellules et boîtes déjà là prennent la nouvelle peinture ;
+  - **multijoueur** : l'autre joueur voit le nouveau modèle dans la main du tireur et au sol (les deux avec la 0.4.1).
+
 ## 0.4.0 — 30/11/2026
 
 Décision du joueur (30/11/2026) : le crash de la soucoupe sort de Retro Ray Gun et devient un mod à part, **Knox Visitor**. Retro Ray Gun garde seulement le pistolet rouge, **la copie humaine**. Le dépôt s'appelle maintenant `fb1cc8d3/KnoxVisitor-RayGun` (dossier local `KnoxVisitor-RayGun`) ; le nom du mod (« Retro Ray Gun ») et son identifiant (`RetroRayGun`) ne changent pas.

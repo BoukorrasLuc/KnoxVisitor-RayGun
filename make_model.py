@@ -1,156 +1,39 @@
-"""Génère le modèle 3D du pistolet à rayons : un fichier DirectX .x et sa texture (Python standard).
-Usage : python3 -I make_model.py <dossier .../Contents/mods/RetroRayGun/42>
+"""Retro Ray Gun : modèle 3D du pistolet à rayons, version « esprit du jeu » (2026-12-01). Python standard.
 
-Repère = celui du pistolet M9 du jeu (models_X/weapons/firearm/M9_Pistol.x), pour pouvoir reprendre
-ses points d'attache (main, sol, bouche du canon) sans les régler à la main :
-  +Y = vers l'avant (canon), +Z = vers le BAS (crosse), X = sur les côtés. Unités : mètres.
-  La crosse est au même endroit que celle du M9 ; l'axe du canon est à z = AXIS_Z.
+    python3 -I -B make_model.py <dossier .../Contents/mods/RetroRayGun/42> [--style=A|B|C] [--sans-icones]
+        écrit media/models_X/RetroRayGun/RayGun.x et media/textures/RetroRayGun/RayGun.png (mêmes noms qu'avant),
+        et les icônes media/textures/Item_RRG_RayGun.png et Item_RRG_EnergyCell.png (sauf avec --sans-icones)
+    python3 -I -B make_model.py --sortie=<dossier> [--style=A|B|C]
+        écrit RayGun.x et RayGun.png à plat dans <dossier> (essais)
 
-La texture est une palette : 8 colonnes de 16 px, une par matière. Chaque colonne est un dégradé
-vertical, et chaque sommet prend la ligne qui correspond à l'orientation de sa face (vers le haut =
-haut de la colonne). Ça imite un reflet chromé sans dessiner de texture. Le jeu lit v = 0 en haut
-de l'image (vérifié en rendant le M9 avec preview_model.py)."""
-import math, os, struct, sys, zlib
+Style A par défaut : c'est celui du mod depuis la 0.4.1 (choix du joueur du 01/12/2026).
+
+Styles : A « émail passé » (émail rouge 1950 #8a2a22 terni, chromes ternis), B « tôle écaillée » (peinture rouge
+qui part en plaques, rouille), C « bakélite » (bakélite brun-rouge marbrée, aluminium brossé).
+
+Même repère et mêmes pièces que l'ancien make_model.py (celui du pistolet 9 mm du jeu, M9_Pistol.x) : +Y avant,
++Z bas, X côtés, mètres ; crosse au même endroit, axe du canon à z = AXIS_Z, bout du canon à y = MUZZLE_Y. Les
+points d'attache de RRG_Models.txt (Bip01_Prop2, world, muzzle) restent donc valables tels quels.
+Changements : (1) la texture n'est plus une palette de dégradés par normale : chaque pièce a sa carte d'uv à
+l'échelle (texkit.py) et la texture est peinte (couleur, usure des arêtes, éclats, crasse dans les creux par
+occlusion ambiante, grain) ; (2) maillage allégé : 12 côtés au lieu de 16, bouchons cachés retirés, et les bagues de
+la crosse et du canon (moins de 1 mm de relief, invisibles à l'écran) sont peintes au lieu d'être modelées.
+"""
+import math, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import texkit as K  # noqa: E402
+from texkit import mix, scale, smoothstep, fbm3, vnoise3, hsh, lum, hexc  # noqa: E402
 
 AXIS_Z = -0.026   # hauteur de l'axe du canon (M9 : -0.028)
-SEG = 16          # nombre de côtés des pièces rondes
 MUZZLE_Y = 0.147  # bout du canon (point d'attache « muzzle »)
-
-# ---------------------------------------------------------------- palette
-MATERIALS = {
-    "chrome":   [(0, (250, 252, 255)), (0.35, (206, 213, 226)), (0.5, (118, 126, 144)), (0.56, (168, 160, 150)), (1, (92, 90, 96))],
-    "gunmetal": [(0, (150, 156, 172)), (0.5, (78, 84, 100)), (1, (42, 45, 56))],
-    "red":      [(0, (255, 120, 100)), (0.4, (214, 52, 44)), (1, (116, 22, 20))],
-    "darkred":  [(0, (176, 52, 46)), (1, (78, 16, 16))],
-    "glow":     [(0, (226, 255, 206)), (0.5, (140, 255, 110)), (1, (60, 205, 80))],
-    "core":     [(0, (246, 255, 232)), (1, (210, 255, 190))],
-    "black":    [(0, (84, 84, 96)), (1, (22, 22, 28))],
-    "brass":    [(0, (255, 236, 160)), (0.5, (205, 160, 70)), (1, (110, 80, 30))],
-}
-COLUMN = {name: i for i, name in enumerate(MATERIALS)}
+N = 12            # côtés des pièces rondes (16 avant)
 TEX = 128
-COLW = TEX // len(MATERIALS)
+GRIP_BANDS = (0.014, 0.027, 0.040)   # bagues de prise en main (peintes)
+BARREL_BANDS = (0.058, 0.078)        # bagues sombres du canon (peintes)
 
 
-def gradient(stops, t):
-    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
-        if t <= t1:
-            k = (t - t0) / (t1 - t0) if t1 > t0 else 0
-            return tuple(round(c0[i] + (c1[i] - c0[i]) * k) for i in range(3))
-    return stops[-1][1]
-
-
-def texture():
-    img = [[None] * TEX for _ in range(TEX)]
-    for name, stops in MATERIALS.items():
-        x0 = COLUMN[name] * COLW
-        for y in range(TEX):
-            c = gradient(stops, y / (TEX - 1)) + (255,)
-            for x in range(x0, x0 + COLW):
-                img[y][x] = c
-    return img
-
-
-# ---------------------------------------------------------------- géométrie
-V, MAT, F = [], [], []  # sommets, matière de chaque sommet, triangles
-
-
-def sub(a, b): return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
-def cross(a, b): return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
-def dot(a, b): return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-def centroid(pts): return tuple(sum(p[i] for p in pts) / len(pts) for i in range(3))
-def same(ring): return max(math.dist(p, ring[0]) for p in ring) < 1e-9
-
-
-def add(verts, tris, mat):
-    """Ajoute une pièce fermée. Les faces sont retournées si besoin pour pointer vers l'extérieur
-    (volume signé positif, comme le M9)."""
-    tris = [t for t in tris if math.dist((0, 0, 0), cross(sub(verts[t[1]], verts[t[0]]), sub(verts[t[2]], verts[t[0]]))) > 1e-12]
-    vol = sum(dot(verts[a], cross(verts[b], verts[c])) for a, b, c in tris)
-    if vol < 0:
-        tris = [(a, c, b) for a, b, c in tris]
-    base = len(V)
-    V.extend(verts)
-    MAT.extend([mat] * len(verts))
-    F.extend((a + base, b + base, c + base) for a, b, c in tris)
-
-
-def loft(rings, mat, smooth=True, caps=(True, True)):
-    """Relie des anneaux de points (même nombre de points chacun). smooth : arêtes adoucies entre
-    anneaux ; sinon chaque tranche a ses propres sommets (arêtes vives). Un anneau réduit à un point
-    devient un pôle. Les extrémités sont fermées par des disques plats."""
-    verts, tris = [], []
-    n = len(rings[0])
-
-    def ids(ring):
-        if same(ring):
-            verts.append(ring[0])
-            return [len(verts) - 1] * n
-        verts.extend(ring)
-        return list(range(len(verts) - n, len(verts)))
-
-    if smooth:
-        idx = [ids(r) for r in rings]
-        bands = list(zip(idx, idx[1:]))
-    else:
-        bands = [(ids(rings[i]), ids(rings[i + 1])) for i in range(len(rings) - 1)]
-    for A, B in bands:
-        for k in range(n):
-            a0, a1, b0, b1 = A[k], A[(k + 1) % n], B[k], B[(k + 1) % n]
-            tris += [(a0, a1, b1), (a0, b1, b0)]
-    for end, ring in ((0, rings[0]), (1, rings[-1])):
-        if caps[end] and not same(ring):
-            c = len(verts)
-            verts.append(centroid(ring))
-            verts.extend(ring)
-            for k in range(n):
-                p, q = c + 1 + k, c + 1 + (k + 1) % n
-                tris.append((c, q, p) if end == 0 else (c, p, q))
-    add(verts, tris, mat)
-
-
-def ring_y(y, r, rx=1.0, cx=0.0, cz=AXIS_Z, n=SEG):
-    """Anneau perpendiculaire à l'axe du canon (axe Y)."""
-    return [(cx + r * rx * math.cos(2 * math.pi * k / n), y, cz + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
-
-
-def revolve(profile, mat, smooth=False, rx=1.0):
-    """Pièce ronde autour de l'axe du canon ; profile = [(y, rayon), ...] de l'arrière vers l'avant."""
-    loft([ring_y(y, r, rx) for y, r in profile], mat, smooth)
-
-
-def ellipsoid(center, ry, r, mat, rx=1.0, rings=12):
-    cx, cy, cz = center
-    prof = []
-    for i in range(rings + 1):
-        a = math.pi * i / rings
-        prof.append((cy - ry * math.cos(a), r * math.sin(a)))
-    loft([ring_y(y, rr, rx, cx, cz) for y, rr in prof], mat, smooth=True)
-
-
-def slab(poly, half, mat, x=0.0):
-    """Plaque plate (aileron, détente) : polygone dans le plan (y, z), épaisseur 2*half selon X."""
-    n = len(poly)
-    front = [(x + half, y, z) for y, z in poly]
-    back = [(x - half, y, z) for y, z in poly]
-    verts, tris = [], []
-    for pts, rev in ((front, False), (back, True)):
-        c = len(verts)
-        verts.append(centroid(pts))
-        verts.extend(pts)
-        for k in range(n):
-            p, q = c + 1 + k, c + 1 + (k + 1) % n
-            tris.append((c, q, p) if rev else (c, p, q))
-    for k in range(n):  # tranche : 4 sommets par côté pour garder l'arête vive
-        f0, f1, b0, b1 = front[k], front[(k + 1) % n], back[k], back[(k + 1) % n]
-        s = len(verts)
-        verts += [f0, f1, b0, b1]
-        tris += [(s + 1, s, s + 2), (s + 1, s + 2, s + 3)]
-    add(verts, tris, mat)
-
-
-def grip_ring(z, yc, hy, hx, n=SEG, p=3.0):
-    """Section horizontale de la crosse : rectangle aux coins arrondis (superellipse)."""
+def grip_ring(z, yc, hy, hx, n=12, p=3.0):
     pts = []
     for k in range(n):
         a = 2 * math.pi * (k + 0.5) / n
@@ -159,202 +42,271 @@ def grip_ring(z, yc, hy, hx, n=SEG, p=3.0):
     return pts
 
 
-def build():
-    # crosse rouge, inclinée vers l'arrière comme celle du M9 ; le haut est caché dans le corps
-    def grip_at(z, grow=0.0):
-        t = (z + 0.020) / 0.076
-        return grip_ring(z, 0.027 + (0.0145 - 0.027) * t, 0.0165 + 0.001 * t + grow, 0.0080 + 0.0012 * t + grow)
-    loft([grip_at(z) for z in (-0.020, 0.010, 0.050)], "red", smooth=True)
-    for z in (0.014, 0.027, 0.040):  # trois bagues de prise en main
-        loft([grip_at(z - 0.0022, 0.0004), grip_at(z - 0.0016, 0.0009), grip_at(z + 0.0016, 0.0009), grip_at(z + 0.0022, 0.0004)], "darkred", smooth=False)
-    loft([grip_at(0.048, 0.0006), grip_at(0.050, 0.0012), grip_at(0.058, 0.0012), grip_at(0.060, 0.0)], "chrome", smooth=False)  # talon
+def grip_at(z, grow=0.0):
+    t = (z + 0.020) / 0.076
+    return grip_ring(z, 0.027 + (0.0145 - 0.027) * t, 0.0165 + 0.001 * t + grow, 0.0080 + 0.0012 * t + grow)
 
-    # dôme arrière chromé + deux voyants verts
-    ellipsoid((0.0, 0.010, AXIS_Z), 0.024, 0.019, "chrome", rx=0.78)
+
+def geometry():
+    m = K.Model()
+    ax = (0.0, AXIS_Z)
+    # crosse (le haut est caché dans le corps, le bas dans le talon)
+    m.loft([grip_at(z) for z in (-0.020, 0.010, 0.050)], "peint", "crosse", smooth=True, keep_caps=(True, False))
+    m.charts[-1].dens = 1.0
+    m.loft([grip_at(0.048, 0.0006), grip_at(0.050, 0.0012), grip_at(0.058, 0.0012), grip_at(0.060, 0.0)], "metal", "talon",
+           smooth=False, keep_caps=(False, True))
+    # dôme arrière et deux voyants
+    m.ellipsoid((0.0, 0.010, AXIS_Z), 0.024, 0.019, "metal", "dome", rings=8, n=N, rx=0.78)
     for side in (-1, 1):
-        ellipsoid((side * 0.0136, 0.010, AXIS_Z), 0.0042, 0.0042, "glow", rings=8)
-
-    # aileron supérieur, incliné vers l'arrière
-    slab([(-0.004, -0.036), (0.026, -0.036), (0.005, -0.056), (-0.013, -0.061)], 0.0016, "red")
-
-    # collier rouge, canon chromé, bagues sombres
-    revolve([(0.029, 0.0125), (0.031, 0.0180), (0.039, 0.0180), (0.041, 0.0125)], "red")
-    revolve([(0.040, 0.0095), (0.100, 0.0095), (0.106, 0.0070)], "chrome")
-    for y in (0.058, 0.078):
-        revolve([(y - 0.0022, 0.0098), (y - 0.0016, 0.0113), (y + 0.0016, 0.0113), (y + 0.0022, 0.0098)], "gunmetal")
-
+        m.ellipsoid((side * 0.0136, 0.010, AXIS_Z), 0.0042, 0.0042, "verre", "voyant", rings=4, n=8)
+    # aileron supérieur
+    m.slab([(-0.004, -0.036), (0.026, -0.036), (0.005, -0.056), (-0.013, -0.061)], 0.0016, "peint", "aileron")
+    # collier, canon
+    m.revolve([(0.029, 0.0125), (0.031, 0.0180), (0.039, 0.0180), (0.041, 0.0125)], "peint", "collier", axis=ax, n=N,
+              cap_dens=0.6)
+    m.revolve([(0.040, 0.0095), (0.100, 0.0095), (0.106, 0.0070)], "metal", "canon", axis=ax, n=N, keep_caps=(False, False))
     # aileron inférieur et détente
-    slab([(0.064, -0.019), (0.098, -0.019), (0.087, -0.008), (0.068, -0.001)], 0.0015, "red")
-    slab([(0.049, -0.016), (0.0555, -0.016), (0.0525, 0.002), (0.047, 0.003)], 0.0022, "gunmetal")
-
-    # émetteur : trois disques rouges de plus en plus petits sur une tige chromée
-    revolve([(0.104, 0.0064), (0.133, 0.0064)], "chrome")
-    for y0, y1, r in ((0.106, 0.1125, 0.021), (0.1160, 0.1215, 0.0158), (0.1250, 0.1300, 0.0110)):
-        revolve([(y0, 0.006), (y0 + 0.0008, r), (y1 - 0.0008, r), (y1, 0.006)], "red")
-    revolve([(0.132, 0.0066), (0.139, 0.0042)], "chrome")
-    ellipsoid((0.0, MUZZLE_Y - 0.0054, AXIS_Z), 0.0054, 0.0054, "glow", rings=8)
-
-
-def normals():
-    acc = [[0.0, 0.0, 0.0] for _ in V]
-    for a, b, c in F:
-        n = cross(sub(V[b], V[a]), sub(V[c], V[a]))  # longueur = 2 x aire : pondération par l'aire
-        for i in (a, b, c):
-            for k in range(3):
-                acc[i][k] += n[k]
-    out = []
-    for n in acc:
-        l = math.sqrt(dot(n, n))
-        out.append(tuple(c / l for c in n) if l > 0 else (0.0, 0.0, -1.0))
-    return out
+    m.slab([(0.064, -0.019), (0.098, -0.019), (0.087, -0.008), (0.068, -0.001)], 0.0015, "peint", "aileron_bas")
+    m.slab([(0.049, -0.016), (0.0555, -0.016), (0.0525, 0.002), (0.047, 0.003)], 0.0022, "sombre", "detente")
+    # émetteur : tige, trois disques, pointe, boule
+    m.revolve([(0.104, 0.0064), (0.133, 0.0064)], "metal", "tige", axis=ax, n=10, keep_caps=(False, False), dens=0.8)
+    for i, (y0, y1, r) in enumerate(((0.106, 0.1125, 0.021), (0.1160, 0.1215, 0.0158), (0.1250, 0.1300, 0.0110))):
+        m.revolve([(y0, 0.006), (y0 + 0.0008, r), (y1 - 0.0008, r), (y1, 0.006)], "peint", "disque", axis=ax, n=N,
+                  keep_caps=(False, False))
+    m.revolve([(0.132, 0.0066), (0.139, 0.0042)], "metal", "pointe", axis=ax, n=10, keep_caps=(False, False), dens=0.8)
+    m.ellipsoid((0.0, MUZZLE_Y - 0.0054, AXIS_Z), 0.0054, 0.0054, "verre", "boule", rings=5, n=8)
+    return m
 
 
-def write_x(path, N, UV, name="RayGun"):
-    L = ["xof 0303txt 0032"]
-    L += TEMPLATES.strip("\n").split("\n")
-    L += ["", f"Material {name}_Material {{", " 1.000000;1.000000;1.000000;1.000000;;", " 9.999999;",
-          " 0.000000;0.000000;0.000000;;", " 0.000000;0.000000;0.000000;;", "", " TextureFilename {",
-          f'  "{name}.png";', " }", "}", "", f"Frame {name} {{", " ", "", " FrameTransformMatrix {",
-          "  1.000000,0.000000,0.000000,0.000000,0.000000,1.000000,0.000000,0.000000,0.000000,0.000000,1.000000,0.000000,0.000000,0.000000,0.000000,1.000000;;",
-          " }", "", f" Mesh {name} {{", f"  {len(V)};"]
-    def rows(items, fmt, indent):
-        return [indent + fmt(it) + (";;" if i == len(items) - 1 else ";,") for i, it in enumerate(items)]
-    f6 = lambda t: ";".join(f"{c:.6f}" for c in t)
-    tri = lambda t: "3;" + ",".join(str(i) for i in t)
-    L += rows(V, f6, "  ")
-    L += [f"  {len(F)};"] + rows(F, tri, "  ")
-    L += ["", "  MeshNormals {", f"   {len(N)};"] + rows(N, f6, "   ")
-    L += [f"   {len(F)};"] + rows(F, tri, "   ") + ["  }"]
-    L += ["", "  MeshMaterialList {", "   1;", f"   {len(F)};"]
-    L += ["   0" + (";" if i == len(F) - 1 else ",") for i in range(len(F))]
-    L += [f"   {{ {name}_Material }}", "  }"]
-    L += ["", "  MeshTextureCoords c1 {", f"   {len(UV)};"] + rows(UV, f6, "   ") + ["  }", " }", "}", ""]
-    with open(path, "w", newline="\n") as f:
-        f.write("\n".join(L))
-
-
-def write_png(path, img):
-    h, w = len(img), len(img[0])
-    raw = b"".join(b"\x00" + bytes(c for p in row for c in p) for row in img)
-    def chunk(t, d):
-        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
-    with open(path, "wb") as f:
-        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
-                + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
-
-
-# Définitions standard du format DirectX .x (identiques à celles des modèles du jeu).
-TEMPLATES = """
-template ColorRGBA {
- <35ff44e0-6c7c-11cf-8f52-0040333594a3>
- FLOAT red;
- FLOAT green;
- FLOAT blue;
- FLOAT alpha;
+# ---------------------------------------------------------------- peinture
+STYLES = {
+    "A": dict(nom="email passe",
+              peint=hexc("8a2a22"), peint_passe=(134, 68, 58), bague=(84, 32, 28), sous=(74, 72, 68), rouille=(96, 62, 44),
+              metal=(104, 104, 100), terni=(84, 80, 74), arete=(150, 149, 144), sombre=(56, 57, 59),
+              verre=(64, 84, 74), verre_hi=(108, 124, 114), crasse=(46, 39, 33), eclats=0.10, plaques=260),
+    "B": dict(nom="tole ecaillee",
+              peint=(124, 52, 36), peint_passe=(136, 74, 54), bague=(90, 42, 34), sous=(86, 82, 76), rouille=(102, 62, 38),
+              metal=(106, 104, 98), terni=(86, 78, 67), arete=(136, 132, 124), sombre=(64, 56, 50),
+              verre=(92, 94, 72), verre_hi=(126, 126, 104), crasse=(50, 40, 31), eclats=0.62, plaques=150),
+    "C": dict(nom="bakelite",
+              peint=(50, 23, 22), peint_passe=(98, 52, 42), bague=(40, 36, 34), sous=(40, 36, 34), rouille=(88, 64, 48),
+              metal=(128, 129, 124), terni=(110, 111, 106), arete=(156, 156, 151), sombre=(44, 40, 37),
+              verre=(100, 82, 58), verre_hi=(138, 122, 96), crasse=(48, 41, 36), eclats=0.0, plaques=260),
 }
 
-template ColorRGB {
- <d3e16e81-7835-11cf-8f52-0040333594a3>
- FLOAT red;
- FLOAT green;
- FLOAT blue;
-}
 
-template Material {
- <3d82ab4d-62da-11cf-ab39-0020af71e433>
- ColorRGBA faceColor;
- FLOAT power;
- ColorRGB specularColor;
- ColorRGB emissiveColor;
- [...]
-}
+def material_of(T, st):
+    """Matière d'un texel : celle de la pièce, sauf les bagues peintes de la crosse et du canon."""
+    mat = T.mat
+    if T.part == "crosse" and any(abs(T.p[2] - z) < 0.0022 for z in GRIP_BANDS):
+        return "bague"
+    if T.part == "canon" and any(abs(T.p[1] - y) < 0.0022 for y in BARREL_BANDS):
+        return "sombre"
+    if st == "C" and T.part == "disque":
+        return "metal"
+    return mat
 
-template TextureFilename {
- <a42790e1-7810-11cf-8f52-0040333594a3>
- STRING filename;
-}
 
-template Frame {
- <3d82ab46-62da-11cf-ab39-0020af71e433>
- [...]
-}
+def band_edge(T):
+    """Distance au bord d'une bague peinte (pour l'ombre du relief disparu)."""
+    if T.part == "crosse":
+        return min(abs(abs(T.p[2] - z) - 0.0022) for z in GRIP_BANDS)
+    if T.part == "canon":
+        return min(abs(abs(T.p[1] - y) - 0.0022) for y in BARREL_BANDS)
+    return 1.0
 
-template Matrix4x4 {
- <f6f23f45-7686-11cf-8f52-0040333594a3>
- array FLOAT matrix[16];
-}
 
-template FrameTransformMatrix {
- <f6f23f41-7686-11cf-8f52-0040333594a3>
- Matrix4x4 frameMatrix;
-}
+def scratch(T, seed, count=5, length=0.006):
+    """Rayures fines : quelques segments au hasard dans la carte (coordonnées locales s, t)."""
+    best = 1.0
+    for i in range(count):
+        s0 = hsh(T.chart, i, seed, 1) * 0.06; t0 = hsh(T.chart, i, seed, 2) * 0.06
+        a = hsh(T.chart, i, seed, 3) * math.pi
+        L = length * (0.4 + hsh(T.chart, i, seed, 4))
+        ds, dt = math.cos(a) * L, math.sin(a) * L
+        s, t = T.s % 0.06, T.t % 0.06
+        u = max(0.0, min(1.0, ((s - s0) * ds + (t - t0) * dt) / (L * L)))
+        best = min(best, math.hypot(s - s0 - u * ds, t - t0 - u * dt))
+    return best
 
-template Vector {
- <3d82ab5e-62da-11cf-ab39-0020af71e433>
- FLOAT x;
- FLOAT y;
- FLOAT z;
-}
 
-template MeshFace {
- <3d82ab5f-62da-11cf-ab39-0020af71e433>
- DWORD nFaceVertexIndices;
- array DWORD faceVertexIndices[nFaceVertexIndices];
-}
+def sheen(n, k):
+    """Reflet peint d'un métal : bande claire à 45° entre le dessus et chaque flanc, bande sombre en dessous ; donne
+    les traînées d'un cylindre de métal, que l'arme soit tenue ou couchée sur un flanc."""
+    hi = max(smoothstep(0.80, 0.97, (abs(n[0]) - n[2]) * 0.7071), smoothstep(0.85, 0.98, -n[2]) * 0.6)
+    lo = smoothstep(0.75, 0.95, (abs(n[0]) + n[2]) * 0.7071)
+    return 1.0 + k * hi - 0.7 * k * lo
 
-template Mesh {
- <3d82ab44-62da-11cf-ab39-0020af71e433>
- DWORD nVertices;
- array Vector vertices[nVertices];
- DWORD nFaces;
- array MeshFace faces[nFaces];
- [...]
-}
 
-template MeshNormals {
- <f6f23f43-7686-11cf-8f52-0040333594a3>
- DWORD nNormals;
- array Vector normals[nNormals];
- DWORD nFaceNormals;
- array MeshFace faceNormals[nFaceNormals];
-}
+def paint_texel(T, st):
+    S = STYLES[st]
+    p, n = T.p, T.n
+    mat = material_of(T, st)
+    tx = T.texm                                     # taille d'un texel (m)
+    up = -n[2]                                      # dessus quand l'arme est tenue
+    expo = (1 - T.ao) * (0.55 + 0.45 * max(0.0, up))
+    big = fbm3(p[0] * 110, p[1] * 110, p[2] * 110, 11)       # taches de 1 cm
+    mid = fbm3(p[0] * 330, p[1] * 330, p[2] * 330, 23)       # taches de 3 mm
+    edge = smoothstep(1.1 * tx, 0.15 * tx, T.edge)           # 1 sur l'arête vive (un texel)
+    g = (T.rnd - 0.5) * 9                                    # grain ±4,5
+    if mat == "peint":
+        if st == "C":                               # bakélite marbrée, satinée, arêtes polies par la main
+            w = fbm3(p[0] * 80 + 4 * big, p[1] * 80 + 4 * mid, p[2] * 80, 5)
+            c = mix(S["peint"], (80, 37, 32), smoothstep(0.36, 0.58, w))
+            c = mix(c, S["peint_passe"], 0.6 * smoothstep(0.62, 0.78, w))
+            c = scale(c, 0.94 + 0.12 * mid)
+            c = mix(c, (112, 74, 58), 0.40 * edge * (0.5 + mid))
+            c = scale(c, sheen(n, 0.28))                             # reflet satiné peint (bakélite polie)
+            if scratch(T, 3, 4) < 0.45 * tx:
+                c = mix(c, (110, 76, 60), 0.45)
+        else:
+            c = mix(S["peint"], S["peint_passe"], smoothstep(0.15, 0.85, expo) * (0.7 + 0.45 * big))
+            c = scale(c, 0.93 + 0.14 * mid)
+            # éclats : la peinture part sur les arêtes et, pour la tôle, par plaques
+            thr = 1.0 - S["eclats"] - 0.30 * edge - (0.08 * max(0.0, n[2]) if st == "B" else 0.0)
+            f = S["plaques"]
+            v = fbm3(p[0] * f, p[1] * f, p[2] * f, 41) * 0.8 + 0.2 * T.rnd
+            if v > thr:
+                if st == "B":
+                    r = fbm3(p[0] * 520, p[1] * 520, p[2] * 520, 7)
+                    c = mix(S["rouille"], (70, 46, 33), smoothstep(0.35, 0.7, r))
+                    if r > 0.72:
+                        c = mix(c, S["sous"], 0.5)            # tôle nue
+                    c = scale(c, 0.92 + 0.16 * mid)
+                else:
+                    c = mix(S["sous"], S["rouille"], smoothstep(0.55, 0.8, mid))
+            elif v > thr - 0.045:
+                c = scale(c, 0.80)                  # bord sombre de l'éclat
+            if st == "B":                           # coulures de rouille vers le bas
+                streak = fbm3(p[0] * 420, p[1] * 420, p[2] * 55, 77)
+                c = mix(c, (100, 64, 42), 0.30 * smoothstep(0.58, 0.74, streak))
+            if scratch(T, 5, 5) < 0.4 * tx:
+                c = mix(c, S["sous"], 0.40)
+    elif mat == "bague":
+        c = scale(S["bague"], 0.9 + 0.2 * mid)
+        c = mix(c, scale(S["bague"], 1.30), 0.35 * expo)
+    elif mat == "metal":
+        if st == "C":                               # aluminium brossé (stries de tour, le long du profil)
+            line = hsh(int(T.t / (0.8 * tx)), T.chart, 9) - 0.5
+            c = scale(S["metal"], 1 + 0.08 * line)
+            c = mix(c, S["terni"], 0.6 * smoothstep(0.45, 0.75, big))
+            c = mix(c, (158, 158, 152), 0.45 * smoothstep(0.72, 0.86, mid))   # oxydation farineuse
+        else:
+            c = mix(S["metal"], S["terni"], smoothstep(0.35, 0.75, big) * 0.6)
+            c = scale(c, 0.95 + 0.10 * mid)
+            if T.rnd < 0.025:
+                c = scale(c, 0.80)                   # piqûres
+            if st == "B":
+                r = fbm3(p[0] * 300, p[1] * 300, p[2] * 300, 13) + 0.22 * edge + 0.12 * max(0.0, n[2])
+                if r > 0.58:
+                    c = mix(c, mix(S["rouille"], (72, 48, 34), mid), smoothstep(0.58, 0.76, r))
+        c = scale(c, sheen(n, {"A": 0.34, "B": 0.22, "C": 0.20}[st]))      # reflets peints en bandes (métal)
+        c = mix(c, S["arete"], 0.55 * edge)          # arête frottée
+        if scratch(T, 8, 6) < 0.4 * tx:
+            c = mix(c, S["arete"], 0.45)
+    elif mat == "sombre":
+        c = scale(S["sombre"], 0.9 + 0.2 * mid)
+        c = mix(c, (104, 102, 98) if st != "B" else (100, 68, 46), 0.55 * edge)
+        if st == "B" and big > 0.6:
+            c = mix(c, S["rouille"], 0.45)
+    else:                                            # verre terne (aucune lueur : rien n'est allumé)
+        c = mix(scale(S["verre"], 0.70), S["verre"], smoothstep(-0.2, 0.7, up))
+        hl = max(0.0, -n[0] * 0.3 - n[2] * 0.8 + n[1] * 0.2)       # reflet terne en haut
+        c = mix(c, S["verre_hi"], 0.7 * smoothstep(0.55, 0.85, hl))
+        c = mix(c, (104, 98, 86), 0.25 * mid)                       # poussière
+    # ombre du relief des bagues peintes
+    be = band_edge(T)
+    if be < 1.0:
+        c = scale(c, 0.70 + 0.30 * smoothstep(0.0, 1.1 * tx, be))
+    # crasse dans les creux (occlusion ambiante), lumière peinte douce
+    c = mix(c, S["crasse"], 0.8 * smoothstep(0.08, 0.55, T.ao) + 0.45 * smoothstep(0.15, 0.6, T.cav))
+    c = scale(c, 1.0 + 0.04 * up - 0.06 * max(0.0, n[2]))
+    c = (c[0] + g, c[1] + g, c[2] + g * 0.9)
+    # pas de blanc, pas d'aplat noir
+    L = lum(c)
+    if L > 188:
+        c = scale(c, 188 / L)
+    if L < 26:
+        c = mix(c, S["crasse"], 0.5)
+    return c
 
-template MeshMaterialList {
- <f6f23f42-7686-11cf-8f52-0040333594a3>
- DWORD nMaterials;
- DWORD nFaceIndexes;
- array DWORD faceIndexes[nFaceIndexes];
- [Material <3d82ab4d-62da-11cf-ab39-0020af71e433>]
-}
 
-template Coords2d {
- <f6f23f44-7686-11cf-8f52-0040333594a3>
- FLOAT u;
- FLOAT v;
-}
+def texture(m, V, N, UV, F, FC, st, vox=None):
+    vox = vox or K.Voxels(V, F, h=0.0009)
+    tx = K.texels(m, V, N, UV, F, FC, vox)
+    img = [(0, 0, 0)] * (TEX * TEX)
+    painted = bytearray(TEX * TEX)
+    for T in tx:
+        k = T.y * TEX + T.x
+        img[k] = paint_texel(T, st); painted[k] = 1
+    K.dilate_fill(img, TEX, TEX, painted)
+    return [[tuple(int(max(0, min(255, round(v)))) for v in img[y * TEX + x]) + (255,) for x in range(TEX)]
+            for y in range(TEX)], vox, tx
 
-template MeshTextureCoords {
- <f6f23f40-7686-11cf-8f52-0040333594a3>
- DWORD nTextureCoords;
- array Coords2d textureCoords[nTextureCoords];
-}
-"""
+
+MAT_ID = {"peint": 1, "bague": 2, "metal": 3, "sombre": 4, "verre": 5}
+
+
+def id_atlas(tx, st):
+    """Atlas des matières (rouge = numéro de matière) : sert à dessiner l'icône pixel art."""
+    img = [(0, 0, 0)] * (TEX * TEX); painted = bytearray(TEX * TEX)
+    for T in tx:
+        k = T.y * TEX + T.x
+        img[k] = (MAT_ID[material_of(T, st)], 0, 0); painted[k] = 1
+    K.dilate_fill(img, TEX, TEX, painted, maxd=4, fill=(0, 0, 0))
+    return [[img[y * TEX + x] + (255,) for x in range(TEX)] for y in range(TEX)]
+
+
+def texture_texels(m, V, N, UV, F, FC):
+    """Texels de l'atlas (sans occlusion : seule la matière sert, pour l'icône)."""
+    return K.texels(m, V, N, UV, F, FC, None)
+
+
+def build(st="A", vox=None):
+    m = geometry()
+    m.pack(TEX, TEX, dmax=330.0, pad=2)
+    V, N_, UV, F, FC = m.flatten()
+    img, vox, tx = texture(m, V, N_, UV, F, FC, st, vox)
+    return m, (V, N_, UV, F, FC), img, vox, tx
+
+
+def write_variant(st, folder, vox=None):
+    """Écrit RayGun.x et RayGun.png du style st dans folder ; renvoie les chemins (et la grille de voxels, réutilisable)."""
+    m, (V, N_, UV, F, FC), img, vox, tx = build(st, vox)
+    os.makedirs(folder, exist_ok=True)
+    x = os.path.join(folder, "RayGun.x") if len(st) == 1 and folder.endswith(st) else os.path.join(folder, "RayGun_%s.x" % st)
+    png = x[:-2] + ".png"
+    K.write_x(x, V, N_, UV, F, "RayGun", os.path.splitext(os.path.basename(png))[0])
+    K.write_png(png, img)
+    idp = os.path.join(folder, "_ids" + ("" if png.endswith("RayGun.png") else "_" + st) + ".png")
+    K.write_png(idp, id_atlas(tx, st))
+    return {"ids": idp, "x": x, "png": png, "rendu_x": x, "vox": vox, "triangles": len(F), "sommets": len(V), "densite": m.density}
 
 
 def main():
-    v42 = sys.argv[1]
-    build()
-    N = normals()
-    # u = centre de la colonne de la matière ; v = orientation (normale vers le haut, z < 0, = haut)
-    UV = [((COLUMN[m] + 0.5) / len(MATERIALS), 0.03 + 0.94 * (n[2] + 1) / 2) for m, n in zip(MAT, N)]
-    mdir = os.path.join(v42, "media", "models_X", "RetroRayGun")
-    tdir = os.path.join(v42, "media", "textures", "RetroRayGun")
-    os.makedirs(mdir, exist_ok=True)
-    os.makedirs(tdir, exist_ok=True)
-    write_x(os.path.join(mdir, "RayGun.x"), N, UV)
-    write_png(os.path.join(tdir, "RayGun.png"), texture())
-    ys = [p[1] for p in V]; zs = [p[2] for p in V]; xs = [p[0] for p in V]
-    print(f"ok : {len(V)} sommets, {len(F)} triangles ; x {min(xs):+.4f}..{max(xs):+.4f}  y {min(ys):+.4f}..{max(ys):+.4f}  z {min(zs):+.4f}..{max(zs):+.4f}")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    opts = dict((a[2:].split("=", 1) + [""])[:2] for a in sys.argv[1:] if a.startswith("--"))
+    st = opts.get("style", "A").upper()
+    m, (V, N_, UV, F, FC), img, _, _ = build(st)
+    if opts.get("sortie"):
+        mdir = tdir = opts["sortie"]
+    else:
+        mdir = os.path.join(args[0], "media", "models_X", "RetroRayGun")
+        tdir = os.path.join(args[0], "media", "textures", "RetroRayGun")
+    os.makedirs(mdir, exist_ok=True); os.makedirs(tdir, exist_ok=True)
+    K.write_x(os.path.join(mdir, "RayGun.x"), V, N_, UV, F, "RayGun", "RayGun")
+    K.write_png(os.path.join(tdir, "RayGun.png"), img)
+    if not opts.get("sortie") and "sans-icones" not in opts:
+        # icônes 32 x 32 assorties (pixel art), à côté des autres icônes du mod
+        import icone
+        idir = os.path.join(args[0], "media", "textures")
+        ids = id_atlas(texture_texels(m, V, N_, UV, F, FC), st)
+        K.write_png(os.path.join(idir, "Item_RRG_RayGun.png"),
+                    icone.gun_icon(os.path.join(mdir, "RayGun.x"), os.path.join(tdir, "RayGun.png"), ids))
+        K.write_png(os.path.join(idir, "Item_RRG_EnergyCell.png"), icone.cell_icon(st))
+    xs = [p[0] for p in V]; ys = [p[1] for p in V]; zs = [p[2] for p in V]
+    print(f"style {st} : {len(V)} sommets, {len(F)} triangles, {m.density:.0f} px/m ; x {min(xs):+.4f}..{max(xs):+.4f}"
+          f"  y {min(ys):+.4f}..{max(ys):+.4f}  z {min(zs):+.4f}..{max(zs):+.4f}")
 
 
 if __name__ == "__main__":
