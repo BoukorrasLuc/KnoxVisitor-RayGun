@@ -20,17 +20,6 @@ RetroRayGun = RetroRayGun or {}
 local RRG = RetroRayGun
 
 RRG.WEAPON = "RetroRayGun.RayGun"
--- Le pistolet d'origine (0.3.0, pièce à conviction K-7) : même rayon, mêmes règles que le pistolet.
-RRG.COURTESY = "RetroRayGun.CourtesyRayGun"
-RRG.RAY_WEAPONS = { [RRG.WEAPON] = true, [RRG.COURTESY] = true }
-
--- Vrai pour les deux pistolets à rayons (l'objet, ou son nom complet « Module.Type »).
-function RRG.isRayWeapon(item)
-    if item == nil then return false end
-    local fullType = item
-    if type(item) ~= "string" then fullType = item:getFullType() end
-    return RRG.RAY_WEAPONS[fullType] == true
-end
 
 -- Lignes de test dans ~/Zomboid/console.txt, seulement quand le jeu est lancé avec -debug.
 local function debugLog(msg)
@@ -127,7 +116,7 @@ local pendingCount = 0
 -- Appelé AVANT que le jeu applique les dégâts du coup.
 local function onWeaponHitCharacter(attacker, target, weapon, damage)
     if not instanceof(target, "IsoZombie") or target:isDead() then return end
-    local isRay = weapon ~= nil and RRG.isRayWeapon(weapon)
+    local isRay = weapon ~= nil and weapon:getFullType() == RRG.WEAPON
     if not isRay then
         -- Touché ensuite par une autre arme : ce ne sera pas un « kill » du rayon.
         if target:hasModData() then
@@ -265,8 +254,7 @@ Events.OnZombieDead.Add(onZombieDead)
 -- propres dégâts). Avec « Un tir tue un zombie », il ne change plus rien contre les zombies (un tir
 -- qui porte tue quels que soient les dégâts) ; il compte encore contre les joueurs.
 
--- Dégâts de base de chaque script, lus une seule fois (avant tout changement) : type → { min, max }.
-local baseDamage = {}
+local baseMin, baseMax
 
 local function damageMultiplier()
     local m = tonumber(RRG.sandbox("DamageMultiplier", 1.0)) or 1.0
@@ -275,18 +263,14 @@ local function damageMultiplier()
 end
 
 local function applyScriptDamage()
-    local m = damageMultiplier()
-    for fullType in pairs(RRG.RAY_WEAPONS) do
-        local item = ScriptManager.instance:getItem(fullType)
-        if item then
-            if not baseDamage[fullType] then
-                baseDamage[fullType] = { item:getMinDamage(), item:getMaxDamage() }
-            end
-            local base = baseDamage[fullType]
-            item:DoParam("MinDamage = " .. string.format("%.3f", base[1] * m))
-            item:DoParam("MaxDamage = " .. string.format("%.3f", base[2] * m))
-        end
+    local item = ScriptManager.instance:getItem(RRG.WEAPON)
+    if not item then return end
+    if not baseMin then
+        baseMin, baseMax = item:getMinDamage(), item:getMaxDamage()
     end
+    local m = damageMultiplier()
+    item:DoParam("MinDamage = " .. string.format("%.3f", baseMin * m))
+    item:DoParam("MaxDamage = " .. string.format("%.3f", baseMax * m))
 end
 
 -- Précision de base du pistolet : même valeur que HitChance dans RRG_Items.txt (vérifié par
@@ -295,16 +279,15 @@ end
 RRG.HIT_CHANCE = 90
 
 local function onEquipPrimary(character, item)
-    if not item or not RRG.isRayWeapon(item) then return end
+    if not item or item:getFullType() ~= RRG.WEAPON then return end
     if item:getHitChance() < RRG.HIT_CHANCE then
         item:setHitChance(RRG.HIT_CHANCE)
         debugLog("old ray gun: hit chance set to " .. RRG.HIT_CHANCE)
     end
-    local base = baseDamage[item:getFullType()]
-    if not base then return end
+    if not baseMin then return end
     local m = damageMultiplier()
-    item:setMinDamage(base[1] * m)
-    item:setMaxDamage(base[2] * m)
+    item:setMinDamage(baseMin * m)
+    item:setMaxDamage(baseMax * m)
 end
 
 Events.OnInitGlobalModData.Add(applyScriptDamage)

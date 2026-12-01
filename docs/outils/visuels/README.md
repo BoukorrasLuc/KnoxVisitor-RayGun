@@ -1,5 +1,12 @@
 # Outils des images de la 0.3.0
 
+> **Historique.** Depuis la 0.4.0, le pistolet de politesse, les papiers et le site du crash ne sont plus dans
+> Retro Ray Gun : ils sont passés dans le mod Knox Visitor (où le pistolet est devenu le Rayon du Visiteur). Ces
+> outils sont gardés pour l'histoire du dépôt. Les fichiers qu'ils refont, et ceux qu'ils lisent (`RRG_SiteServer.lua`
+> pour `plan_site.lua`, `CourtesyPistol.x` pour `rendu_deux_pistolets.py`), sont ceux du tag `v0.3.0`
+> (`git checkout v0.3.0` dans un autre dossier avant de les lancer). Les images `plan_site.png` et
+> `rendu_deux_pistolets.png` ne sont plus dans `docs/images/`.
+
 Scripts en Python standard (aucune bibliothèque à installer), à lancer avec `python3 -I -B`, depuis la racine du
 dépôt. Ils ont dessiné le pistolet de politesse (version « Goutte », V1 de la direction « Nacre et verre ») et les
 icônes des six papiers de l'histoire (style C « le fil vert »), choisis par le joueur sur une page de variantes.

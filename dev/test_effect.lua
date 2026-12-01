@@ -14,8 +14,9 @@
 --   - armes à feu : dégâts ×0,05 dans un bras ou une jambe, ×3 à la tête
 --     (CombatManager.applyRangeHitLocationDamage), puis encore réduits (jusqu'à ×0,2 environ).
 --
--- Usage (Lua 5.3 ou plus récent, pour string.pack ; par exemple « brew install lua ») :
---   lua dev/test_effect.lua mod/Contents/mods/RetroRayGun/42/media/lua/shared/RetroRayGun/RRG_Effect.lua
+-- Usage (Lua 5.3 ou plus récent, pour string.pack ; par exemple « brew install lua »), depuis la racine du dépôt :
+--   lua dev/test_effect.lua [mod/Contents/mods/RetroRayGun/42/media/lua/shared/RetroRayGun/RRG_Effect.lua]
+-- Sans argument, le banc lit ce fichier-là.
 
 next = nil -- absent du Lua du jeu
 
@@ -62,7 +63,8 @@ end
 local ray = { getFullType = function() return "RetroRayGun.RayGun" end }
 local axe = { getFullType = function() return "Base.Axe" end }
 
-dofile(arg[1])
+local EFFECT = arg[1] or "mod/Contents/mods/RetroRayGun/42/media/lua/shared/RetroRayGun/RRG_Effect.lua"
+dofile(EFFECT)
 
 -- Effets visuels (lua/client/RetroRayGun/RRG_ClientFX.lua) : on note seulement l'appel.
 RetroRayGun.onSkeletonized = function(z, disintegrated) z.fx = disintegrated end
@@ -254,7 +256,7 @@ assert(r.killed == nil, "zombie contrôlé ailleurs")
 ok("zombie contrôlé ailleurs : pas de Kill ici")
 
 -- La précision de base du script (RRG_Items.txt) est celle que le mod donne aux anciens pistolets.
-local items = arg[1]:gsub("lua/shared/RetroRayGun/RRG_Effect%.lua$", "scripts/RetroRayGun/RRG_Items.txt")
+local items = EFFECT:gsub("lua/shared/RetroRayGun/RRG_Effect%.lua$", "scripts/RetroRayGun/RRG_Items.txt")
 local fh2 = assert(io.open(items), items)
 local txt = fh2:read("a"); fh2:close()
 local block = assert(txt:match("item RayGun%s*{(.-)}"), "bloc RayGun")

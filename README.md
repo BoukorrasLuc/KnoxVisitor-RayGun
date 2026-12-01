@@ -4,9 +4,9 @@
 
 Un pistolet à rayons des années 50, à trouver ou à fabriquer. **Un tir qui porte tue le zombie**, même dans un bras ou une jambe (option de partie, activée par défaut), et le zombie tué par le rayon tombe en squelette ; certains se désintègrent. Il se recharge avec des cellules d'énergie, fabriquées avec la charge d'une pile ou d'une batterie de voiture.
 
-Depuis la 0.3.0, chaque monde cache aussi **le site d'un crash** : une petite soucoupe abattue par l'armée dans la nuit du 7 au 8 juillet 1993, sous une bâche, derrière un cordon abandonné et gardée par des zombies en tenue. Dans une caisse « pièce à conviction K-7 » attend l'arme d'origine, le **pistolet de politesse**, qui se recharge tout seul. Six papiers à lire racontent l'histoire, et l'un d'eux marque le site sur votre carte.
+Il va avec le mod **Knox Visitor**, facultatif : dans l'histoire, ce pistolet rouge est la copie humaine du Rayon du Visiteur, l'original trouvé sur le site du crash de Knox Visitor (voir [La série Knox Visitor](#la-série-knox-visitor)).
 
-Version **0.3.0** · jeu 42.22 et plus (testé en 42.22.2 jusqu'à la 0.2.8 ; la 0.3.0 n'a pas encore été testée en jeu ⏳) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
+Version **0.4.0** · jeu 42.22 et plus (testé en 42.22.2 ; le code du pistolet de la 0.4.0 est celui de la 0.2.8, la 0.4.0 n'a pas encore été chargée en jeu ⏳) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
 Identifiants : Mod ID `RetroRayGun` · Workshop ID : pas encore publié.
 L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -18,23 +18,10 @@ L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md)
 | <img src="docs/images/icone_cellule.png" width="64" alt="Icône de la cellule d'énergie"> | **Cellule d'énergie** (`RetroRayGun.EnergyCell`) | La munition. |
 | <img src="docs/images/icone_boite.png" width="64" alt="Icône de la boîte de cellules"> | **Boîte de cellules d'énergie** (`RetroRayGun.EnergyCellBox`) | 16 cellules. Double-clic pour l'ouvrir. |
 | <img src="docs/images/icone_revue.png" width="64" alt="Icône de la revue"> | **Récits palpitants du pistolet à rayons, vol. 1** (`RetroRayGun.RayGunMagazine`) | Revue pulp : la lire apprend à assembler le pistolet. |
-| <img src="docs/images/icone_pistolet_politesse.png" width="64" alt="Icône du pistolet de politesse"> | **Pistolet de politesse** (`RetroRayGun.CourtesyRayGun`) | Nouveau en 0.3.0. Le pistolet d'origine, trouvé seulement sur le site du crash. Même rayon, mais 6 charges qui reviennent seules et il ne s'use pas. Un par compte en multijoueur, un par monde en solo. |
-| | **Charge de politesse** (`RetroRayGun.CourtesyCharge`) | La « munition » interne du pistolet de politesse. On ne la voit jamais comme objet. |
 
-**Les papiers de l'histoire** (0.3.0). Clic droit, « Inspecter » : le jeu les ouvre dans sa fenêtre des imprimés.
+![Rendu 3D du pistolet à rayons, vu de côté, de dessus et de trois quarts](docs/images/rendu_pistolet.png)
 
-| | Papier | Ce que c'est |
-|---|---|---|
-| <img src="docs/images/icone_programme_tele.png" width="64" alt="Icône du programme télé"> | **Programme télé du 14 mars 1954** (`RetroRayGun.TVListing1954`) | Une page de journal jaunie : l'émission qui montrait comment construire le pistolet. |
-| <img src="docs/images/icone_recu_preteur.png" width="64" alt="Icône du reçu de prêteur sur gages"> | **Reçu de prêteur sur gages (1984)** (`RetroRayGun.PawnTicket1984`) | Un « jouet de l'armée » mis en gage et jamais réclamé. |
-| <img src="docs/images/icone_note_armee.png" width="64" alt="Icône de la note de l'armée"> | **Note de l'armée du 8 juillet 1993** (`RetroRayGun.ArmyMemoXM58`) | Une note tapée à la machine, diffusion restreinte. |
-| <img src="docs/images/icone_rapport_secteur7.png" width="64" alt="Icône du rapport du secteur 7"> | **Rapport de l'armée : secteur 7** (`RetroRayGun.Sector7Report`) | Le rapport du cordon. **Le lire marque le site du crash sur votre carte.** |
-| <img src="docs/images/icone_carnet_bord.png" width="64" alt="Icône du carnet de bord miniature"> | **Carnet de bord miniature** (`RetroRayGun.MiniLogbook`) | La nuit du crash, heure par heure, écrite par un des visiteurs. |
-| <img src="docs/images/icone_badge_junior.png" width="64" alt="Icône du badge Bonjour je m'appelle"> | **Badge « Bonjour, je m'appelle »** (`RetroRayGun.NameTagJunior`) | Un badge trop petit pour un adulte. |
-
-![Rendu 3D du pistolet à rayons rouge et chromé à côté du pistolet de politesse nacré, de trois quarts, à la même échelle](docs/images/rendu_deux_pistolets.png)
-
-*À gauche, le pistolet à rayons (la copie, montée d'après la revue) ; à droite, le pistolet de politesse (l'original), à la même échelle. Rendu par `docs/outils/visuels/rendu_deux_pistolets.py`.*
+*Le pistolet à rayons, rendu par `preview_model.py`.*
 
 ![Photo d'écran : le personnage braque le pistolet à rayons sur un groupe de zombies](docs/images/jeu_pistolet_en_main.jpg)
 
@@ -42,21 +29,34 @@ L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md)
 
 <details><summary>Plus d'images</summary>
 
-![Rendu 3D du pistolet à rayons, vu de côté, de dessus et de trois quarts](docs/images/rendu_pistolet.png)
-
-*Le pistolet à rayons, rendu par `preview_model.py`.*
-
-![Rendu 3D du pistolet de politesse, vu de côté, de dessus et de trois quarts : une goutte nacrée, une fenêtre de verre verte, une crosse fine et un anneau de cuivre devant le canon](docs/images/rendu_pistolet_politesse.png)
-
-*Le pistolet de politesse, version « Goutte », rendu par `preview_model.py`.*
-
 <img src="docs/images/couverture_revue.png" width="192" alt="Couverture de la revue : THRILLING RAY GUN VOL.1, un pistolet à rayons devant une planète rouge">
 
 *La couverture de la revue, visible quand elle est posée au sol. En main, le jeu lui donne l'apparence d'une revue ordinaire.*
 
 </details>
 
-L'histoire du mod est originale, dans l'esprit des films de soucoupes volantes des années 1950 : une revue pulp de 1954, une émission pour enfants, une armée qui garde le secret, et de tout petits visiteurs très polis.
+## La série Knox Visitor
+
+Retro Ray Gun fait partie d'une série de **quatre mods liés par la même histoire**, autour du mod **Knox Visitor** ([fb1cc8d3/KnoxVisitor](https://github.com/fb1cc8d3/KnoxVisitor)) : les visiteurs sont arrivés avec trois objets, et les humains les ont copiés. **Ce mod est la copie humaine du Rayon du Visiteur** : le pistolet à rayons rouge, monté d'après une revue pulp de 1954 (son infobulle le dit : « Une copie, montée d'après une revue de 1954 »). L'original ne se trouve qu'au site du crash de Knox Visitor.
+
+| Original du Visiteur (Knox Visitor) | Copie humaine | Mod de la copie (dépôt) | Comment on obtient la copie |
+|---|---|---|---|
+| **Rayon du Visiteur** | un pistolet à rayons rouge et chromé des années 50 | **Retro Ray Gun**, ce mod ([fb1cc8d3/KnoxVisitor-RayGun](https://github.com/fb1cc8d3/KnoxVisitor-RayGun)) | à trouver ou à fabriquer ; marche avec des cellules d'énergie fabriquées avec une pile ou une batterie de voiture |
+| **Lame du Visiteur** | un sabre à lame d'énergie | **Ray Saber**, autrefois Plasma Saber ([fb1cc8d3/KnoxVisitor-RaySaber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)) | à trouver ou à fabriquer ; marche avec une cellule rechargée sur le chargeur de batterie du jeu |
+| **Cœur du Visiteur** | un générateur fait maison, rouge et chrome | **Ray Generator** ([fb1cc8d3/KnoxVisitor-RayGenerator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)) | à fabriquer (recette apprise dans une revue rare) ; marche avec des cellules à rayons |
+
+L'original et sa copie : l'original ne s'use pas, se recharge tout seul et ne se trouve qu'au site du crash ; la copie se trouve ou se fabrique, et demande des cellules.
+
+**Chaque mod marche seul** : Retro Ray Gun n'a besoin d'aucun des trois autres, et rien n'y manque sans eux. En installer plusieurs ajoute des liens :
+- **la caisse « pièce à conviction K-7 »** du site du crash de Knox Visitor donne un Rayon et une Lame du Visiteur **par compte** en multijoueur, directement dans l'inventaire (un de chaque par monde en solo), et **un seul Cœur par monde** ; elle donne aussi des cellules pour les autres mods de la série installés : 3 à 5 cellules d'énergie de Retro Ray Gun (`RetroRayGun.EnergyCell`), 1 à 2 cellules de Ray Saber (`PlasmaSaber.SaberCell` : le mod a changé de nom, pas ses objets), 1 à 2 cellules à rayons de Ray Generator (`RayGenerator.RayCell`) ;
+- **Ray Generator accepte les cellules d'énergie de Retro Ray Gun**, une cellule chacune (option `RayGunCells` de Ray Generator, activée par défaut) ; il refuse la cellule de Ray Saber, qui se recharge sur le chargeur de batterie du jeu, que ce générateur peut alimenter ;
+- **les papiers de l'histoire**, dans Knox Visitor, expliquent d'où viennent les copies : la revue de 1954 qui apprend à monter un pistolet à rayons, le jouet rouge « de l'armée » laissé chez un prêteur sur gages, les projecteurs XM-58 de l'armée, « copies de l'objet 57-E ».
+
+⏳ Ces liens sont écrits dans Knox Visitor 0.1.0 et Ray Generator 0.1.0, mais pas encore essayés en jeu.
+
+**Ce qui a déménagé.** Retro Ray Gun 0.3.0 contenait lui-même le crash de la soucoupe : le site (« Secteur 7 », devenu la « Zone Juliette »), le pistolet d'origine (le « pistolet de politesse », devenu le Rayon du Visiteur) et les six papiers de l'histoire. En 0.4.0, tout cela est passé dans Knox Visitor ; Retro Ray Gun garde le pistolet rouge, ses cellules, leur boîte, la revue, les recettes, le butin et l'effet du rayon.
+
+L'histoire est originale, dans l'esprit des films de soucoupes volantes des années 1950.
 
 ## Installer
 
@@ -89,7 +89,6 @@ Chances par meuble, calculées avec le code du jeu pour le préréglage Apocalyp
 | | Réserves des camps militaires | mêmes camps que le pistolet | ≈ 3 % |
 | | Magasins d'électronique : petites boîtes, comptoirs | 13 magasins : Louisville (4, dont W Market St), Riverside (3, dont Johannes Jr St), Brandenburg, Ekron, Fallas Lake (Main St), Muldraugh, West Point (5th St), et un hors ville vers Valley Station | ≈ 2,4 % (petite boîte), ≈ 0,8 % (comptoir) |
 | | Prêteurs sur gages : comptoir, étagères, bureau, réserve | Louisville (4), Rosewood (2), Brandenburg, Muldraugh | 0,25 à 1,2 % |
-| | Caisse « pièce à conviction K-7 » du site du crash | voir [Le site du crash](#le-site-du-crash--secteur-7-) | 3 à 5 cellules, toujours |
 | **Boîte de cellules d'énergie** | À côté d'un pistolet à rayons trouvé | camp militaire ou prêteur : 1 fois sur 4 ; comptoir de BD ou laboratoire : ≈ 27 % | — |
 | | Bureaux et autres meubles des laboratoires | les 13 laboratoires du pistolet | ≈ 0,8 % |
 | | Réserves des camps militaires | mêmes camps que le pistolet | ≈ 0,2 % |
@@ -97,9 +96,8 @@ Chances par meuble, calculées avec le code du jeu pour le préréglage Apocalyp
 | | Étagère de science-fiction des librairies : une par pièce de librairie, environ 1 étagère sur 11 | 20 librairies : Louisville (11, dont une au 7e étage de la tour du magasin de BD), Rosewood (2), Brandenburg, Fallas Lake, Muldraugh (Wilson St), Riverside, Valley Station, West Point (Main St), et une hors ville vers Valley Station | ≈ 4,7 % sur cette étagère |
 | | Bureaux et autres meubles des laboratoires | les 13 laboratoires du pistolet | ≈ 0,4 % |
 | | Présentoirs à magazines des supérettes, stations-service, épiceries ; cartons des maisons | partout | 0,02 à 0,7 % |
-| **Pistolet de politesse** | Seulement dans la caisse « pièce à conviction K-7 » du site du crash, un par joueur | voir [Le site du crash](#le-site-du-crash--secteur-7-) | — |
 
-Un pistolet trouvé dans un camp militaire ou chez le prêteur est vide. Au comptoir d'un magasin de BD ou dans un laboratoire, il est parfois chargé, avec une boîte ou 1 à 4 cellules à côté. L'option « Multiplicateur de butin du pistolet à rayons » multiplie les chances des listes de butin, pas celles de la boîte ou des cellules posées à côté d'un pistolet, qui sont fixées par le jeu. Elle ne touche ni le site du crash ni les papiers de l'histoire.
+Un pistolet trouvé dans un camp militaire ou chez le prêteur est vide. Au comptoir d'un magasin de BD ou dans un laboratoire, il est parfois chargé, avec une boîte ou 1 à 4 cellules à côté. L'option « Multiplicateur de butin du pistolet à rayons » multiplie les chances des listes de butin, pas celles de la boîte ou des cellules posées à côté d'un pistolet, qui sont fixées par le jeu.
 
 <details><summary>Plans de quartier (7 cartes)</summary>
 
@@ -171,8 +169,6 @@ Les recettes du pistolet et des cellules sont dans la catégorie « Électrique 
 
 Le pistolet assemblé garde l'état du pistolet utilisé. Une batterie de voiture peut se recharger, une pile non : la batterie est la source de cellules la plus durable (⏳ recharge non vérifiée pour ce mod).
 
-Le pistolet de politesse ne se fabrique pas : il n'a ni recette ni « Recherche d'artisanat ».
-
 **Où trouver les ingrédients**
 
 | Ingrédient | Endroits typiques |
@@ -192,100 +188,6 @@ Le pistolet de politesse ne se fabrique pas : il n'a ni recette ni « Recherche 
 
 Les recettes de cellules et de la boîte sont connues dès le départ.
 
-### Le site du crash (« Secteur 7 »)
-
-**Un seul site par monde.** Au début du monde, le jeu tire au hasard un endroit parmi les neuf de la carte ci-dessous ; il ne change plus jamais. Le site n'est construit que lorsqu'un joueur s'approche assez pour que le jeu charge cette partie de la carte (⏳ distance exacte non mesurée en jeu). Il n'est construit qu'une fois : rien ne se recrée si on prend ou casse tout. L'option de partie « Site du crash (secteur 7) » permet de s'en passer.
-
-**Comment le trouver**
-1. **Le rapport.** Trouvez un *Rapport de l'armée : secteur 7* (voir [Les papiers de l'histoire](#les-papiers-de-lhistoire)), clic droit, « Inspecter ». Quand la feuille s'ouvre, le site est marqué sur **votre carte du monde** (touche M) : un point d'exclamation vert et la note « Secteur 7 ». Le personnage affiche « Secteur 7 marqué sur la carte ». Relire le rapport ne pose pas de deuxième marque.
-2. **Sans carte du monde** (option du jeu « Carte en jeu » > « Autoriser l'accès à la carte du monde » décochée), le personnage dit à voix haute où est le site, par exemple : « Le rapport place le secteur 7 dans les bois, à un peu plus d'un kilomètre au sud-ouest de Muldraugh, tout près d'Inferno Road. »
-3. **Les autres papiers** : la note de l'armée, le carnet de bord et le badge parlent de la nuit du crash, et un conseil de l'écran de chargement des « météores » du 7 juillet, sans donner l'endroit.
-4. **Sans site** (option « Site du crash (secteur 7) » coupée avant la construction), le personnage dit : « Les coordonnées de ce rapport ne mènent nulle part. »
-5. **Sans rapport** : allez voir les neuf endroits possibles. Une route passe toujours à moins de 110 cases ; on finit à pied, en forêt ou au bord d'un champ.
-
-![Carte du comté : les neuf endroits possibles du site du crash, tous hors des villes, entre Riverside, Fallas Lake, West Point, Muldraugh, Rosewood, Echo Creek et March Ridge](docs/images/carte_sites.png)
-
-*Les neuf endroits possibles. Un seul est tiré par monde. Carte dessinée par `pz_map.py` à partir des fichiers de carte du jeu.*
-
-| # | Endroit (description donnée par le jeu sans carte) | Route la plus proche | x, y |
-|---|---|---|---|
-| 1 | dans les bois, à un peu plus d'un kilomètre au sud-ouest de Muldraugh, tout près d'Inferno Road | Inferno Road, ≈ 50 cases à l'est | 9904, 10672 |
-| 2 | en pleine forêt, à 1,5 km au sud de West Point, au sud de Riverside Road | Riverside Road, ≈ 95 cases au nord | 11440, 8416 |
-| 3 | à la lisière d'un champ, à 1,5 km au sud-est de Fallas Lake, près de Pony Trot Road | Pony Trot Road, ≈ 95 cases à l'est | 8656, 8992 |
-| 4 | dans les bois près d'un étang, à un kilomètre au nord-ouest de Fallas Lake, non loin de la KY-163 | KY-163, ≈ 90 cases à l'ouest | 6832, 7360 |
-| 5 | en pleine forêt, à 2 km à l'ouest de Rosewood, près de Deer Trail Road | Deer Trail Road, ≈ 100 cases à l'ouest | 6400, 11008 |
-| 6 | à la lisière d'un grand champ, à 1,5 km à l'ouest de Riverside, près de la KY-163 | KY-163, ≈ 90 cases à l'est (la route tourne et passe aussi au sud) | 4864, 5920 |
-| 7 | dans les bois, à un kilomètre au sud-ouest d'Echo Creek, près d'Echo Creek Road | Echo Creek Road, ≈ 90 cases au sud | 2944, 11776 |
-| 8 | en pleine forêt, à un peu plus d'un kilomètre au sud de March Ridge, au nord de la KY-79 | KY-79, ≈ 80 cases au sud | 10192, 14032 |
-| 9 | au milieu d'un champ, à un kilomètre au nord-ouest de Rosewood, près de Pigeon Road | chemin de terre au nord ; Pigeon Road ≈ 240 cases au sud | 7648, 10864 |
-
-<details><summary>Plans des neuf endroits (routes et noms de rues)</summary>
-
-![Neuf plans locaux : chaque endroit possible du site, entouré de rouge, avec les routes proches et leur nom](docs/images/plans_sites.png)
-
-*Un plan par endroit, 1 pixel par case, nord en haut. Les numéros sont ceux du tableau. Les coordonnées servent en mode debug (Téléporter) ou à un admin (`/teleportto x,y,0`).*
-
-</details>
-
-Les endroits ont été choisis à la main, puis vérifiés dans les fichiers de carte du jeu : en plein air, sur de l'herbe ou de la terre, sans eau, route ni construction, loin de tout bâtiment, à près d'un kilomètre ou plus de la ville la plus proche (détails dans [Comment ça marche](#le-site-du-crash-030)).
-
-**Ce qu'il y a dedans**
-
-![Plan du site vu de dessus : un cratère et un sillon brûlé venu du nord-ouest, l'épave sous des bâches au centre, un cordon de barbelés de 21 cases de côté avec une entrée au sud, trois tentes, trois caisses dont la caisse K-7, des projecteurs, un brancard et des fûts](docs/images/plan_site.png)
-
-*Le site vu de dessus, dessiné à partir du code du mod (`docs/outils/visuels/plan_site.lua` puis `plan_site.py`). Les zombies ne sont pas dessinés : leur place est tirée au hasard.*
-
-- **L'épave** : au centre, un cratère de cendres et des abris en bâche du jeu qui la recouvrent, entourés de sol brûlé. Un sillon brûlé arrive du nord-ouest, bordé d'arbres couchés (des bûches). Autour, des débris à ramasser : Plaque en métal, Petite plaque en métal, Ferraille, Pièces électroniques, Fil de fer, deux Bâches. Il n'y a pas encore de soucoupe en 3D : l'épave est représentée par les bâches.
-- **Le cordon de l'armée**, abandonné : des barbelés tout autour (avec des trous), une entrée au sud entre deux murets de sacs de sable, un barrage routier poussé sur le côté et des cônes, un nid de sacs de sable au sud-est, des fûts verts, trois projecteurs éteints (du décor).
-- **Trois tentes de l'armée**, vides, et un **brancard sous un drap** à côté de la tente médicale.
-- **Trois caisses de l'armée**, entre l'épave et la tente de commandement :
-  - la caisse **« Pièce à conviction K-7 »** (c'est son titre dans la fenêtre de butin) : 3 à 5 Cellules d'énergie, le *Carnet de bord miniature*, le *Badge « Bonjour, je m'appelle »*, et **un pistolet de politesse** pour chaque joueur qui arrive à 3 cases d'elle, au même étage, s'il n'en a jamais reçu et n'en porte pas déjà un : un par compte en multijoueur, un par monde en solo. Si la caisse a disparu, le pistolet est posé au sol à sa place. Si sa case est occupée (par une construction de joueur, par exemple), la caisse est posée sur une des 7 cases voisines prévues ; si aucune n'est libre, il n'y a pas de caisse K-7, donc pas de pistolet de politesse dans ce monde (le journal le signale) ;
-  - une caisse de matériel : Casque militaire, Masque à gaz, 2 Filtres de masque à gaz, 3 Bandages ;
-  - une caisse d'outils : Corde, 2 Fils barbelés, Duct tape, 2 Piles.
-- **Des zombies en tenue**, 18 par défaut (option « Zombies du site du crash », 0 à 60), placés au hasard autour du centre quand le site est construit : la tenue est tirée au hasard pour chacun : environ 60 % de soldats en camouflage vert, 25 % en combinaison de protection, 8 % de scientifiques et 7 % de médecins.
-
-Les caisses, les tentes et les abris en bâche sont marqués « déjà fouillés » : le jeu n'y ajoute aucun butin au hasard. Pour faire place nette, le mod n'enlève que la végétation sauvage (arbres, buissons, herbes hautes, rochers) : les constructions, cultures, plantes en pot, foin et haies d'un joueur restent, et rien n'est posé sur leur case.
-
-Le site n'est jamais posé deux fois, même après un arrêt brutal du jeu ou du serveur : chaque objet de la scène porte une marque, et le mod reconnaît une scène déjà là.
-
-### Les papiers de l'histoire
-
-Cinq papiers sont dans le butin, en plus de ceux de la caisse K-7. Chances par meuble calculées avec `loot_chance.py` (code du jeu 42.22.2, préréglage Apocalypse : réglage de rareté « Littérature diverse » à 0,6) et l'option « Objets de l'histoire dans le butin » à 1. Le nombre de meubles vient des fichiers de carte du jeu.
-
-| Papier | Où chercher | Villes et rues | Chance |
-|---|---|---|---|
-| **Rapport de l'armée : secteur 7** | Comptoirs des réserves militaires (au 2e étage) et des salles de contrôle : 36 cases de comptoir en tout | réserves : Knox Boundary Camp (2 bâtiments, Station Road), camp au sud-est de Louisville (Rose Dr), camp au nord de Valley Station, camp au nord-ouest de Brandenburg (KY-60) ; salles de contrôle : dépôt ferroviaire près de Knox Boundary Camp (Station Road), bâtiment isolé au sud-ouest de Riverside (Pigtail Road) | ≈ 3,5 % par comptoir |
-| | Casiers des tentes de l'armée : 214 casiers dans 40 tentes | Knox Boundary Camp (30 tentes), camp de Brandenburg (6), vers Ekron (3), vers Echo Creek (1) | ≈ 1,2 % par casier |
-| | Bureaux des commissariats et des inspecteurs | Louisville (4), Riverside (2), Rosewood (2), Brandenburg, Fallas Lake, Irvington, Muldraugh, West Point | ≈ 0,6 % par bureau |
-| **Note de l'armée du 8 juillet 1993** | Comptoirs des réserves militaires et des salles de contrôle | comme le rapport | ≈ 2,4 % par comptoir |
-| | Casiers militaires des réserves (là où dort le pistolet à rayons) | camps militaires de la carte du comté (points rouges) | ≈ 1,2 % par casier ; caisses et étagères : 0,03 à 0,05 % |
-| | Casiers des tentes de l'armée | comme le rapport | ≈ 0,7 % par casier |
-| **Programme télé du 14 mars 1954** | Comptoirs des cinémas | Louisville (Jackson St ; Ponderosa St, 8e étage), March Ridge (Folger St), près de Crossroads Mall au sud de Valley Station | ≈ 2,4 % (1er comptoir de la salle), ≈ 0,4 % (les suivants) |
-| | Comptoirs des snacks de cinéma | Louisville (2), March Ridge, Rosewood (ciné-parc), près de Crossroads Mall | ≈ 2,4 % par comptoir |
-| | Magasins de BD : vitrines, présentoirs à revues, réserve | Muldraugh (Perrine St), West Point (6th St), Louisville (Fresno St, 7e étage), au sud-ouest d'Irvington | vitrine ≈ 1,2 % ; présentoir ≈ 1 % (1er), 0,7 % (2e), 0,5 % (3e) ; réserve 0 à 0,7 % |
-| | Vieilles affaires : 1re vitrine des prêteurs sur gages ; greniers, placards, salons, couloirs, garages | prêteurs : Louisville (4), Rosewood (2), Brandenburg, Muldraugh ; maisons : partout | prêteur ≈ 0,6 % ; maisons 0,01 à 0,03 % |
-| **Reçu de prêteur sur gages (1984)** | Casier à armes du bureau du prêteur de Louisville (là où peut dormir le pistolet à rayons) | Louisville, Scholars Lane | ≈ 4,7 % |
-| | Étagères des prêteurs sur gages | Louisville (4), Rosewood (2), Brandenburg, Muldraugh | ≈ 0,2 % par étagère |
-| **Carnet de bord miniature** | Caisse K-7 du site du crash | le site | toujours 1 |
-| | Bureaux et autres meubles des laboratoires | les 13 laboratoires du pistolet | ≈ 0,08 % par meuble |
-| **Badge « Bonjour, je m'appelle »** | Caisse K-7 du site du crash, seulement | le site | toujours 1 |
-
-En moyenne, un monde contient au moins 4 rapports du secteur 7 (estimation : nombre de meubles relevés sur la carte × chance par meuble), surtout à Knox Boundary Camp. La salle de contrôle au sud-ouest de Rosewood n'a pas de comptoir : aucun papier n'y sort.
-
-**Option « Objets de l'histoire dans le butin »** (0 à 5, 1 par défaut) : elle multiplie la fréquence des cinq papiers du butin. À 2, le rapport monte à ≈ 7 % par comptoir, 2,4 % par casier de tente et 1,2 % par bureau ; à 5, à ≈ 17 %, 5,9 % et 3 %. À 0, aucun papier dans le butin. Elle ne change pas la caisse K-7. Comme tout butin, elle ne vaut que pour les meubles pas encore ouverts ni générés.
-
-<details><summary>Coordonnées des meubles du rapport et du programme télé</summary>
-
-| Lieu | Coordonnées (x, y, étage) |
-|---|---|
-| Réserves militaires avec comptoirs | 12527,4346,2 · 12527,4204,2 (Knox Boundary Camp) · 13617,4097,2 · 15649,3943,2 · 1514,5620,2 (Brandenburg) |
-| Salles de contrôle avec comptoirs | 12697,4386,0 · 12708,4386,0 (dépôt ferroviaire) · 4832,6277,0 (sud-ouest de Riverside) |
-| Cinémas avec comptoirs | 12330,1365,0 · 12762,1606,8 (Louisville) · 10164,12655,0 (March Ridge) · 13629,5854,0 (Crossroads Mall) |
-| Snacks de cinéma | 12469,1261,0 · 12760,1609,8 (Louisville) · 10172,12657,0 (March Ridge) · 8440,12182,0 (Rosewood) · 13634,5870,0 (Crossroads Mall) |
-| Bureau du prêteur sur gages | 12480,1379,0 (Louisville) |
-
-</details>
-
 ## Dans le jeu
 
 ### Se servir du pistolet
@@ -302,26 +204,6 @@ En moyenne, un monde contient au moins 4 rapports du secteur 7 (estimation : nom
 4. **Réparer** : clic droit sur le pistolet abîmé, « Réparer », avec **3 Pièces électroniques** ou un autre pistolet à rayons. Il faut **Électricité 4** (⏳ pas testé en jeu).
 
 Avec l'option du jeu « **Chances d'infliger des dégâts** » (réglée sur « Zombies uniquement » dans les préréglages du jeu), un tir qui rate son jet de précision touche quand même à l'écran mais ne fait aucun dégât. Ce tir-là ne tue pas et ne désintègre jamais : le zombie garde toute sa santé. C'est la règle de toutes les armes à feu du jeu. Avec sa précision de 90, le pistolet à rayons rate rarement ce jet, sauf de loin, en courant, dans le noir ou paniqué.
-
-### Le pistolet de politesse
-
-Le pistolet des visiteurs, saisi par l'armée. Il tire **le même rayon** que le pistolet à rayons : un tir qui porte tue, squelette, désintégration, éclair vert, mêmes options. Ce qui change :
-
-1. **Pas de cellules** : il a **6 charges**. Il arrive plein dans la caisse K-7.
-2. **Les charges reviennent seules** : une toutes les **20 minutes de jeu** (option « Recharge du pistolet de politesse (minutes) », 5 à 240), même quand le pistolet est dans un sac, jusqu'à 6. Le jeu fait le compte toutes les 10 minutes de jeu : la première charge revient 10 à 20 minutes après le premier tir. Un pistolet laissé dans un coffre ou au sol ne se recharge pas, mais il rattrape son retard quand on le reprend.
-3. **Il ne s'use pas** : son état reste au maximum. Il n'y a rien à réparer.
-4. **Rien à charger ni à décharger** : la touche « Recharger l'arme » ne trouve pas de munition, et « Décharger » est refusé (sinon les charges sortiraient en objets).
-
-| | Pistolet à rayons | Pistolet de politesse |
-|---|---|---|
-| Où | trouvé ou fabriqué | caisse K-7 du site du crash : un par compte en multijoueur, un par monde en solo |
-| Un tir qui porte | **tue le zombie** (option) | pareil |
-| Dégâts, précision, portée, bruit, enrayage | 0,9 à 1,4 ; 90 ; 16 ; entendu à 50 cases ; jamais | identiques |
-| Munitions | 8 cellules d'énergie, chargées une par une | **6 charges** qui reviennent seules (1 toutes les 20 minutes de jeu, option) |
-| Usure | 1 chance sur 80 par tir | **aucune** |
-| Réparer | 3 Pièces électroniques ou un autre pistolet à rayons | inutile |
-| Fabriquer, « Recherche d'artisanat » | oui | non |
-| Poids | 1,6 | 1,2 |
 
 ### Le pistolet comparé au Pistolet M9 du jeu
 
@@ -340,28 +222,16 @@ Le pistolet des visiteurs, saisi par l'armée. Il tire **le même rayon** que le
 
 En pratique : un tir, un zombie mort. Option désactivée : 2 à 3 tirs au corps, souvent un seul à la tête ; dans un bras ou une jambe, un tir ne fait presque rien. Un zombie a au plus 3,8 de santé (option du jeu « Résistance » : « Résistants » 3,5 à 3,8 ; « Normaux » 1,8 à 2,1 ; « Fragiles » 0,5 à 0,8 ; « Aléatoire » 0,5 à 3,8).
 
-### Lire les papiers
-
-Clic droit sur un papier, **« Inspecter »** : à la fin de la lecture, le jeu ouvre sa fenêtre des imprimés, comme pour ses prospectus. La feuille s'affiche ; le bouton carnet montre le texte seul. Les textes existent en français et en anglais.
-
-- Le *Rapport de l'armée : secteur 7* marque le site sur votre carte du monde quand il s'ouvre (voir [Comment le trouver](#le-site-du-crash--secteur-7-)).
-- Les autres papiers ne font que raconter. Lus dans l'ordre des dates (1954, 1984, 1993), ils expliquent d'où viennent les pistolets à rayons des magasins de BD, et pourquoi l'armée en avait.
-- Lire ne donne ni recette, ni compétence, et ne change pas l'humeur. ⏳ pas testé en jeu.
-
 ### Options de partie
 
 Page **Retro Ray Gun** des options de la partie (le jeu affiche aussi le minimum, le maximum et la valeur par défaut).
 
 | Option | Par défaut | Min | Max | Effet |
 |---|---|---|---|---|
-| Un tir tue un zombie | activée | — | — | Un tir qui porte tue le zombie, quelle que soit sa santé, même dans un bras ou une jambe. Désactivée : dégâts normaux. Vaut pour les deux pistolets. Une partie créée avant la 0.2.8 la reçoit activée (⏳ pas testé en jeu). |
-| Chance de désintégration (%) | 10 | 0 | 100 | Avec « Un tir tue un zombie » : part des zombies tués par le rayon qui tombent avec l'effet de désintégration. Sans : chance qu'un tir qui blesse un zombie le désintègre (le tue d'un coup). Vaut pour les deux pistolets. |
-| Multiplicateur de dégâts du pistolet à rayons | 1,0 | 0,25 | 3,0 | Multiplie les dégâts des deux pistolets. Un pistolet déjà existant est mis à jour quand on le prend en main. Avec « Un tir tue un zombie », ne change rien contre les zombies. |
-| Multiplicateur de butin du pistolet à rayons | 1,0 | 0 | 5,0 | Multiplie la fréquence du pistolet, des cellules, de la boîte et de la revue. 0 = jamais (⏳ pas testé en jeu). Ne touche ni le site ni les papiers. |
-| Site du crash (secteur 7) | activée | — | — | Un site par monde (voir [Le site du crash](#le-site-du-crash--secteur-7-)). Désactivée avant la construction : pas de site ; lire le rapport fait dire au personnage « Les coordonnées de ce rapport ne mènent nulle part. ». Désactivée après : le site reste et marche comme avant (la caisse K-7 donne le pistolet de politesse, le rapport marque la carte). |
-| Zombies du site du crash | 18 | 0 | 60 | Zombies en tenue créés autour du site, une seule fois, quand il est construit. Changer l'option ensuite ne change rien à un site déjà construit. |
-| Recharge du pistolet de politesse (minutes) | 20 | 5 | 240 | Minutes de jeu pour qu'une charge revienne (6 au plus). Le jeu fait le compte toutes les 10 minutes de jeu : sous 10, plusieurs charges reviennent d'un coup. |
-| Objets de l'histoire dans le butin | 1,0 | 0 | 5,0 | Multiplie la fréquence des cinq papiers du butin (programme télé, reçu, note, rapport, carnet). 0 = jamais. Ne change pas la caisse K-7. Vaut pour les meubles pas encore générés. |
+| Un tir tue un zombie | activée | — | — | Un tir qui porte tue le zombie, quelle que soit sa santé, même dans un bras ou une jambe. Désactivée : dégâts normaux. Une partie créée avant la 0.2.8 la reçoit activée (⏳ pas testé en jeu). |
+| Chance de désintégration (%) | 10 | 0 | 100 | Avec « Un tir tue un zombie » : part des zombies tués par le rayon qui tombent avec l'effet de désintégration. Sans : chance qu'un tir qui blesse un zombie le désintègre (le tue d'un coup). |
+| Multiplicateur de dégâts du pistolet à rayons | 1,0 | 0,25 | 3,0 | Multiplie les dégâts du pistolet. Un pistolet déjà existant est mis à jour quand on le prend en main. Avec « Un tir tue un zombie », ne change rien contre les zombies. |
+| Multiplicateur de butin du pistolet à rayons | 1,0 | 0 | 5,0 | Multiplie la fréquence du pistolet, des cellules, de la boîte et de la revue. 0 = jamais (⏳ pas testé en jeu). |
 
 ## Comment ça marche
 
@@ -376,7 +246,6 @@ En une phrase : le mod écoute chaque coup du pistolet, descend la santé du zom
   4. Deux tirs avant l'image suivante : la santé notée reste celle d'avant le premier.
   5. Désintégration : le même tirage qu'avant, mais il ne fait plus que choisir l'effet visuel de la mort (éclair et crépitement plus longs). Il est refait à chaque tir. Un tir ignoré efface son résultat, là où le jeu décide de la mort (solo, serveur).
   6. Banc d'essai : `dev/test_effect.lua` (santé 0,5 à 3,8, bras ou jambe, corps, tête, dégâts minuscules, tirs ignorés, deux tirs, autre arme, côté joueur et côté serveur du multijoueur, option désactivée). ⏳ pas encore testé en jeu.
-- **Les deux pistolets à rayons** (0.3.0). Tout ce qui précède vaut pour le pistolet de politesse : le mod reconnaît les deux armes par `RetroRayGun.isRayWeapon` (`RRG_Effect.lua:25-33`), utilisé pour les coups (`RRG_Effect.lua:130`), la précision et les dégâts (`RRG_Effect.lua:277-308`) et l'éclair du tir (`RRG_ClientFX.lua:50`). Le banc `dev/test_site.lua` vérifie que ses réglages de tir sont ceux du pistolet à rayons.
 - **Précision.** La précision de départ du pistolet est 90 (script `HitChance`), sous le plafond du jeu de 95 ; s'y ajoutent la compétence Visée (+4 par niveau) et les malus de distance, de mouvement, de lumière et de panique (vérifié : `CombatManager.calculateHitChanceData`, `CombatConfigKey.MAXIMUM_START_TO_HIT_CHANCE`). Un pistolet sauvegardé garde sa propre précision (vérifié : `HandWeapon.save`, `HandWeapon.load`) : ceux d'avant la 0.2.8 ont encore 50, et le mod les passe à 90 quand on les prend en main (`OnEquipPrimary`).
 - **Désintégration, option « Un tir tue un zombie » désactivée** (comme avant la 0.2.8).
   1. `OnWeaponHitCharacter` arrive avant que le jeu retire les dégâts (vérifié : `IsoGameCharacter.Hit`, 42.22.2). Le mod y fait le tirage et note la santé du zombie.
@@ -384,68 +253,31 @@ En une phrase : le mod écoute chaque coup du pistolet, descend la santé du zom
   3. Seul le côté qui contrôle le zombie le tue : `zombie:isLocal()`, toujours vrai en solo. `isRemoteZombie()` ne convient pas : il vaut vrai en solo, faute de propriétaire réseau (❌ en 0.2.4, corrigé en 0.2.5 ; vérifié : `NetworkZombieComponent.isRemote`, `NetworkComponent.isLocal`).
   4. Le Lua du jeu (Kahlua) n'a pas `next()` : le mod compte lui-même les zombies en attente (❌ en 0.2.2, corrigé en 0.2.3).
 - **Éclairs verts.** Une lumière `IsoLightSource` ajoutée avec `getCell():addLamppost()` puis retirée après 140 ms (tir), 220 ms (mort) ou 380 ms (désintégration). Le pistolet n'a pas de flamme de tir (pas de `MuzzleFlashModelKey`), mais le jeu ajoute toujours sa propre lumière de tir : l'éclair vert s'y ajoute (vérifié : `EffectsManager.startMuzzleFlash`).
-- **Multiplicateur de dégâts.** Au démarrage, le mod change les dégâts du script des deux armes (`DoParam`). Un pistolet déjà sauvegardé garde ses propres dégâts (vérifié : `HandWeapon.save`) : le mod les met à jour quand on le prend en main (`OnEquipPrimary`). ✅ testé en 0.2.6 (pistolet à rayons). Avec « Un tir tue un zombie », il ne compte plus contre les zombies.
+- **Multiplicateur de dégâts.** Au démarrage, le mod change les dégâts du script de l'arme (`DoParam`). Un pistolet déjà sauvegardé garde ses propres dégâts (vérifié : `HandWeapon.save`) : le mod les met à jour quand on le prend en main (`OnEquipPrimary`). ✅ testé en 0.2.6 (pistolet à rayons). Avec « Un tir tue un zombie », il ne compte plus contre les zombies.
 - **Butin.** Les objets sont ajoutés aux listes `ProceduralDistributions` à `OnPreDistributionMerge`. Quand les options de la sauvegarde sont connues (`OnInitGlobalModData`), le mod remet ses lignes avec le bon multiplicateur et relance `ItemPickerJava.Parse()` (vérifié : ordre de `IsoWorld.init`).
   - Une liste ne sert que si une pièce de la carte la tire (`Distributions.lua`). `LaboratoryLockers`, utilisée jusqu'en 0.2.6, n'est tirée par aucune pièce en 42.22.2 : les laboratoires ne donnaient rien. Depuis la 0.2.7, le mod utilise `TestingLab`, la liste des pièces `laboratory` (❌ en 0.2.6, corrigé en 0.2.7 ; vérifié : `Distributions.lua`, jar, `pz_where.py`).
   - La revue était dans `BookstoreMisc`, qui passe après onze listes obligatoires des librairies : 0 % sur les trois premières étagères. Depuis la 0.2.7, elle est sur l'étagère de science-fiction (`BookstoreFantasySciFi`, une par pièce de librairie), avec le poids des magasins de BD (2).
   - Un pistolet trouvé hors réserve d'armes (laboratoire, comptoir de BD) est chargé ou accompagné de munitions 9 fois sur 10 au plus ; en réserve d'armes (`gunStorage`), il est vide (vérifié : `ItemPickerJava.doRollItemInternal`).
-  - Depuis la 0.3.0, chaque option ne retire que ses propres lignes avant de les remettre : `RRG_Loot.lua:72-83` ne touche que le pistolet, les cellules, la boîte et la revue ; `RRG_LoreLoot.lua:98-109`, que les papiers. Sans cela, changer le multiplicateur du pistolet aurait effacé les papiers des listes.
 - **Revue.** Comme les revues du jeu, elle appelle `ItemCodeOnCreate.onCreateRecipeMagazine` à sa création, qui note son titre (`literatureTitle`). Une fois lue, le menu propose « Relire » (« Lu(e) récemment »), et la relire ne réduit plus l'ennui ni le stress. Une revue créée avant la 0.2.7 n'a pas ce titre. La coche sur l'icône, elle, vient des recettes déjà connues (vérifié : `ISReadABook.lua`, `IsoGameCharacter.ReadLiterature`, `ISInventoryPane.lua` ; ⏳ pas testé en jeu).
 - **Recettes.** Pour une entrée qui se vide (pile, batterie), le nombre compte des utilisations : `71 [Base.Battery]` = la moitié d'une pile (`UseDelta 0.007`), `2000` = 2 % d'une batterie de voiture (`UseDelta 0.00001`). Les 2 piles de l'assemblage portent `ItemCount` : ce sont des piles entières (vérifié : `InputScript.isUsesPartialItem`). Le double-clic sur la boîte demande le nom complet de la recette, `RetroRayGun.RRG_OpenEnergyCellBox` (❌ en 0.1.0, corrigé en 0.2.0).
-- **Sons.** Tous synthétisés par `make_assets.py`, sans enregistrement. Les sons de rechargement n'ont aucune note de musique (refaits en 0.2.6). Plusieurs `clip` dans un son = une variante au hasard. Le pistolet de politesse reprend les sons du pistolet à rayons, sans ceux du chargement.
-
-### Le site du crash (0.3.0)
-
-En une phrase : au début du monde, le serveur (ou le jeu, en solo) tire un endroit parmi neuf et le garde ; quand toute la zone est chargée, il y pose une fois pour toutes des tuiles et des objets du jeu, crée les zombies, remplit les caisses, puis met un pistolet de politesse dans la caisse K-7 pour chaque nouveau joueur qui s'en approche.
-
-1. **L'endroit.** Les neuf endroits sont dans `RRG_Site.lua:37-47`. À `OnInitGlobalModData`, `S.choose` (`RRG_SiteServer.lua:79-89`) en tire un avec `ZombRand` et le note dans le ModData global `RetroRayGun_Site`. En multijoueur, seule la copie du serveur est sauvegardée (règle du skill `pz-mod-docs`, `references/multijoueur.md` § 3). Les endroits ont été vérifiés case par case dans les fichiers de carte du jeu 42.22.2 avec `dev/find_sites.py --mod` : 29 × 29 cases en plein air, sol naturel (herbe, terre), sans eau, route, pièce, mur, clôture ni meuble, rien aux étages ; aucun bâtiment à moins de 70 cases ; ville la plus proche de 947 cases (n° 9) à 1 876 cases (n° 5) ; zone de forêt (`Forest`, `DeepForest`) ou de champ (`FarmLand`) au centre ; route à 50 à 103 cases.
-2. **Quand construire.** Chaque minute de jeu (`EveryOneMinute`), `S.tryBuild` (`RRG_SiteServer.lua:534-549`) regarde si les 29 × 29 cases du site existent sur cette machine (`S.areaLoaded`, `:493-503`, une case sur 7). Sur un serveur, `IsoCell.getGridSquare` lit la carte chargée autour des joueurs (`ServerMap.getGridSquare`) ; en solo, celle autour du personnage (vérifié : `IsoCell.getGridSquare`, jar 42.22.2). Le drapeau « construit » est posé **avant** la construction : une erreur au milieu ne la relance jamais (`:543-546`). Couper l'option « Site du crash (secteur 7) » n'empêche que cette étape (`:534`).
-3. **Arrêt brutal.** Chaque objet posé porte la marque `RRG_site` dans ses données, enregistrées avec la carte (`RRG_SiteServer.lua:209`). Si le jeu ou le serveur s'arrête après avoir enregistré la carte mais avant le ModData global, ce dernier dit encore « pas construit » : `S.findBuilt` (`:509-532`) trouve alors la scène dans les 23 × 23 cases du centre, retrouve la caisse K-7 (marque `RRG_K7`), et `S.tryBuild` note le site comme construit sans rien poser ni ajouter de zombies (`:539-543`). Banc : `dev/test_site.lua`, cas 13 et 14.
-4. **Faire place nette.** Dans un disque de 11 cases et sur chaque case utilisée, le mod enlève les arbres et la végétation sauvage (`vegetation_foliage`, `vegetation_groundcover`, `vegetation_trees`, `jumbo_tree`, `e_`, `f_bushes`, `d_plants`, `d_generic`, `boulders`, `crafting_ore` : `REMOVE`, `RRG_SiteServer.lua:124-163`) avec `transmitRemoveItemFromSquare`, qui prévient les joueurs. Tout le reste bloque la case : constructions et objets d'un joueur, cultures (`vegetation_farming_*`), jardin, plantes en pot, séchoirs, foin, haies. Rien n'est posé dessus.
-5. **Poser la scène.** Chaque tuile est un `IsoObject.new(case, tuile)` ajouté par `AddTileObject` puis envoyé aux joueurs par `transmitCompleteItemToClients` (`RRG_SiteServer.lua:205-215`), comme le feu de camp du jeu (vérifié : `media/lua/server/Map/MapObjects/MOCampfire.lua:55-61`). Toutes les tuiles existent dans le jeu 42.22.2 (vérifié : `media/tile_definitions`, `dev/pz_tiles.py`). Les objets au sol passent par `AddWorldInventoryItem`, qui les envoie aux joueurs sur un serveur (vérifié : `IsoGridSquare.AddWorldInventoryItem`, jar 42.22.2) ; le drap passe par `addItemToObjectSurface`.
-6. **Conteneurs.** Chaque tuile qui a des conteneurs (caisses, tentes, et les abris en bâche, dont les tuiles `camping_03_*` ont un conteneur « shelter ») les reçoit par `createContainersFromSpriteProperties`, puis `setExplored(true)` pour que le jeu n'y mette pas de butin au hasard (`containers`, `RRG_SiteServer.lua:191-201` ; appelé pour toute tuile posée sans contenu, `:210`), comme le jeu quand on pose un meuble (vérifié : `media/lua/shared/Moveables/ISMoveableSpriteProps.lua:2486-2488`). Les objets sont mis dans les caisses **avant** l'envoi aux joueurs. La caisse K-7 a son propre type de conteneur, `RRG_K7` : son titre « Pièce à conviction K-7 » vient de `IG_UI.json`, son icône est celle des caisses militaires (`RRG_SiteClient.lua:26-28` ; vérifié : `media/lua/shared/Definitions/ContainerButtonIcons.lua:75`).
-7. **La caisse K-7** essaie, dans l'ordre, la case (4, 3) puis 7 autres cases voisines (`S.K7_SPOTS`, `RRG_SiteServer.lua:370-392`) ; si aucune n'est libre, le journal écrit `ERROR: no free square for the K-7 crate` (`:393`) et ce monde n'a pas de pistolet de politesse. Banc : cas 15.
-8. **Zombies.** `addZombiesInOutfit(x, y, z, 1, tenue, chance de femme)` (`RRG_SiteServer.lua:451-465`), sur une case libre en plein air à plus de 3 cases du centre. Cette fonction crée de vrais zombies là où elle tourne : le fichier ne tourne que sur le serveur ou en solo. La tenue est tirée par `outfitFor` (`:441-449`) avec `ZombRand(100)` : 60 % soldats, 25 % combinaisons de protection, 8 % scientifiques, 7 % médecins.
-9. **Le pistolet de politesse.** Chaque minute, `S.checkK7` (`RRG_SiteServer.lua:619-628`) regarde les joueurs à 3 cases ou moins de la caisse, au même étage. `S.giveCourtesy` (`:592-617`) note qui en a reçu un dans le ModData global : `user:<nom de compte>` sur un serveur, `world` en solo (`:553-556`). Avant d'en donner un, il vérifie que le joueur ne porte pas déjà le sien et que la caisse ne contient pas le sien (`alreadyHasOne` et `ownedBy`, `:573-588` ; le nom du compte est noté dans le pistolet, `RRG_owner`, `:606` ; le pistolet d'un autre ne compte pas) : dans ces deux cas, le compte est noté servi sans rien ajouter. Le pistolet est mis plein dans la caisse et envoyé aux joueurs par `sendAddItemToContainer`, qui ne fait rien en solo (vérifié : `LuaManager$GlobalObject.sendAddItemToContainer`, jar 42.22.2).
-10. Le journal (`console.txt`) note chaque étape : `[RetroRayGun] site: chosen spot …`, `site: built at x,y: … objects, … items, … zombies, … squares skipped`, `site: scene already in the world …`, `site: courtesy pistol for …`, `site: courtesy pistol already there for …`, `site: siteReveal refused (no report) for …`.
-
-### Le pistolet de politesse (0.3.0)
-
-1. **Sa propre munition.** `registries.lua:10` déclare `retroraygun:courtesy_charge` (objet `RetroRayGun.CourtesyCharge`) : les cellules d'énergie n'y entrent jamais. Script : `RRG_Items.txt:167-235` (`MaxAmmo = 6`, `ConditionLowerChanceOneIn = 1000000`) ; modèle « Goutte » : `RRG_Models.txt:72-94`, mêmes points d'attache que le pistolet à rayons.
-2. **Le tir retire une charge** comme pour toute arme à feu du jeu : `ISReloadWeaponAction.onShoot` ne la retire que là où `isClient()` est faux (serveur ou solo), puis envoie l'arme au joueur avec `syncHandWeaponFields` (vérifié : `media/lua/shared/TimedActions/ISReloadWeaponAction.lua:514-516, 527` ; `LuaManager$GlobalObject.syncHandWeaponFields` n'envoie que sur un serveur).
-3. **La recharge.** Toutes les 10 minutes de jeu (`EveryTenMinutes`), `S.serviceCourtesy` (`RRG_SiteServer.lua:632-658`) passe sur chaque pistolet de politesse de l'inventaire de chaque joueur, sacs compris (`getAllTypeRecurse`). `RetroRayGun.Courtesy.recharge` (`RRG_Courtesy.lua:67-94`) compte le temps depuis la dernière charge rendue, gardé dans le ModData du pistolet (`RRG_chargeT`, en heures de monde : `getWorldAgeHours`), et ajoute les charges dues, 6 au plus. Une charge sortie par erreur en objet est remise dans un pistolet et retirée de l'inventaire (`RRG_SiteServer.lua:635-652`).
-4. **Pas d'usure.** Le jeu tire 1 chance sur `ConditionLowerChanceOneIn` de perdre de l'état à chaque tir (vérifié : `InventoryItem.damageCheck`) : ici 1 sur 1 000 000. En plus, `RetroRayGun.Courtesy.repair` (`RRG_Courtesy.lua:97-104`) remet l'état au maximum toutes les 10 minutes, envoyé par `syncItemFields`.
-5. **Décharger refusé.** Le mod enveloppe `isValid` des actions du jeu `ISUnloadBulletsFromFirearm` (« Décharger ») et `ISRackFirearm` : elles sont refusées pour le pistolet de politesse seulement (`RRG_Courtesy.lua:110-122`). Les autres armes passent par la fonction du jeu.
-
-### Les papiers et la marque sur la carte (0.3.0)
-
-1. **Le texte.** Les six objets (`RRG_Lore.txt`) ont `OnCreate = RetroRayGun.Lore.onCreate` (`RRG_Lore.lua:68-75`), qui leur pose la donnée `printMedia` (`id`, `title`, `info`, `text`), comme `RecipeCodeHelper.setPrintMediaInfo` pour les prospectus du jeu (vérifié : jar 42.22.2), et `literatureTitle`. Un objet créé sans `OnCreate` la reçoit au début de la lecture (`RRG_Lore.lua:79-88`, `RRG_LoreClient.lua:36-42`).
-2. **« Inspecter ».** Un objet qui a `printMedia` reçoit le menu « Inspecter » (vérifié : `media/lua/client/ISUI/ISInventoryPaneContextMenu.lua:536-537, 1007-1017`). À la fin de la lecture, `ISReadABook:perform` appelle `displayPrintMedia`, chez le joueur qui lit (vérifié : `media/lua/shared/TimedActions/ISReadABook.lua:209-211, 252-264`).
-3. **La feuille.** La mise en page (`Print_Media.json`) a un repère `{texte}`. Pour les papiers du mod seulement, `RRG_LoreClient.lua:44-62` remplace `getText` le temps de l'appel, pour y mettre le texte de `Print_Text.json`, puis le remet tel quel, même en cas d'erreur. Les imprimés du jeu et des autres mods ne passent pas par là.
-4. **La marque.** Après l'affichage du rapport, `Lore.revealSite` (`RRG_Lore.lua:109-118`) appelle `RetroRayGun.Site.revealOnMap` (`RRG_Site.lua:93-117`) :
-   - en solo, le jeu lit l'endroit et marque la carte tout de suite ;
-   - en multijoueur, le joueur ne connaît pas l'endroit : il le demande au serveur (`sendClientCommand`, commande `siteReveal`). Le serveur ne répond que si le joueur a un `RetroRayGun.Sector7Report` dans son inventaire, sacs compris (`RRG_SiteServer.lua:676-688`), et ne répond qu'à lui (`sendServerCommand(joueur, …)`, `S.sendReveal`, `:105-114`) ; la réponse marque sa carte (`RRG_SiteClient.lua:111-121`) ;
-   - le site reste marqué si l'option « Site du crash (secteur 7) » est coupée après la construction (`S.info`, `RRG_SiteServer.lua:93-101`). Sans site (option coupée avant), le serveur répond `siteNone`, ou le jeu en solo le voit tout seul, et le personnage dit « Les coordonnées de ce rapport ne mènent nulle part. » (`IGUI_RRG_SiteNone` ; `RRG_Site.lua:111-114`, `RRG_SiteClient.lua:107-115`).
-5. **Le dessin.** `RetroRayGun.Site.markMap` (`RRG_SiteClient.lua:65-90`) ajoute un symbole `Exclamation` vert et la note « Secteur 7 » aux symboles de la carte du monde du joueur (`WorldMapSymbolsV2.addTexture`, `addUntranslatedText`, `:71-78`), s'il n'y a pas déjà un symbole à moins de 3 cases. La note est posée comme une clé de traduction (`IGUI_RRG_MapNote`), traduite quand la carte est dessinée, dans la langue de chaque joueur : dans le jeu, un texte « untranslated » passe par `Translator.getText` à l'affichage, un texte « translated » est montré tel quel, et un personnage illettré voit des points d'interrogation (vérifié : `WorldMapTextSymbol.getTranslatedText`, jar 42.22.2). Avec `addTranslatedText`, la carte aurait montré la clé brute. Ces symboles sont ceux de `MapItem.getSingleton()`, la carte du monde ouverte par la touche M (vérifié : `media/lua/client/ISUI/Maps/ISWorldMap.lua:269`), que le jeu sauvegarde (`MapItem.SaveWorldMap`, ⏳ sauvegarde de la marque pas vérifiée en jeu). Si la carte n'a jamais été ouverte, le mod passe par une carte cachée, jamais affichée (`RRG_SiteClient.lua:33-49`). Le symbole `Exclamation` est un symbole du jeu (vérifié : `media/lua/shared/Definitions/MapSymbolDefinitions.lua:21`).
-6. **Sans carte du monde.** `ISWorldMap.IsAllowed()` lit l'option du jeu `Map.AllowWorldMap` (vérifié : `ISWorldMap.lua:1491-1494`) ; si elle est coupée, le personnage dit la description de l'endroit (`IGUI_RRG_SiteDesc_*`, `IG_UI.json`).
-7. **Le butin des papiers.** Les listes et les poids sont dans `RRG_LoreLoot.lua:27-58`. Ils sont ajoutés à `OnPreDistributionMerge`, puis remis avec l'option « Objets de l'histoire dans le butin » de la sauvegarde à `OnInitGlobalModData`, et le serveur relit les listes (`ItemPickerJava.Parse`, `RRG_LoreLoot.lua:114-133`). Toutes les listes sont tirées par des pièces de la carte (vérifié : `pz_where.py`, `loot_chance.py`, `dev/test_lore.lua`). Les rayons « cinéma » des librairies ne sont pas utilisés : d'autres listes passent avant, ils ne sortiraient jamais.
-8. **Conseils de l'écran de chargement.** Le jeu prend toutes les clés de traduction qui commencent par `UI_quick_tip` (et `UI_quick_tip_joke` pour les blagues) : les trois du mod (`UI.json`) s'y ajoutent (vérifié : `GameLoadingState.loadQuickTipList`, jar 42.22.2).
+- **Sons.** Tous synthétisés par `make_assets.py`, sans enregistrement. Les sons de rechargement n'ont aucune note de musique (refaits en 0.2.6). Plusieurs `clip` dans un son = une variante au hasard.
+- **Conseil de l'écran de chargement.** Le jeu prend toutes les clés de traduction qui commencent par `UI_quick_tip` : celle du mod (`UI.json`) s'y ajoute (vérifié : `GameLoadingState.loadQuickTipList`, jar 42.22.2).
 
 ## Compatibilité
 
 - **Multijoueur** : prévu, jamais testé : voir [Multijoueur](#multijoueur). Serveur : `Mods=RetroRayGun` dans le `.ini`.
 - **Partie d'avant la 0.2.8** : elle reçoit l'option « Un tir tue un zombie » activée (le jeu donne leur valeur par défaut aux options absentes de la sauvegarde, ⏳ pas testé), et ses pistolets passent à la précision 90 quand on les prend en main.
-- **Partie d'avant la 0.3.0** : les nouvelles options prennent leur valeur par défaut, l'endroit du site est tiré au premier chargement, et le site est construit quand un joueur s'en approche, sur ce qu'il y a à cet endroit (les constructions de joueurs restent). Les papiers n'apparaissent que dans les meubles pas encore générés. ⏳ pas testé.
+- **Partie de la 0.3.0** : les pistolets de politesse et les papiers de l'histoire n'existent plus dans ce mod : ils disparaissent de la partie (comme les objets d'un mod retiré). Le site déjà construit, fait de tuiles du jeu, reste en place avec ses cellules ; la marque « Secteur 7 » de la carte risque d'afficher sa clé brute (`IGUI_RRG_MapNote`) : on peut l'effacer sur la carte. Les options du site et des papiers restent dans la sauvegarde sans effet. Seules les parties de test de l'auteur sont concernées. ⏳ pas testé.
 - **Partie existante** : le mod peut être ajouté en cours de partie. Les recettes sont disponibles tout de suite ; le butin n'apparaît que dans les conteneurs pas encore générés (⏳ pas testé).
-- **Retirer le mod** : les objets du mod disparaissent de la partie ; les cadavres squelettes restent des squelettes, car c'est un état du jeu de base (⏳ pas testé). Le site, fait de tuiles du jeu, reste probablement en place (sans les objets du mod), et la marque sur la carte aussi (⏳ pas testé). Faire une copie de la sauvegarde avant.
-- **Ce que le mod change dans le jeu de base** : aucun fichier du jeu n'est remplacé. Le mod ajoute des lignes aux listes de butin et écoute des événements. Depuis la 0.3.0, il enveloppe aussi quatre fonctions du jeu, sans changer leur effet pour le reste du jeu : `ISUnloadBulletsFromFirearm.isValid` et `ISRackFirearm.isValid` (refus pour le pistolet de politesse seulement), `ISReadABook.start` et `ISReadABook.displayPrintMedia` (pour ses propres papiers seulement). Il ajoute aussi l'icône de sa caisse à `ContainerButtonIcons`. Ses fichiers de traduction portent les mêmes noms que ceux du jeu, mais le jeu les fusionne : le journal les signale comme « overrides » sans conséquence (vérifié : `Translator.loadFiles` → `tryFillMapFromMods`, 42.22.2).
-- **Autres mods** : testé en même temps que le mod Plasma Saber, sans conflit (jusqu'à la 0.2.8). Un mod qui remplace lui aussi `ISReadABook.displayPrintMedia` ou les actions « Décharger » marche avec celui-ci s'il appelle la fonction d'origine (⏳). Tous les noms sont préfixés (`RetroRayGun.`, `RRG_`, `retroraygun:`).
+- **Retirer le mod** : les objets du mod disparaissent de la partie ; les cadavres squelettes restent des squelettes, car c'est un état du jeu de base (⏳ pas testé). Faire une copie de la sauvegarde avant.
+- **Ce que le mod change dans le jeu de base** : aucun fichier du jeu n'est remplacé. Le mod ajoute des lignes aux listes de butin et écoute des événements ; il ne remplace aucune fonction du jeu. Ses fichiers de traduction portent les mêmes noms que ceux du jeu, mais le jeu les fusionne : le journal les signale comme « overrides » sans conséquence (vérifié : `Translator.loadFiles` → `tryFillMapFromMods`, 42.22.2).
+- **Autres mods** : testé en même temps que le mod Ray Saber (alors appelé Plasma Saber), sans conflit (jusqu'à la 0.2.8). Fait pour aller avec Knox Visitor, facultatif (⏳ jamais testés ensemble). Tous les noms sont préfixés (`RetroRayGun.`, `RRG_`, `retroraygun:`).
 
 ## Multijoueur
 
-**État : jamais testé à plusieurs** (⏳, version 0.3.0). Le mod est écrit pour marcher sur un serveur dédié comme dans une partie hébergée, mais rien n'a encore été vérifié en jeu à plusieurs. Le banc `dev/test_site.lua` sépare le serveur et deux joueurs, et vérifie hors jeu ce qui est décrit ici. Les risques connus sont listés plus bas.
+**État : jamais testé à plusieurs** (⏳, version 0.4.0). Le mod est écrit pour marcher sur un serveur dédié comme dans une partie hébergée, mais rien n'a encore été vérifié en jeu à plusieurs. Le banc `dev/test_effect.lua` simule le côté joueur et le côté serveur d'un tir. Les risques connus sont listés plus bas.
 
-Pour les joueurs, rien ne change : tout le monde doit avoir le mod, à la même version (`modversion` dans `mod.info`). Chacun a son pistolet de politesse et sa propre marque sur la carte.
+Pour les joueurs, rien ne change : tout le monde doit avoir le mod, à la même version (`modversion` dans `mod.info`).
 
 | Quoi | Qui l'exécute | Ce qui se passe à plusieurs |
 |---|---|---|
@@ -454,104 +286,76 @@ Pour les joueurs, rien ne change : tout le monde doit avoir le mod, à la même 
 | Tirage de la désintégration | le serveur et chaque joueur | même résultat partout : il est calculé à partir du numéro réseau du zombie et des dégâts du coup, pas au hasard |
 | Éclair vert et crépitement de la mort, éclair du tir | chaque joueur (`client/`), pour lui | lumières locales (`IsoLightSource`). ⚠️ Le son de la mort est joué par chaque joueur proche avec `getEmitter():playSound` (`RRG_ClientFX.lua:57`), que le jeu relaie aux voisins : chacun l'entendrait une fois par joueur proche (voir Limites connues) ⏳ |
 | Désintégration, option « Un tir tue un zombie » **désactivée** | le côté qui contrôle le zombie (`isLocal()`) | ⚠️ risque : voir plus bas |
-| Butin (pistolet, cellules, revue, papiers) | le serveur (`server/`) | les meubles se remplissent sur le serveur ; le texte d'un papier lui est posé à sa création, sur le serveur, et suit l'objet ⏳ |
+| Butin (pistolet, cellules, boîte, revue) | le serveur (`server/`) | les meubles se remplissent sur le serveur ⏳ |
 | Multiplicateur de dégâts, précision des anciens pistolets | à la prise en main (`OnEquipPrimary`) | ⏳ le serveur calcule les dégâts depuis la 42.22 : un pistolet sauvegardé pourrait y garder ses anciennes valeurs |
-| Tirer l'endroit du site, une fois par monde | le serveur seul (`RRG_SiteServer.lua` s'arrête chez les joueurs : `if isClient() then return end`, ligne 30) | gardé dans le ModData global du serveur, le seul sauvegardé |
-| Construire le site | le serveur, quand toute la zone est chargée chez lui (donc quand un joueur est proche) | tuiles envoyées par `transmitCompleteItemToClients`, végétation retirée par `transmitRemoveItemFromSquare`, objets au sol par `AddWorldInventoryItem`. Après un arrêt brutal du serveur, la scène déjà enregistrée est reconnue (`S.findBuilt`) : rien n'est reposé, aucun zombie ajouté ⏳ |
-| Zombies en tenue du site | le serveur | vrais zombies du serveur, envoyés aux joueurs par le jeu ⏳ |
-| Pistolet de politesse dans la caisse K-7 | le serveur, **un par compte** (nom d'utilisateur) | mis dans la caisse et envoyé par `sendAddItemToContainer`, avec le nom du compte noté dans le pistolet ; la liste des comptes servis est sauvegardée : un redémarrage du serveur n'en redonne pas, même après un arrêt brutal (le joueur en porte déjà un, ou la caisse en contient un à son nom). ⚠️ La caisse est commune : voir les risques plus bas ⏳ |
-| Charges et état du pistolet de politesse | le serveur | le jeu ne retire la charge d'un tir que sur le serveur ; recharge et état envoyés au joueur par `syncHandWeaponFields` et `syncItemFields` ⏳ |
-| « Décharger » le pistolet de politesse | refusé chez le joueur et, si le serveur vérifie l'action, sur le serveur (`isValid`) | ⏳ |
-| Lire un papier, afficher la feuille | le joueur qui lit (`client/`) | rien n'est envoyé |
-| Marque « Secteur 7 » sur la carte | le joueur qui lit le rapport : il demande l'endroit au serveur, qui ne répond qu'à lui, et seulement s'il a le rapport du secteur 7 dans son inventaire | **chacun pour soi** : la marque est sur la carte de ce joueur seulement ; un autre joueur doit lire un rapport lui aussi. La note « Secteur 7 » s'affiche dans la langue de chaque joueur ⏳ |
 
 **Pour l'administrateur du serveur** :
 - `Mods=RetroRayGun` dans `Zomboid/Server/<nom du serveur>.ini` (et `WorkshopItems=` une fois le mod publié) ;
-- les options de partie sont dans `Zomboid/Server/<nom du serveur>_SandboxVars.lua`, table `RetroRayGun` (`OneHitKill = true`, `DisintegrateChance = 10`, `DamageMultiplier = 1.0`, `LootMultiplier = 1.0`, `SiteEnabled = true`, `SiteZombies = 18`, `CourtesyRechargeMinutes = 20`, `LoreLoot = 1.0`), ou dans les options de partie à la création du serveur ;
-- un joueur qui a perdu son pistolet de politesse (ou à qui un autre l'a pris) n'en reçoit pas d'autre dans la caisse : le compte est noté. Un administrateur peut lui en donner un avec la liste des objets du jeu (`RetroRayGun.CourtesyRayGun`) (⏳ pas vérifié) ;
-- couper l'option « Site du crash (secteur 7) » en cours de partie n'enlève pas un site déjà construit : il continue de marcher (caisse, marque sur la carte) ;
+- les options de partie sont dans `Zomboid/Server/<nom du serveur>_SandboxVars.lua`, table `RetroRayGun` (`OneHitKill = true`, `DisintegrateChance = 10`, `DamageMultiplier = 1.0`, `LootMultiplier = 1.0`), ou dans les options de partie à la création du serveur ;
 - anti-triche : rien à régler (le mod ne déplace pas les joueurs et ne change pas leur vitesse).
 
 **Risques connus** (lus dans le code du jeu, ⏳ à vérifier à plusieurs) :
 - option « Un tir tue un zombie » **désactivée** : la désintégration appelle `Kill` du côté qui contrôle le zombie. Sur le serveur, `isLocal()` vaut aussi vrai pour un zombie contrôlé par un joueur (`NetworkZombieManager.moveZombie`) : le serveur et le joueur pourraient tous deux appeler `Kill`, et compter le zombie deux fois. Or le jeu ne tue jamais un zombie côté joueur en multijoueur (`die()` sur le serveur, vérifié : `IsoGameCharacter.hitConsequences`). Piste : ne désintégrer que sur le serveur. Avec l'option activée (par défaut), ce chemin ne sert plus ;
 - un joueur qui contrôle le zombie retire lui aussi les dégâts de sa copie (sans la tuer). Si le serveur ignorait ce tir alors que ce joueur l'applique, sa copie resterait à 0 de santé, vivante, jusqu'à ce que le serveur la corrige ;
 - les autres joueurs ne voient probablement pas l'éclair vert du tir ;
-- un pistolet sauvegardé avant la 0.2.8 : sa nouvelle précision et le multiplicateur de dégâts sont posés à la prise en main, peut-être seulement chez le joueur ;
-- ⚠️ **la caisse K-7 est commune.** Quand plusieurs joueurs arrivent ensemble, chacun y reçoit son pistolet, mais rien n'empêche un joueur de prendre celui d'un autre. Le joueur volé n'en reçoit pas de nouveau : son compte est déjà noté. (Porter le pistolet d'un autre n'empêche pas de recevoir le sien : seuls comptent les pistolets à son nom, `RRG_owner`, `RRG_SiteServer.lua:573-588`.) Piste pour plus tard : mettre le pistolet directement dans l'inventaire du joueur ;
-- ⚠️ **le ModData global n'est pas secret.** En multijoueur, un client capable de lancer du Lua (un jeu modifié) peut demander au serveur la table `RetroRayGun_Site` (`ModData.request` la renvoie à qui la demande) : elle contient la position du site et les noms des comptes déjà servis. Un client normal ne le fait pas. Le serveur, lui, ne donne l'endroit par la commande `siteReveal` qu'à un joueur qui a le rapport sur lui (`RRG_SiteServer.lua:676-688`).
+- un pistolet sauvegardé avant la 0.2.8 : sa nouvelle précision et le multiplicateur de dégâts sont posés à la prise en main, peut-être seulement chez le joueur.
 
 **Tester à plusieurs** :
 1. Menu principal > **Héberger** (un vrai serveur, mais l'hôte est administrateur et l'anti-triche est coupé), avec le mod coché ; lancer le jeu en `-debug` pour avoir les lignes `[RetroRayGun]`.
 2. Un deuxième ordinateur rejoint la partie, avec le même mod copié dans son `Zomboid/mods/`.
-3. À vérifier, pour chacun des deux joueurs : un tir dans un bras, une jambe, la tête tue le zombie ; le cadavre est un squelette chez les deux ; le zombie compte une seule fois dans les tués du tireur ; avec « Chance de désintégration » à 100, l'effet se voit chez les deux ; avec « Chances d'infliger des dégâts », un tir raté laisse le zombie vivant chez les deux ; option désactivée : la désintégration ne compte pas le zombie deux fois.
-4. Pour la 0.3.0 : le joueur A lit un rapport du secteur 7 : la marque n'apparaît que sur sa carte, avec la note dans sa langue ; B en lit un autre : la marque apparaît sur la sienne. Les deux voient le même site, les mêmes tentes et les mêmes zombies. A puis B arrivent à la caisse K-7 : chacun y trouve un pistolet de politesse, pas deux ; après un redémarrage du serveur, aucun nouveau ; après un arrêt brutal du serveur (processus tué), rien n'est posé deux fois. Tirer : la charge baisse chez le tireur ; attendre 20 minutes de jeu : elle revient. « Décharger » est refusé. Le son de la mort d'un zombie tué par le rayon s'entend-il deux fois quand les deux joueurs sont proches ?
-5. Lire `~/Zomboid/console.txt` sur chaque ordinateur, et le journal du serveur.
+3. À vérifier, pour chacun des deux joueurs : un tir dans un bras, une jambe, la tête tue le zombie ; le cadavre est un squelette chez les deux ; le zombie compte une seule fois dans les tués du tireur ; avec « Chance de désintégration » à 100, l'effet se voit chez les deux ; avec « Chances d'infliger des dégâts », un tir raté laisse le zombie vivant chez les deux ; option désactivée : la désintégration ne compte pas le zombie deux fois. Le son de la mort d'un zombie tué par le rayon s'entend-il deux fois quand les deux joueurs sont proches ?
+4. Lire `~/Zomboid/console.txt` sur chaque ordinateur, et le journal du serveur.
 
 ## Limites connues
 
 - Un zombie touché par le rayon qui meurt ensuite sans nouveau coup d'arme (feu, chute…) devient quand même squelette (⏳).
-- ⚠️ Multijoueur : la caisse K-7 est commune, un joueur peut prendre le pistolet de politesse d'un autre, qui n'en recevra pas de nouveau. Et un jeu modifié peut lire la position du site dans le ModData global. Voir [Multijoueur](#multijoueur), risques connus.
 - ⚠️ Multijoueur, depuis la 0.2.x : le son de la mort d'un zombie tué par le rayon est joué par chaque joueur proche avec `getEmitter():playSound` (`RRG_ClientFX.lua:57`), que le jeu relaie aux voisins (règle du skill `pz-mod-docs`, `references/multijoueur.md` § 3) : il serait entendu une fois par joueur proche. Correction à étudier : le jouer seulement en local (l'émetteur d'un personnage a `playSoundImpl(nom, objet)`, à vérifier dans le jeu). ⏳ à confirmer en jeu.
-- Le site est construit une seule fois. Désactiver l'option « Site du crash (secteur 7) » ensuite ne le retire pas : sa caisse K-7 donne toujours le pistolet de politesse à un nouveau joueur, et le rapport marque toujours la carte.
-- Si les 8 cases prévues pour la caisse K-7 sont toutes occupées (constructions de joueurs), le site n'a pas de caisse K-7, donc pas de pistolet de politesse ; le journal du jeu ou du serveur le signale (`ERROR: no free square for the K-7 crate`).
-- Le pistolet de politesse ne se recharge que dans l'inventaire d'un joueur (sacs compris). Un seul par compte (multijoueur) ou par monde (solo) : un personnage mort ne le retrouve que sur son corps. En solo avec plusieurs joueurs sur le même écran, il n'y en a qu'un pour tous.
-- L'infobulle du pistolet de politesse dit toujours « une toutes les 20 minutes de jeu, par défaut », même si l'option est changée.
-- Le site n'a pas encore de soucoupe en 3D : l'épave est représentée par des abris en bâche du jeu.
-- Pas encore testé en jeu : **toute la 0.3.0** (site, construction, zombies, caisse K-7, pistolet de politesse, recharge, papiers, marque sur la carte, options), « Un tir tue un zombie » et la précision 90 (0.2.8), les recettes d'assemblage et de cellules, la réparation, le rangement dans une boîte, le multiplicateur de butin, l'apprentissage à Électricité 8 et par recherche, le butin des laboratoires et des librairies (0.2.7), « Relire » sur la revue (0.2.7).
+- Pas encore testé en jeu : le chargement de la 0.4.0 (mod allégé), « Un tir tue un zombie » et la précision 90 (0.2.8), les recettes d'assemblage et de cellules, la réparation, le rangement dans une boîte, le multiplicateur de butin, l'apprentissage à Électricité 8 et par recherche, le butin des laboratoires et des librairies (0.2.7), « Relire » sur la revue (0.2.7).
 
 ## Langues
 
 | Langue | Code | Fichiers |
 |---|---|---|
-| Français | FR | `mod/.../42/media/lua/shared/Translate/FR/` (`ItemName`, `Recipes`, `Tooltip`, `Sandbox`, et depuis la 0.3.0 `Print_Media`, `Print_Text` pour les papiers, `IG_UI` pour la caisse et la carte, `UI` pour l'écran de chargement) |
+| Français | FR | `mod/.../42/media/lua/shared/Translate/FR/` (`ItemName`, `Recipes`, `Tooltip`, `Sandbox`, et `UI` pour l'écran de chargement) |
 | Anglais | EN | `mod/.../42/media/lua/shared/Translate/EN/` (mêmes fichiers) |
 
 ## Questions fréquentes
 
-- **Je ne trouve jamais le pistolet.** Il est rare : voir « Où le trouver ». Le plus simple est souvent de le fabriquer. L'option « Multiplicateur de butin du pistolet à rayons » le rend plus fréquent (dans une nouvelle partie, ou pour les conteneurs pas encore générés). Et chaque joueur peut aller chercher le pistolet de politesse sur le site du crash.
-- **Où est le site du crash ?** À l'un des neuf endroits de la [carte](#le-site-du-crash--secteur-7-), tiré au début du monde. Le plus simple : trouver un *Rapport de l'armée : secteur 7* (comptoirs des réserves militaires et casiers des tentes de Knox Boundary Camp) et l'inspecter. Le site n'apparaît qu'une fois un joueur assez proche.
-- **J'ai lu le rapport, mais je ne vois rien sur la carte.** Ouvrez la carte du monde (touche M) et cherchez un point d'exclamation vert marqué « Secteur 7 ». Si la carte du monde est désactivée dans les options, le personnage dit l'endroit à voix haute. S'il dit « Les coordonnées de ce rapport ne mènent nulle part. », c'est que l'option « Site du crash (secteur 7) » a été coupée avant la construction du site : ce monde n'en a pas.
-- **La caisse K-7 ne m'a pas donné de pistolet de politesse.** Approchez-vous à 3 cases de la caisse, au même étage, et attendez une minute de jeu. Il n'y en a qu'un par compte en multijoueur et un par monde en solo : si quelqu'un l'a déjà pris en solo, si votre compte en a déjà reçu un, ou si vous portez déjà un pistolet de politesse (même celui d'un autre joueur), il n'y en aura pas d'autre. En multijoueur, la caisse est commune : prenez le vôtre tout de suite.
+- **Je ne trouve jamais le pistolet.** Il est rare : voir « Où le trouver ». Le plus simple est souvent de le fabriquer. L'option « Multiplicateur de butin du pistolet à rayons » le rend plus fréquent (dans une nouvelle partie, ou pour les conteneurs pas encore générés).
 - **Mes tirs touchent mais le zombie ne bronche pas.** C'est l'option du jeu « Chances d'infliger des dégâts » : un tir qui rate son jet de précision touche à l'écran sans faire de dégâts, et ce tir-là ne tue pas. C'est la même chose pour toutes les armes à feu du jeu. Avec sa précision de 90, le pistolet à rayons rate rarement, sauf de loin, en courant, dans le noir ou paniqué.
-- **Le pistolet est trop fort.** Désactiver « Un tir tue un zombie » dans les options de partie : il fait alors ses dégâts normaux (2 à 3 tirs au corps). Pour le pistolet de politesse, on peut aussi allonger « Recharge du pistolet de politesse (minutes) ».
+- **Le pistolet est trop fort.** Désactiver « Un tir tue un zombie » dans les options de partie : il fait alors ses dégâts normaux (2 à 3 tirs au corps).
 - **Je n'ai jamais vu de désintégration.** Par défaut, 1 zombie sur 10 tué par le rayon tombe avec l'effet de désintégration (éclair et crépitement plus longs). Pour la voir à coup sûr, mettre « Chance de désintégration (%) » à 100 dans une nouvelle partie.
+- **Où sont passés le site du crash et le pistolet de politesse ?** Dans le mod Knox Visitor, depuis la 0.4.0 : voir [La série Knox Visitor](#la-série-knox-visitor).
 - **Puis-je retirer le mod ?** Oui, mais ses objets disparaissent de la partie. Faire une copie de la sauvegarde avant.
 
 ## Signaler un bug
 
-Donner la version du jeu, la version du mod (`modversion` dans `mod.info`), la liste des mods actifs, et les lignes autour de l'erreur dans `~/Zomboid/console.txt`. Essayer d'abord avec ce mod seul. Le mod y écrit ses propres lignes `[RetroRayGun]` : deux au chargement du butin, une pour le multiplicateur des papiers (`lore loot multiplier from the save options`), celles du site (`site: chosen spot`, `site: built at`, `site: scene already in the world`, `site: courtesy pistol for`, `site: courtesy pistol already there for`, `site: siteReveal refused (no report)`, et `site: ERROR: no free square for the K-7 crate` si la caisse n'a pas pu être posée), et, avec le jeu lancé en `-debug`, deux par coup du pistolet (« hit zombie… » puis « one-hit kill: health … -> 0.0001 »), et « one-hit kill cancelled » quand le jeu a ignoré le tir.
+Donner la version du jeu, la version du mod (`modversion` dans `mod.info`), la liste des mods actifs, et les lignes autour de l'erreur dans `~/Zomboid/console.txt`. Essayer d'abord avec ce mod seul. Le mod y écrit ses propres lignes `[RetroRayGun]` : deux au chargement du butin, et, avec le jeu lancé en `-debug`, deux par coup du pistolet (« hit zombie… » puis « one-hit kill: health … -> 0.0001 »), et « one-hit kill cancelled » quand le jeu a ignoré le tir.
 
-**Astuce pour le mode debug.** Avec `-debug`, Ctrl+A et Ctrl+D sont des raccourcis cachés du jeu : apparition d'un taureau (plante en solo) et mort instantanée. Si Ctrl sert à viser, visez au clic droit. Pour aller au site : coordonnées du tableau [des neuf endroits](#le-site-du-crash--secteur-7-), outil « Téléporter » du mode debug.
+**Astuce pour le mode debug.** Avec `-debug`, Ctrl+A et Ctrl+D sont des raccourcis cachés du jeu : apparition d'un taureau (plante en solo) et mort instantanée. Si Ctrl sert à viser, visez au clic droit.
 
 ## Pour développer
 
 | Chemin | Rôle |
 |---|---|
 | `mod/` | le mod, au format d'un élément du Workshop (`workshop.txt`, `preview.png`, `Contents/mods/RetroRayGun/42/...`) |
-| `mod/.../42/media/registries.lua` | déclare les munitions `retroraygun:energy_cell` et `retroraygun:courtesy_charge` |
-| `mod/.../42/media/scripts/RetroRayGun/` | objets, recettes, réparation, sons, modèles ; `RRG_Lore.txt` : les six papiers |
-| `mod/.../42/media/lua/shared/RetroRayGun/RRG_Effect.lua` | effet du rayon (un tir tue, squelette, désintégration) pour les deux pistolets, précision des anciens pistolets et multiplicateur de dégâts |
-| `mod/.../42/media/lua/shared/RetroRayGun/RRG_Site.lua` | les neuf endroits du site, ses options, la marque sur la carte (`revealOnMap`) |
-| `mod/.../42/media/lua/shared/RetroRayGun/RRG_Courtesy.lua` | pistolet de politesse : recharge, état, « Décharger » refusé |
-| `mod/.../42/media/lua/shared/RetroRayGun/RRG_Lore.lua` | papiers : identifiants, texte posé à la création, objets de la caisse K-7 |
+| `mod/.../42/media/registries.lua` | déclare la munition `retroraygun:energy_cell` |
+| `mod/.../42/media/scripts/RetroRayGun/` | objets, recettes, réparation, sons, modèles |
+| `mod/.../42/media/lua/shared/RetroRayGun/RRG_Effect.lua` | effet du rayon (un tir tue, squelette, désintégration), précision des anciens pistolets et multiplicateur de dégâts |
 | `mod/.../42/media/lua/client/RetroRayGun/RRG_ClientFX.lua` | éclairs verts et son de désintégration |
-| `mod/.../42/media/lua/client/RetroRayGun/RRG_SiteClient.lua` | dessin de la marque sur la carte, réponse du serveur, titre et icône de la caisse K-7 |
-| `mod/.../42/media/lua/client/RetroRayGun/RRG_LoreClient.lua` | affichage des papiers, marque après le rapport |
 | `mod/.../42/media/lua/server/RetroRayGun/RRG_Loot.lua` | butin du pistolet, des cellules, de la boîte et de la revue |
-| `mod/.../42/media/lua/server/RetroRayGun/RRG_LoreLoot.lua` | butin des papiers |
-| `mod/.../42/media/lua/server/RetroRayGun/RRG_SiteServer.lua` | le site : tirage, construction, zombies, caisses, pistolet de politesse et ses charges |
 | `mod/.../42/media/sandbox-options.txt` | options de partie |
 | `make_model.py` | génère le modèle 3D du pistolet à rayons (`.x`) et sa texture |
 | `make_assets.py` | génère icônes, textures de la cellule, de la boîte et de la revue, affiche, aperçu et sons |
 | `preview_model.py` | dessine un modèle `.x` en image, pour le vérifier sans Blender |
 | `preview_RayGun.png` | rendu du modèle actuel (même image que `docs/images/rendu_pistolet.png`) |
-| `dev/` | outils de vérification : lecture du code du jeu, bancs d'essai hors jeu, recherche des endroits du site, lecture des tuiles, analyse des sons |
-| `docs/outils/visuels/` | outils des images de la 0.3.0 : pistolet de politesse, icônes des papiers, planches de choix, images du README ([leur README](docs/outils/visuels/README.md)) |
-| `docs/recherche/` | recherches de la 0.3.0 (histoire, faisabilité du site, jeu et visuel), avec leurs croquis et leurs outils ; plan : `docs/plan_0.3.md` |
+| `dev/` | outils de vérification : lecture du code du jeu, banc d'essai hors jeu, analyse des sons |
+| `docs/outils/visuels/` | historique : outils des images de la 0.3.0 (pistolet de politesse, icônes des papiers, planches de choix), passés avec le crash dans Knox Visitor ([leur README](docs/outils/visuels/README.md)) |
+| `docs/recherche/` | historique : recherches de la 0.3.0 (histoire, faisabilité du site, jeu et visuel), avec leurs croquis et leurs outils ; plan : `docs/plan_0.3.md` |
 | `docs/images/` | images de ce README |
 | `reports/`, `research_notes/` | recherche sur la création de mods B42, avec ses sources web |
 
-Les scripts Python n'utilisent que Python standard (`python3 -I -B`). Les bancs Lua demandent un interpréteur Lua 5.3 ou plus récent (`brew install lua`), pour imiter la santé en nombre à virgule du jeu (`string.pack`).
+Les scripts Python n'utilisent que Python standard (`python3 -I -B`). Le banc Lua demande un interpréteur Lua 5.3 ou plus récent (`brew install lua`), pour imiter la santé en nombre à virgule du jeu (`string.pack`).
 
 **Installation pour le développement.** Le jeu lit le mod dans `~/Zomboid/Workshop/RetroRayGun`, un lien symbolique vers `mod/` :
 
@@ -568,52 +372,33 @@ python3 -I -B preview_model.py mod/Contents/mods/RetroRayGun/42/media/models_X/R
     mod/Contents/mods/RetroRayGun/42/media/textures/RetroRayGun/RayGun.png preview_RayGun.png
 ```
 
-Fichiers de la 0.3.0 (pistolet de politesse, son icône, icônes des papiers) : commandes dans [docs/outils/visuels/README.md](docs/outils/visuels/README.md). Elles refont les fichiers du mod à l'octet près (vérifié pour les 9 fichiers binaires ajoutés en 0.3.0).
+Les fichiers de la 0.3.0 (pistolet de politesse, son icône, icônes des papiers) ne sont plus dans ce mod depuis la 0.4.0. Leurs outils restent dans [docs/outils/visuels/](docs/outils/visuels/README.md), pour l'historique : ils refont les fichiers du tag `v0.3.0`.
 
-**Images de ce README** (`docs/images/`). Les icônes et la couverture sont agrandies sans flou avec `png_tools.py` du skill `pz-mod-docs` de Claude Code, les rendus avec `preview_model.py` et `rendu_deux_pistolets.py`, les cartes avec `pz_map.py` du même skill :
+**Images de ce README** (`docs/images/`). Les icônes et la couverture sont agrandies sans flou avec `png_tools.py` du skill `pz-mod-docs` de Claude Code, le rendu avec `preview_model.py`, les cartes avec `pz_map.py` du même skill :
 
 ```sh
 M=mod/Contents/mods/RetroRayGun/42/media/textures
 X=mod/Contents/mods/RetroRayGun/42/media/models_X/RetroRayGun
 PNG=~/.claude/skills/pz-mod-docs/scripts/png_tools.py
-MAP=~/.claude/skills/pz-mod-docs/scripts/pz_map.py
 cp mod/Contents/mods/RetroRayGun/42/poster.png docs/images/affiche.png
-for f in RayGun:pistolet EnergyCell:cellule EnergyCellBox:boite RayGunMagazine:revue \
-         CourtesyRayGun:pistolet_politesse TVListing1954:programme_tele PawnTicket:recu_preteur \
-         ArmyMemo:note_armee Sector7Report:rapport_secteur7 VisitorJournal:carnet_bord NameBadge:badge_junior; do
+for f in RayGun:pistolet EnergyCell:cellule EnergyCellBox:boite RayGunMagazine:revue; do
     python3 -I -B $PNG upscale $M/Item_RRG_${f%%:*}.png docs/images/icone_${f##*:}.png 4
 done
 python3 -I -B $PNG upscale $M/RetroRayGun/RayGunMagazine.png docs/images/couverture_revue.png 6
 python3 -I -B preview_model.py $X/RayGun.x $M/RetroRayGun/RayGun.png docs/images/rendu_pistolet.png
-python3 -I -B preview_model.py $X/CourtesyPistol.x $M/RetroRayGun/CourtesyPistol.png docs/images/rendu_pistolet_politesse.png
-python3 -I -B docs/outils/visuels/rendu_deux_pistolets.py mod/Contents/mods/RetroRayGun/42/media docs/images/rendu_deux_pistolets.png
-# plan du site : la vraie construction du mod, dans un monde simulé, puis le dessin
-lua docs/outils/visuels/plan_site.lua mod/Contents/mods/RetroRayGun/42/media > /tmp/site.txt
-python3 -I -B docs/outils/visuels/plan_site.py /tmp/site.txt docs/images/plan_site.png
-# carte des neuf endroits (carte_sites.png) et plans locaux (carte_sites_1.png à _9.png, puis la planche)
-python3 -I -B $MAP --point "9904,10672,0,Foret, Inferno Road" --point "11440,8416,0,Foret profonde, Riverside Road" \
-    --point "8656,8992,0,Foret, Pony Trot Road" --point "6832,7360,0,Bois et etang, KY-163" \
-    --point "6400,11008,0,Foret profonde, Deer Trail Road" --point "4864,5920,0,Bord d'un champ, KY-163" \
-    --point "2944,11776,0,Foret, Echo Creek Road" --point "10192,14032,0,Foret profonde, KY-79" \
-    --point "7648,10864,0,Champ, Pigeon Road au sud" --both --scale 1 --span 480x400 --inset 0 --out /tmp/carte_sites.png
-cp /tmp/carte_sites.png docs/images/carte_sites.png
-python3 -I -B $PNG sheet docs/images/plans_sites.png /tmp/carte_sites_{1,2,3,4,5,6,7,8,9}.png --scale 1 --gap 8 --bg f5f2ea --cols 3
 ```
 
 Les cartes de « Où le trouver » (0.2.7) ont été dessinées par `pz_map.py` avec `--point x,y,z,libellé --by-label` et les coordonnées de « Coordonnées ».
 
 **Avant chaque version :**
 - `luac -p` sur chaque fichier Lua du mod ;
-- `lua dev/test_effect.lua mod/Contents/mods/RetroRayGun/42/media/lua/shared/RetroRayGun/RRG_Effect.lua` doit passer (16 cas) ;
-- `lua dev/test_site.lua mod/Contents/mods/RetroRayGun/42/media` doit passer (20 cas : site, construction, zombies (les quatre tenues), caisse K-7, pistolet de politesse, carte, multijoueur, arrêt brutal, case de la caisse occupée, option coupée avant ou après la construction, options, traductions, syntaxe Kahlua) ; avec `--mutations`, chacune des 42 versions cassées du mod doit le faire échouer ;
-- `lua dev/test_lore.lua mod/Contents/mods/RetroRayGun/42/media` doit passer (papiers : scripts, traductions FR/EN, listes de butin vraiment tirées, affichage, marque du site, options) ;
-- `python3 -I -B dev/find_sites.py --mod` : les neuf endroits du site sont toujours bons sur la carte du jeu installé (à refaire après une mise à jour du jeu) ;
+- `lua dev/test_effect.lua` doit passer (16 cas ; sans argument, il lit `mod/.../RRG_Effect.lua`) ;
 - les appels Lua sont vérifiés contre Umbrella et contre les fonctions de base du jeu (Kahlua et `stdlib.lua`) ;
 - les scripts sont vérifiés contre pz-scripts-data.
 
 ## Sources et outils
 
-Toutes les sources du mod, vérifiées les 27 et 28/11/2026 avec le jeu 42.22.2, et les 29 et 30/11/2026 pour la 0.3.0. Quand elles se contredisent ou se taisent, c'est le code du jeu qui a raison.
+Toutes les sources du mod, vérifiées les 27 et 28/11/2026 avec le jeu 42.22.2. La 0.4.0 retire le site du crash, le pistolet de politesse et les papiers de la 0.3.0 (passés dans Knox Visitor), avec les sources qui ne servaient qu'à eux ; elle n'en ajoute aucune. Quand elles se contredisent ou se taisent, c'est le code du jeu qui a raison.
 
 ### Ressources de tiers
 
@@ -621,10 +406,9 @@ Aucune. Tout ce que contient `mod/` vient de ce dépôt :
 
 - le modèle 3D du pistolet et sa texture sont générés par `make_model.py` ;
 - les icônes, les textures de la cellule, de la boîte et de la revue, l'affiche, l'aperçu et les 16 sons sont générés par `make_assets.py`. Les sons sont synthétisés en Python : aucun son enregistré ni importé ;
-- 0.3.0 : le modèle du pistolet de politesse et sa texture (`make_origin_model.py`), son icône (`icone_propre.py`) et les icônes des six papiers (`papiers_style_c.py`) sont générés par les scripts de `docs/outils/visuels/`, sans aucune image du jeu. Aucun son n'a été ajouté ;
 - les scripts, le Lua, les traductions, `mod.info` et `workshop.txt` sont écrits à la main.
 
-Relancer ces scripts redonne les 37 fichiers binaires de `mod/` à l'octet près (28 jusqu'à la 0.2.8, 9 en 0.3.0 ; vérifié le 30/11/2026 pour ceux de la 0.3.0). Les images de ce README sont générées par les outils cités plus bas, sauf la photo d'écran du test de la 0.2.0, prise par l'auteur.
+Relancer ces scripts redonne les 28 fichiers binaires de `mod/` à l'octet près. Les images de ce README sont générées par les outils cités plus bas, sauf la photo d'écran du test de la 0.2.0, prise par l'auteur.
 
 Le mod réutilise aussi des éléments du jeu, sans les copier. Il les désigne par leur nom, et le jeu les charge depuis ses propres fichiers :
 
@@ -634,14 +418,9 @@ Le mod réutilise aussi des éléments du jeu, sans les copier. Il les désigne 
 | Maillage `WorldItems/HandGunAmmoBox` (boîte de balles) | Boîte de 16 cellules, avec une texture du mod | `RRG_Models.txt` |
 | Maillage `WorldItems/Magazine` | Revue posée au sol, avec une texture du mod | `RRG_Models.txt` |
 | Modèle `Magazine` (maillage et texture du jeu) | Revue tenue en main | `RRG_Items.txt` (`StaticModel`) |
-| Points d'attache `world` et `Bip01_Prop2` du pistolet M9 (modèle `Handgun03`) | Position des deux pistolets dans la main et au sol : valeurs recopiées | `RRG_Models.txt` |
+| Points d'attache `world` et `Bip01_Prop2` du pistolet M9 (modèle `Handgun03`) | Position du pistolet dans la main et au sol : valeurs recopiées | `RRG_Models.txt` |
 | Sons `M9Break`, `M9Drop`, `BulletImpact`, `BoxOfRoundsPlaceAll`, `BoxOfRoundsPlaceOne` | Arme cassée, arme lâchée, impact, boîte posée | `RRG_Items.txt` |
 | Disposition des textures `Battery.png`, `BoxOfRounds38Special.png`, `MagazineElectronics1.png` | Les textures du mod sont dessinées aux mêmes endroits, pour coller aux maillages du jeu. Les images du jeu ne sont pas lues. | `make_assets.py` |
-| Modèles `RecipeClipping`, `Receipt`, `Paperwork1`, `SheetOfPaper`, `Diary1_Open`, `Diary2`, `BusinessCard` | Les six papiers, en main et au sol | `RRG_Lore.txt` |
-| Textures de papier `printMedia/NewspaperPics/paper_stains_1.png`, `paperwrinkle.png`, `paper_wrinkles_1.png` et polices `SdfOldRegular`, `SdfOldBold`, `SdfCaveat` | Fond et écriture des feuilles dans la fenêtre des imprimés | `Translate/*/Print_Media.json` |
-| Symbole de carte `Exclamation` | Marque du site sur la carte du monde | `RRG_Site.lua`, `RRG_SiteClient.lua` |
-| Tuiles du jeu : abris en bâche (`camping_03_*`), tente verte (`camping_04_96` à `camping_04_103`), barbelés (`fencing_01_20`, `fencing_01_21`), sacs de sable (`carpentry_02_12` à `carpentry_02_15`), caisses et fûts de l'armée (`location_military_generic_01_*`), projecteurs (`lighting_outdoor_01_49`, `_51`), brancard (`location_community_medical_01_72`, `_73`), barrage et cônes, sol brûlé (`floors_burnt_01_*`) | Le site du crash | `RRG_SiteServer.lua` |
-| Tenues de zombies `ArmyCamoGreen`, `HazardSuit`, `MadScientist`, `Doctor` et objets du jeu (débris, bûches, matériel des caisses) | Le site du crash | `RRG_SiteServer.lua` |
 
 Les recettes utilisent aussi des objets du jeu (pistolets, pièces électroniques, amplificateurs, ampoule, piles, batteries de voiture), ses actions (`MakingElectrical`, `OpenAmmoBox`, `PlaceAmmoInBox`) et ses animations (`Handgun`, `Run_Weapon2`).
 
@@ -651,7 +430,7 @@ Rangées dans `tools/`, qui n'est pas versionné : à re-télécharger sur une a
 
 | Source | Rôle | Version |
 |---|---|---|
-| [Umbrella](https://github.com/PZ-Umbrella/Umbrella) | API Lua du jeu pour l'éditeur : autocomplétion et erreurs dans VS Code avec l'extension EmmyLua. `.emmyrc.json` (local, non versionné) pointe dessus. Ne signale pas les fonctions Lua standard absentes du jeu (`next`). En 0.3.0, il a servi à vérifier les appels du site, de la carte et du pistolet de politesse (`WorldMapSymbolsV2`, `UIWorldMapV1`–`V3`, `MapItem`, `addZombiesInOutfit`, `sendAddItemToContainer`…). | [release 42.22.2](https://github.com/PZ-Umbrella/Umbrella/releases) (tag 42.22.0, 9/11/2026), la même dans `tools/` |
+| [Umbrella](https://github.com/PZ-Umbrella/Umbrella) | API Lua du jeu pour l'éditeur : autocomplétion et erreurs dans VS Code avec l'extension EmmyLua. `.emmyrc.json` (local, non versionné) pointe dessus. Ne signale pas les fonctions Lua standard absentes du jeu (`next`). | [release 42.22.2](https://github.com/PZ-Umbrella/Umbrella/releases) (tag 42.22.0, 9/11/2026), la même dans `tools/` |
 | [PZ-API-Docs](https://pz-wiki-modding.github.io/PZ-API-Docs/) et ses données [pz-scripts-data](https://github.com/PZ-Wiki-Modding/pz-scripts-data) | Chaque clé de script (objets, recettes, sons, modèles…), avec les clés obsolètes ou inutiles | Site en ligne : 42.22.2. Copie dans `tools/` : données de la 42.21.0 |
 | [ZomboidDecompiler](https://github.com/demiurgeQuantified/ZomboidDecompiler) | Transforme le Java du jeu en code lisible. Dépôt archivé par son auteur. Téléchargé, jamais lancé : le code du jeu est lu avec `dev/jdis.py`. | — |
 | PZwiki (pzwiki.net) | Guides de modding. Bloque la lecture automatique (erreur 403) : à consulter dans le navigateur | — |
@@ -702,24 +481,7 @@ Fichiers lus : scripts vanilla (`media/scripts/generated/`), Lua vanilla (`media
 | Revue : titre noté à la création, « Relire », pas de nouvelle baisse d'ennui à la relecture | `ItemCodeOnCreate.onCreateRecipeMagazine`, `ISReadABook.lua` (`perform`, `complete`), `IsoGameCharacter.ReadLiterature`, `ISInventoryPaneContextMenu.lua`, `ISInventoryPane.lua` |
 | Noms anglais des objets et de l'option du jeu, pour la description Workshop (« Scrap Electronics », « Patrol Revolver », « Firearms Use Damage Chance ») ; noms français des options « Résistance » et « Chances d'infliger des dégâts » | `media/lua/shared/Translate/EN/ItemName.json`, `Sandbox.json`, `media/lua/shared/Translate/FR/Sandbox.json` |
 | Au chargement d'une sauvegarde, le jeu ne change que les options qu'elle contient : une option ajoutée depuis garde sa valeur par défaut (⏳ pas testé en jeu pour ce mod ; le mod prend aussi « activée » si la valeur manque) | `SandboxOptions.load` |
-| **0.3.0** — Sur un serveur, `getCell():getGridSquare` lit la carte chargée par le serveur (`ServerMap`) ; en solo, celle autour du joueur | `IsoCell.getGridSquare` |
-| Poser une tuile et l'envoyer aux joueurs : `IsoObject.new`, `AddTileObject`, `transmitCompleteItemToClients` | `media/lua/server/Map/MapObjects/MOCampfire.lua:55-61` |
-| Créer les conteneurs d'une tuile et les marquer « fouillés » | `media/lua/shared/Moveables/ISMoveableSpriteProps.lua:2486-2488` |
-| `addZombiesInOutfit(x, y, z, nombre, tenue, chance de femme)` ; les tenues `ArmyCamoGreen`, `HazardSuit`, `MadScientist`, `Doctor` existent | `LuaManager$GlobalObject.addZombiesInOutfit`, `media/clothing/clothing.xml` |
-| `sendAddItemToContainer` et `syncHandWeaponFields` n'envoient rien hors d'un serveur | `LuaManager$GlobalObject.sendAddItemToContainer`, `LuaManager$GlobalObject.syncHandWeaponFields` |
-| Le tir d'une arme à feu ne retire la munition que là où `isClient()` est faux, puis envoie l'arme | `media/lua/shared/TimedActions/ISReloadWeaponAction.lua:470-528` |
-| Perte d'état d'une arme : 1 chance sur `ConditionLowerChanceOneIn` à chaque usage | `InventoryItem.damageCheck` |
-| Un objet avec `printMedia` reçoit « Inspecter » ; la fenêtre des imprimés s'ouvre à la fin de la lecture, chez le lecteur | `media/lua/client/ISUI/ISInventoryPaneContextMenu.lua:536-537, 1007-1017`, `media/lua/shared/TimedActions/ISReadABook.lua:193-264` |
-| Donnée `printMedia` des prospectus du jeu | `RecipeCodeHelper.setPrintMediaInfo` |
-| Carte du monde : symboles de `MapItem.getSingleton()`, sauvegardés par `MapItem.SaveWorldMap` ; option `Map.AllowWorldMap` (« Autoriser l'accès à la carte du monde ») | `media/lua/client/ISUI/Maps/ISWorldMap.lua:269, 1491-1494`, `MapItem`, `WorldMapSymbolsV2` (Umbrella), `media/lua/shared/Translate/FR/Sandbox.json` |
-| Texte d'un symbole de carte : « untranslated » = clé traduite à l'affichage (`Translator.getText`), « translated » = montré tel quel ; un personnage illettré voit des `?` | `WorldMapTextSymbol.getTranslatedText` |
-| Un objet posé au sol par `AddWorldInventoryItem(objet, x, y, z)` est envoyé aux joueurs sur un serveur | `IsoGridSquare.AddWorldInventoryItem` |
-| Symbole `Exclamation` ; icône des caisses militaires dans la fenêtre de butin | `media/lua/shared/Definitions/MapSymbolDefinitions.lua:21`, `media/lua/shared/Definitions/ContainerButtonIcons.lua:75` |
-| Conseils de l'écran de chargement : toutes les clés `UI_quick_tip*` (et `UI_quick_tip_joke*`) | `GameLoadingState.loadQuickTipList` |
-| Les tuiles du site existent ; conteneurs : caisses militaires (`militarycrate`), case `camping_04_100` de la tente (`tent`), abris en bâche `camping_03_*` (`shelter`) | `media/tile_definitions/*.tiles.txt` (`dev/pz_tiles.py`) |
-| Les neuf endroits du site : 29 × 29 cases libres en plein air, sans bâtiment à moins de 70 cases, en zone de forêt ou de champ | `media/maps/Muldraugh, KY/` (`.lotheader`, `.lotpack`, `objects.lua`, `worldmap-annotations.lua`), `dev/find_sites.py --mod` |
-| Meubles des pièces où sortent les papiers (comptoirs des réserves militaires et des salles de contrôle, casiers des tentes, casier du prêteur de Louisville) | `.lotheader` et `.lotpack` de la carte, `dev/pz_tiles.py` (relevé fait pour ce README) |
-| Listes de butin des papiers : toutes tirées par des pièces ; chance par meuble | `media/lua/server/Items/Distributions.lua`, `ProceduralDistributions.lua` ; `pz_where.py`, `loot_chance.py` |
+| Conseil de l'écran de chargement : toutes les clés `UI_quick_tip*` | `GameLoadingState.loadQuickTipList` |
 
 ### Sources web du rapport
 
@@ -751,8 +513,6 @@ Lus dans le dossier du Workshop de Steam (`steamapps/workshop/content/108600/<nu
 | [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) (Zed, [GitHub](https://github.com/zed-0xff/ZombieBuddy)) | Lancer le jeu avec ZombieBuddy et `-debug` (son README) |
 | ModTemplate (livré avec le jeu dans `Contents/Java/Workshop/`, copié dans `~/Zomboid/Workshop/`) | Structure d'un élément du Workshop (`workshop.txt`, `preview.png`, `Contents/mods/`). C'est un modèle de mod de carte, sans dossier `42/` ni `common/`. |
 
-Pour la 0.3.0, l'affichage des papiers reprend la méthode du mod Dragon Bloodline, du même auteur (`DBL_Lore.lua`, `DBL_LoreClient.lua`).
-
 ### Outils
 
 Outils du dépôt, en Python standard (`python3 -I -B`) ou en Lua :
@@ -765,23 +525,21 @@ Outils du dépôt, en Python standard (`python3 -I -B`) ou en Lua :
 | `dev/jdis.py` | Désassemble une méthode d'une classe du jeu : `python3 -I -B dev/jdis.py IsoZombie.class isRemoteZombie` |
 | `dev/members.py` | Liste les champs et méthodes d'une classe du jeu |
 | `dev/test_effect.lua` | Simule l'effet du rayon hors jeu, avec le comportement vérifié du jeu : un tir tue (santé 0,5 à 3,8, bras ou jambe, corps, tête, dégâts minuscules), tir ignoré, deux tirs, désintégration visuelle, autre arme, côtés joueur et serveur du multijoueur ; option désactivée (tir qui porte, tir ignoré, mort du tir, zombie contrôlé ailleurs) ; précision du script = celle du mod. Les bugs des 0.2.2 et 0.2.4 y échouent. Lua 5.3 ou plus récent. |
-| `dev/test_site.lua` | 0.3.0. Banc du site : un jeu simulé avec des processus séparés (solo, serveur, deux joueurs), chacun son Lua comme Kahlua, son ModData, sa carte et son réseau ; le site tiré et construit une fois, les zombies, la caisse K-7, le pistolet de politesse (un par compte, charges, recharge, pas d'usure, « Décharger » refusé), la marque sur la carte (avec le rapport exigé par le serveur), l'arrêt brutal, la case de la caisse K-7 occupée, l'option coupée avant ou après la construction, les quatre tenues des zombies, les options, les traductions, la syntaxe Kahlua : 20 cas. `--mutations` : 42 versions cassées du mod, toutes doivent échouer. |
-| `dev/test_lore.lua` | 0.3.0. Banc des papiers : scripts, traductions FR/EN, icônes et modèles du jeu, listes de butin vraiment tirées (avec `loot_chance.py`), affichage dans un monde simulé, marque du site, option, caisse du site, chaînes ASCII. |
-| `dev/find_sites.py` | 0.3.0. Cherche ou vérifie les endroits du site dans les fichiers de carte du jeu (cases libres, sol naturel, zones, bâtiments, villes, routes) : `--mod` vérifie les neuf endroits du mod |
-| `dev/pz_tiles.py` | 0.3.0. Lit les définitions de tuiles du jeu (nom → propriétés), pour `find_sites.py` et pour vérifier les tuiles du site |
 | `dev/analyse_sons.py` | Dit si un son est une note ou un bruit (part d'énergie des bandes les plus fortes) |
-| `docs/outils/visuels/` | 0.3.0. Pistolet de politesse (`make_origin_model.py`, `icone_propre.py`), icônes des papiers (`papiers_style_c.py`), planches de choix montrées au joueur, petit moteur de rendu (`rendu3d.py`) ; pour ce README : `rendu_deux_pistolets.py`, `plan_site.lua` et `plan_site.py`. Voir [leur README](docs/outils/visuels/README.md). |
-| `docs/recherche/outils/` | 0.3.0. `croquis_epave.py` et `croquis_pistolet.py` : croquis des pistes de l'épave et du pistolet d'origine pour les recherches (`docs/recherche/images/`), rendus maison, aucune image du jeu |
+| `docs/outils/visuels/` | Historique (0.3.0, passé dans Knox Visitor en 0.4.0). Pistolet de politesse (`make_origin_model.py`, `icone_propre.py`), icônes des papiers (`papiers_style_c.py`), planches de choix montrées au joueur, petit moteur de rendu (`rendu3d.py`), images du README de la 0.3.0 (`rendu_deux_pistolets.py`, `plan_site.lua`, `plan_site.py`). Ils travaillent sur les fichiers du tag `v0.3.0`. Voir [leur README](docs/outils/visuels/README.md). |
+| `docs/recherche/outils/` | Historique (0.3.0). `croquis_epave.py` et `croquis_pistolet.py` : croquis des pistes de l'épave et du pistolet d'origine pour les recherches (`docs/recherche/images/`), rendus maison, aucune image du jeu |
 
 Outils de documentation, hors du dépôt (skill `pz-mod-docs` de Claude Code) :
 - `pz_where.py` : liste de butin → pièces → villes et coordonnées, pour « Où le trouver » ;
 - `loot_chance.py` : chance par meuble, calculée comme le jeu (choix de la liste, tirages, préréglage Apocalypse) ;
-- `pz_map.py` : les cartes de « Où le trouver », dessinées depuis les fichiers de carte du jeu (`worldmap.xml`, `streets.xml`), avec `--point x,y,z,libellé --by-label` et les coordonnées de « Coordonnées » ; en 0.3.0, la carte et les plans des neuf endroits du site ;
-- `pz_lotheader.py` : lecture des pièces de la carte (utilisé par `dev/find_sites.py` et pour compter les meubles des pièces des papiers) ;
+- `pz_map.py` : les cartes de « Où le trouver », dessinées depuis les fichiers de carte du jeu (`worldmap.xml`, `streets.xml`), avec `--point x,y,z,libellé --by-label` et les coordonnées de « Coordonnées » ;
+- `pz_lotheader.py` : lecture des pièces de la carte ;
 - `png_tools.py` : agrandit les icônes sans flou, planches d'images ;
 - `check_readme.py` : contrôle final du README.
 
 ### Recherches
+
+Historique : ces recherches ont mené au site du crash de la 0.3.0, passé dans le mod Knox Visitor en 0.4.0. La 0.4.0 n'a pas suivi la suite de ce plan.
 
 - [Plan des versions 0.3 et 0.4](docs/plan_0.3.md) : les choix du joueur (histoire, ampleur, épave, pistolet d'origine).
 - [01 — Histoire du crash](docs/recherche/01_histoire_crash.md), [02 — Faisabilité du site](docs/recherche/02_faisabilite_site.md), [03 — Jeu et visuel](docs/recherche/03_jeu_et_visuel.md) (2026-11-29), avec leurs [croquis](docs/recherche/images/).
@@ -792,7 +550,7 @@ Après chaque test, ces fichiers sont lus en lecture seule. Les résultats vont 
 
 | Fichier | Ce qu'on y trouve |
 |---|---|
-| `~/Zomboid/console.txt` | Journal de la dernière partie, avec les lignes `[RetroRayGun]` (celles des tirs en mode `-debug`, celles du site toujours) |
+| `~/Zomboid/console.txt` | Journal de la dernière partie, avec les lignes `[RetroRayGun]` (celles des tirs en mode `-debug`) |
 | `~/Zomboid/Logs/<date>_DebugLog.txt` | Le même journal, avec l'heure de chaque ligne : sert à savoir quelle version du mod était chargée |
 | `~/Zomboid/Saves/<mode>/<partie>/players.db` | Recettes connues du personnage (le jeu n'écrit rien dans le journal quand on lit une revue) |
 | `~/Zomboid/Saves/<mode>/<partie>/map_sand.bin` | Options de la partie |

@@ -1,7 +1,7 @@
 """Icône 32 x 32 d'un pistolet rendu depuis son modèle 3D : exactement la méthode de make_assets.py du mod
 (gun_view, rendu 4x avec preview_model.render, réduction pondérée par l'opacité, seuil d'alpha 110, contour 1 px
 gris-bleu (40, 44, 58)). preview_model.py est importé (lecture seule) depuis le dossier du mod.
-    python3 -I -B icone_pistolet.py <modele.x> <texture.png> <sortie.png> [dossier RetroRayGun]"""
+    python3 -I -B icone_pistolet.py <modele.x> <texture.png> <sortie.png> [dossier du dépôt KnoxVisitor-RayGun]"""
 import os, sys, struct, zlib
 x, tex, out = sys.argv[1:4]
 repo = sys.argv[4] if len(sys.argv) > 4 else os.path.expanduser("~/Documents/Dev/Repo/Projet/KnoxVisitor-RayGun")
