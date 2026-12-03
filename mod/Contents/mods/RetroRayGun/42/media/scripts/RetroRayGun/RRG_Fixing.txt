@@ -1,6 +1,7 @@
 /*
     Retro Ray Gun : réparer le pistolet (clic droit sur l'arme abîmée, « Réparer »).
     Avec un autre pistolet à rayons, ou avec 3 débris électroniques ; Électricité 4 requise.
+    Le pistolet de 1954 (0.5.0) : avec 1 Amplificateur ; Électricité 2 requise.
     Comme le jeu et les autres mods, les réparations sont déclarées dans le module Base.
 */
 module Base
@@ -10,5 +11,12 @@ module Base
         Require = RetroRayGun.RayGun,
         Fixer = RetroRayGun.RayGun; Electricity=4,
         Fixer = Base.ElectronicsScrap=3; Electricity=4,
+    }
+
+    /* Le pistolet de 1954 (0.5.0) : avec 1 Amplificateur ; Électricité 2, comme pour le finir. */
+    fixing Fix RRG_RayPistol1954
+    {
+        Require = RetroRayGun.RayPistol1954,
+        Fixer = Base.Amplifier; Electricity=2,
     }
 }

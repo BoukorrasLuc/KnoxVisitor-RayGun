@@ -5,7 +5,7 @@
     "Sandbox_RetroRayGun_DisintegrateChance": "Disintegration chance (%%)",
     "Sandbox_RetroRayGun_DisintegrateChance_tooltip": "With One shot kills a zombie: chance that a zombie killed by the ray falls with the disintegration effect (longer flash and crackle). Without it: chance that a ray gun shot that wounds a zombie kills it outright; shots whose damage the game ignores (Firearms Use Damage Chance option) never disintegrate. Zombies killed by the ray always turn into skeletons.",
     "Sandbox_RetroRayGun_DamageMultiplier": "Ray gun damage multiplier",
-    "Sandbox_RetroRayGun_DamageMultiplier_tooltip": "Multiplies the ray gun's damage. 1 = normal. Existing ray guns update when picked up. With One shot kills a zombie, it changes nothing against zombies.",
+    "Sandbox_RetroRayGun_DamageMultiplier_tooltip": "Multiplies the damage of the ray gun and the 1954 ray pistol. 1 = normal. Existing guns update when picked up. With One shot kills a zombie, it changes nothing against zombies.",
     "Sandbox_RetroRayGun_LootMultiplier": "Ray gun loot multiplier",
-    "Sandbox_RetroRayGun_LootMultiplier_tooltip": "Multiplies how often the ray gun, energy cells, energy cell boxes and the ray gun magazine are found. Does not change the cells or box found next to a ray gun. 0 = never, 1 = normal."
+    "Sandbox_RetroRayGun_LootMultiplier_tooltip": "Multiplies how often the ray gun, the unfinished 1954 ray pistol, energy cells, energy cell boxes and the ray gun magazine are found. Does not change the cells or box found next to a ray gun. 0 = never, 1 = normal."
 }

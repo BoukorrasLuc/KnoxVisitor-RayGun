@@ -45,9 +45,9 @@ local function onTick()
     end
 end
 
--- Un tir (le jeu déclenche cet événement au moment où le coup part).
+-- Un tir (le jeu déclenche cet événement au moment où le coup part), d'une des deux armes à rayon.
 local function onWeaponSwingHitPoint(character, weapon)
-    if not weapon or weapon:getFullType() ~= RRG.WEAPON then return end
+    if not RRG.isRayWeapon(weapon) then return end
     addFlash(character:getX(), character:getY(), character:getZ(), 0.25, 1.0, 0.35, 5, 140)
 end
 

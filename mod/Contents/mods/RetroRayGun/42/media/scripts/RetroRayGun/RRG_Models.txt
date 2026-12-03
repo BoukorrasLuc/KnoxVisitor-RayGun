@@ -41,6 +41,56 @@ module RetroRayGun
         }
     }
 
+    /*
+        Le pistolet de 1954 (0.5.0), fait dans Blender : dev/blender/pistolet1954.py écrit les maillages
+        (media/models_X/RetroRayGun/RayPistol1954*.x), les textures et dev/blender/pistolet1954_mesures.json,
+        d'où viennent les nombres ci-dessous (le banc dev/test_1954.lua les compare).
+        Même repère que le M9 du jeu (Handgun03) ; le bas de la crosse est calé sur celui du M9 : Bip01_Prop2
+        (dans la main) est celui du M9.
+          muzzle : bord du réflecteur, sur l'axe du canon.
+          world  : couché au sol sur le côté gauche, le côté droit (les coupelles) en l'air. Pour une arme, le
+                   jeu tourne le modèle de (0, 180, 90) puis applique l'inverse de « world »
+                   (ItemModelRenderer.init, 42.22.2) : offset x = le x le plus grand du modèle, rotate 180 0 180,
+                   comme le Marteau du jeu (models_weapons.txt).
+        L'objet inachevé n'est pas une arme : le jeu ne fait pas ce premier demi-tour. Son « world » le refait :
+        rotate 0 0 90 = (180 0 180) suivi de (0 180 90) ; il se couche donc exactement comme le pistolet fini.
+    */
+    model RayPistol1954
+    {
+        mesh = RetroRayGun/RayPistol1954,
+        texture = RetroRayGun/RayPistol1954,
+
+        attachment muzzle
+        {
+            offset = 0.0 0.1333 -0.0184,
+            rotate = -90.0 0.0 0.0,
+        }
+
+        attachment world
+        {
+            offset = 0.0133 0.0542 0.0,
+            rotate = 180.0 0.0 180.0,
+        }
+
+        attachment Bip01_Prop2
+        {
+            offset = -0.0338 0.0424 0.0,
+            rotate = 90.0008 1.1964 -90.0396,
+        }
+    }
+
+    model RayPistol1954Unfinished
+    {
+        mesh = RetroRayGun/RayPistol1954Unfinished,
+        texture = RetroRayGun/RayPistol1954Unfinished,
+
+        attachment world
+        {
+            offset = 0.0133 0.0542 0.0,
+            rotate = 0.0 0.0 90.0,
+        }
+    }
+
     model EnergyCell
     {
         mesh = WorldItems/Battery,

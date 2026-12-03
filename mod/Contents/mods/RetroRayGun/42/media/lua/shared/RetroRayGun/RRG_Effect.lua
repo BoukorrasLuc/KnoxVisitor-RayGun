@@ -15,11 +15,21 @@
 -- Ce fichier est dans shared/ : en multijoueur, l'événement de coup arrive chez le tireur, sur le
 -- serveur et chez les joueurs proches ; chacun applique le même effet. Le cadavre garde l'état
 -- squelette (le jeu le sauvegarde).
+--
+-- Deux armes tirent ce rayon (0.5.0) : le pistolet à rayons et le pistolet de 1954, son « petit frère »
+-- (même rayon, corps de jouet : voir RRG_Items.txt). Elles sont reconnues par leur nom complet.
 
 RetroRayGun = RetroRayGun or {}
 local RRG = RetroRayGun
 
 RRG.WEAPON = "RetroRayGun.RayGun"
+RRG.PISTOL_1954 = "RetroRayGun.RayPistol1954"
+RRG.RAY_WEAPONS = { [RRG.WEAPON] = true, [RRG.PISTOL_1954] = true }
+
+-- Vrai pour un objet qui tire le rayon (n'importe quel objet du jeu, ou nil).
+function RRG.isRayWeapon(item)
+    return item ~= nil and RRG.RAY_WEAPONS[item:getFullType()] == true
+end
 
 -- Lignes de test dans ~/Zomboid/console.txt, seulement quand le jeu est lancé avec -debug.
 local function debugLog(msg)
@@ -116,7 +126,7 @@ local pendingCount = 0
 -- Appelé AVANT que le jeu applique les dégâts du coup.
 local function onWeaponHitCharacter(attacker, target, weapon, damage)
     if not instanceof(target, "IsoZombie") or target:isDead() then return end
-    local isRay = weapon ~= nil and weapon:getFullType() == RRG.WEAPON
+    local isRay = RRG.isRayWeapon(weapon)
     if not isRay then
         -- Touché ensuite par une autre arme : ce ne sera pas un « kill » du rayon.
         if target:hasModData() then
@@ -249,12 +259,13 @@ Events.OnZombieDead.Add(onZombieDead)
 
 ---------------------------------------------------------------------------------------------------
 -- Option de partie « multiplicateur de dégâts ».
--- Le script de l'arme est modifié au démarrage (pour les pistolets créés ensuite), et chaque
--- pistolet existant est mis à jour quand on le prend en main (un pistolet sauvegardé garde ses
+-- Le script de chaque arme à rayon est modifié au démarrage (pour les pistolets créés ensuite), et
+-- chaque pistolet existant est mis à jour quand on le prend en main (un pistolet sauvegardé garde ses
 -- propres dégâts). Avec « Un tir tue un zombie », il ne change plus rien contre les zombies (un tir
 -- qui porte tue quels que soient les dégâts) ; il compte encore contre les joueurs.
 
-local baseMin, baseMax
+-- Dégâts du script avant le multiplicateur, par arme : nom complet -> { min, max }.
+local baseDamage = {}
 
 local function damageMultiplier()
     local m = tonumber(RRG.sandbox("DamageMultiplier", 1.0)) or 1.0
@@ -263,31 +274,38 @@ local function damageMultiplier()
 end
 
 local function applyScriptDamage()
-    local item = ScriptManager.instance:getItem(RRG.WEAPON)
-    if not item then return end
-    if not baseMin then
-        baseMin, baseMax = item:getMinDamage(), item:getMaxDamage()
-    end
     local m = damageMultiplier()
-    item:DoParam("MinDamage = " .. string.format("%.3f", baseMin * m))
-    item:DoParam("MaxDamage = " .. string.format("%.3f", baseMax * m))
+    for fullType in pairs(RRG.RAY_WEAPONS) do
+        local item = ScriptManager.instance:getItem(fullType)
+        if item then
+            local b = baseDamage[fullType]
+            if not b then
+                b = { item:getMinDamage(), item:getMaxDamage() }
+                baseDamage[fullType] = b
+            end
+            item:DoParam("MinDamage = " .. string.format("%.3f", b[1] * m))
+            item:DoParam("MaxDamage = " .. string.format("%.3f", b[2] * m))
+        end
+    end
 end
 
--- Précision de base du pistolet : même valeur que HitChance dans RRG_Items.txt (vérifié par
--- dev/test_effect.lua). Un pistolet sauvegardé garde sa propre précision (HandWeapon.save) : ceux
--- d'avant la 0.2.8 ont encore 50 et sont mis à jour quand on les prend en main.
+-- Précision de base des armes à rayon : même valeur que HitChance dans RRG_Items.txt, pour les deux
+-- armes (vérifié par dev/test_effect.lua et dev/test_1954.lua). Un pistolet sauvegardé garde sa propre
+-- précision (HandWeapon.save) : ceux d'avant la 0.2.8 ont encore 50 et sont mis à jour quand on les
+-- prend en main.
 RRG.HIT_CHANCE = 90
 
 local function onEquipPrimary(character, item)
-    if not item or item:getFullType() ~= RRG.WEAPON then return end
+    if not RRG.isRayWeapon(item) then return end
     if item:getHitChance() < RRG.HIT_CHANCE then
         item:setHitChance(RRG.HIT_CHANCE)
         debugLog("old ray gun: hit chance set to " .. RRG.HIT_CHANCE)
     end
-    if not baseMin then return end
+    local b = baseDamage[item:getFullType()]
+    if not b then return end
     local m = damageMultiplier()
-    item:setMinDamage(baseMin * m)
-    item:setMaxDamage(baseMax * m)
+    item:setMinDamage(b[1] * m)
+    item:setMaxDamage(b[2] * m)
 end
 
 Events.OnInitGlobalModData.Add(applyScriptDamage)

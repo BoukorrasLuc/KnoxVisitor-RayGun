@@ -4,6 +4,8 @@
     - Assembler le pistolet : recette à apprendre, avec la revue RetroRayGun.RayGunMagazine
       (ou automatiquement au niveau 8 en Électricité, comme la radio HAM du jeu).
       L'arme fabriquée hérite de l'état du pistolet utilisé.
+    - Finir le pistolet de 1954 (0.5.0) : le jouet inachevé + 2 amplificateurs + 1 fil électrique, Électricité 2,
+      connue de tous.
     - Cellules : on paie avec la CHARGE d'une pile, pas avec la pile entière. Pour un objet qui
       se vide, le nombre demandé compte des utilisations : une pile en a environ 142
       (UseDelta 0.007), donc 71 = la moitié. Une batterie de voiture en a 100 000
@@ -36,6 +38,30 @@ module RetroRayGun
         outputs
         {
             item 1 RetroRayGun.RayGun,
+        }
+    }
+
+    /* Finir le pistolet de 1954 (0.5.0) : il ne lui manque que les deux amplis (et un bout de fil). Connue de
+       tous, sans revue : le jouet montre lui-même ce qui manque (« 2 amplis », au crayon, sur le ruban).
+       Électricité 2 seulement : tout le reste est déjà monté. */
+    craftRecipe RRG_FinishRayPistol1954
+    {
+        timedAction = MakingElectrical,
+        time = 200,
+        Tags = InHandCraft,
+        category = Electrical,
+        SkillRequired = Electricity:2,
+        xpAward = Electricity:15,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeVeryLight],
+            item 1 [RetroRayGun.RayPistol1954Unfinished],
+            item 2 [Base.Amplifier] flags[NoBrokenItems],
+            item 1 [Base.ElectricWire],
+        }
+        outputs
+        {
+            item 1 RetroRayGun.RayPistol1954,
         }
     }
 

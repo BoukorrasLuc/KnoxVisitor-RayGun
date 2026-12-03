@@ -39,6 +39,16 @@ local LOOT = {
         { 0.3, "CrateMagazines" },         -- caisses de magazines
         { 0.5, "TestingLab" },
     },
+    -- Le pistolet de 1954 (0.5.0), inachevé : un vieux jouet, un souvenir, rangé là où on garde les vieilles
+    -- choses (comme le pistolet à amorces du jeu). Jamais le pistolet fini : on le finit soi-même.
+    -- Pas "JunkHoard" : en 42.22.2, les pièces « hoarder » des maisons d'accumulateurs ne sont sur aucune carte
+    -- (ni .lotheader ni sous-sol .pzby) ; la liste n'est tirée que par des pièces ordinaires (cuisines, salons).
+    ["RetroRayGun.RayPistol1954Unfinished"] = {
+        { 0.6, "Antiques" },               -- objets anciens : grenier, placards, salons, vitrine des prêteurs sur gages
+        { 0.4, "CrateToys" },              -- coffres et cartons à jouets : grenier, chambre d'enfant, garage
+        { 0.3, "PawnShopCases" },          -- étagères des prêteurs sur gages
+        { 0.1, "ComicStoreCounter" },      -- comptoir des magasins de BD
+    },
 }
 
 local PREFIX = "RetroRayGun."

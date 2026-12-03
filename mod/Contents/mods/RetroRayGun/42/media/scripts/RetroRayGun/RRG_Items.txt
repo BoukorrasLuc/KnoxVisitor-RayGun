@@ -132,6 +132,110 @@ module RetroRayGun
         DoubleClickRecipe = RetroRayGun.RRG_OpenEnergyCellBox,
     }
 
+    /* Le pistolet de 1954 (0.5.0), inachevé : le pistolet à rayons d'un enfant, monté en 1954 sur un jouet en
+       tôle d'après une émission de télé, jamais fini. Un souvenir (Memento), comme le pistolet à amorces du jeu
+       (Base.Revolver_CapGun) ; on le trouve dans les greniers, les objets anciens, les coffres à jouets
+       (lua/server/RetroRayGun/RRG_Loot.lua). Pas une arme : on le finit avec la recette RRG_FinishRayPistol1954
+       (2 amplificateurs, 1 fil électrique). Posé au sol, il se couche comme le pistolet fini (RRG_Models.txt). */
+    item RayPistol1954Unfinished
+    {
+        DisplayCategory = Memento,
+        ItemType = base:normal,
+        Weight = 0.6,
+        Icon = RRG_RayPistol1954Unfinished,
+        Tooltip = Tooltip_RRG_RayPistol1954Unfinished,
+        MetalValue = 12.0,
+        WorldStaticModel = RetroRayGun.RayPistol1954Unfinished,
+        Tags = base:ismemento;base:hasmetal,
+    }
+
+    /* Le pistolet de 1954, fini avec 2 amplis : « le petit frère » du pistolet à rayons (choix du joueur,
+       03/12/2026). Le même rayon (lua/shared/RetroRayGun/RRG_Effect.lua : un tir tue, squelette,
+       désintégration), les mêmes cellules et les mêmes sons ; un corps de jouet :
+       - 4 cellules par charge (MaxAmmo, au lieu de 8) ;
+       - portée 12 (MaxRange, au lieu de 16) ;
+       - s'use deux fois plus vite : 1 chance sur 40 de perdre un point d'état à chaque tir (au lieu de 80 ;
+         pour une arme à feu, le jeu ne compte pas la compétence Entretien : InventoryItem.damageCheck appelé
+         par CombatManager.attackCollisionCheck, 42.22.2) ;
+       - plus léger (0,8) ; se répare avec 1 Amplificateur (RRG_Fixing.txt) ; pas de recherche de recette.
+       HitChance 90 comme le pistolet à rayons (voir plus haut). */
+    item RayPistol1954
+    {
+        DisplayCategory = Weapon,
+        ItemType = base:weapon,
+        Weight = 0.8,
+        Icon = RRG_RayPistol1954,
+        Tooltip = Tooltip_RRG_RayPistol1954,
+        AimingPerkCritModifier = 6,
+        AimingPerkHitChanceModifier = 4,
+        AimingPerkMinAngleModifier = 0.05,
+        AimingPerkRangeModifier = 0,
+        AimReleaseSound = RRG_AimRelease,
+        Aimingtime = 25,
+        AmmoBox = RetroRayGun.EnergyCellBox,
+        AmmoType = retroraygun:energy_cell,
+        AttachmentType = Holster,
+        BreakSound = CapGunRevolverBreak,
+        BringToBearSound = RRG_BringToBear,
+        ClickSound = RRG_EmptyFizzle,
+        ConditionLowerChanceOneIn = 40,
+        ConditionMax = 10,
+        CritDmgMultiplier = 4.0,
+        CriticalChance = 20.0,
+        DoorDamage = 5,
+        DropSound = CapGunRevolverDrop,
+        EjectAmmoSound = RRG_CellOut,
+        EjectAmmoStartSound = RRG_HatchOpen,
+        EjectAmmoStopSound = RRG_HatchClose,
+        EquipSound = RRG_PowerUp,
+        HaveChamber = false,
+        HitChance = 90,
+        HitSound = BulletImpact,
+        ImpactSound = null,
+        InsertAmmoSound = RRG_CellIn,
+        InsertAmmoStartSound = RRG_HatchOpen,
+        InsertAmmoStopSound = RRG_HatchClose,
+        IsAimedFirearm = true,
+        JamGunChance = 0,
+        KnockBackOnNoDeath = true,
+        MaxAmmo = 4,
+        MaxDamage = 1.4,
+        MaxHitcount = 1,
+        MaxRange = 12.0,
+        MinSightRange = 2,
+        MaxSightRange = 6.0,
+        MetalValue = 15.0,
+        MinAngle = 0.95,
+        MinDamage = 0.9,
+        MinRange = 0.61,
+        MinimumSwingtime = 0.5,
+        NPCSoundBoost = 1.0,
+        Projectilecount = 1,
+        PushBackMod = 0.3,
+        Ranged = true,
+        RecoilDelay = 12,
+        Reloadtime = 30,
+        RunAnim = Run_Weapon2,
+        ShellFallSound = RRG_CoolDown,
+        SoundGain = 1.0,
+        SoundRadius = 50,
+        SoundVolume = 40,
+        SplatBloodOnNoDeath = false,
+        SplatNumber = 1,
+        SplatSize = 1,
+        StopPower = 8.0,
+        SubCategory = Firearm,
+        SwingAmountBeforeImpact = 0.0,
+        SwingAnim = Handgun,
+        SwingSound = RRG_RayGunShoot,
+        Swingtime = 0.5,
+        UnequipSound = RRG_PowerDown,
+        UseEndurance = false,
+        WeaponReloadType = revolver,
+        WeaponSprite = RetroRayGun.RayPistol1954,
+        Tags = base:hasmetal;base:firearm,
+    }
+
     /* La revue qui apprend à assembler le pistolet (calquée sur les magazines d'électronique du jeu).
        OnCreate, comme les revues du jeu : note le titre de la revue, pour « Relire » et « Lu(e) récemment » ;
        une revue déjà lue ne réduit plus l'ennui. Ne vaut que pour les revues créées depuis la 0.2.7. */
