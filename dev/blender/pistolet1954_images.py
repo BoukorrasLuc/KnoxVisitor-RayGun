@@ -5,8 +5,8 @@ pistolet1954.py (dev/blender/rendus/). Lancé dans Blender pour avoir numpy :
 
 Écrit :
   mod/.../media/textures/Item_RRG_RayPistol1954Unfinished.png, Item_RRG_RayPistol1954.png   (icônes du jeu)
-  docs/images/rendu_pistolet1954.png       les deux états debout 3/4, caméra du jeu, fond transparent
-  docs/images/pistolet1954_au_sol.png      les deux états posés au sol, côté droit en l'air
+  docs/images/rendu_pistolet1954.png       les deux états debout 3/4, caméra du jeu (gros plans), fond transparent
+  docs/images/pistolet1954_au_sol.png      les deux états posés au sol, côté droit en l'air, avec leur ombre
   dev/blender/rendus/*_icone_x8.png        icônes agrandies 8 fois (contrôle)
 Les icônes agrandies du README (docs/images/icone_pistolet1954*.png) sont faites ensuite par png_tools.py du skill
 pz-mod-docs (voir le README, « Pour développer »).
@@ -144,16 +144,18 @@ def icon32(src, mask, finished, colours=9):
     return out
 
 
-def crop(img, margin=12):
-    a = img[..., 3] > 6
+def crop(img, margin=12, seuil=6):
+    a = img[..., 3] > seuil
     ys, xs = np.nonzero(a)
     y0, y1 = max(0, ys.min() - margin), min(img.shape[0], ys.max() + margin + 1)
     x0, x1 = max(0, xs.min() - margin), min(img.shape[1], xs.max() + margin + 1)
     return img[y0:y1, x0:x1]
 
 
-def side_by_side(paths, gap=40):
-    imgs = [crop(load(p)) for p in paths]
+def side_by_side(paths, gap=40, seuil=6, largeur=None):
+    imgs = [crop(load(p), seuil=seuil) for p in paths]
+    if largeur:
+        imgs = [resize(i, largeur, int(round(i.shape[0] * largeur / i.shape[1]))) for i in imgs]
     H = max(i.shape[0] for i in imgs)
     W = sum(i.shape[1] for i in imgs) + gap * (len(imgs) - 1)
     out = np.zeros((H, W, 4), np.float32)
@@ -174,7 +176,8 @@ if __name__ == "__main__":
         pngio.write(os.path.join(MEDIA, "textures", "Item_RRG_%s.png" % nom), ic)
         pngio.write(os.path.join(REN, nom + "_icone_x8.png"), pngio.up(ic, 8))
     pngio.write(os.path.join(DOC, "rendu_pistolet1954.png"),
-                side_by_side([os.path.join(REN, n + "_jeu.png") for n, _ in ETATS]))
+                side_by_side([os.path.join(REN, n + "_gros_plan.png") for n, _ in ETATS], largeur=560))
+    # l'ombre au sol s'étale : on coupe là où elle devient presque invisible
     pngio.write(os.path.join(DOC, "pistolet1954_au_sol.png"),
-                side_by_side([os.path.join(REN, n + "_sol.png") for n, _ in ETATS]))
+                side_by_side([os.path.join(REN, n + "_sol.png") for n, _ in ETATS], seuil=40))
     print("[pistolet1954_images] fini")
