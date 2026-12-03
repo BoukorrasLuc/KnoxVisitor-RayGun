@@ -4,9 +4,11 @@
 
 Un pistolet à rayons des années 50, à trouver ou à fabriquer. **Un tir qui porte tue le zombie**, même dans un bras ou une jambe (option de partie, activée par défaut), et le zombie tué par le rayon tombe en squelette ; certains se désintègrent. Il se recharge avec des cellules d'énergie, fabriquées avec la charge d'une pile ou d'une batterie de voiture.
 
+**Nouveau en 0.5.0 (en préparation) : le pistolet de 1954.** Le pistolet à rayons d'un enfant, monté en 1954 sur un jouet en tôle d'après une émission de télé, et jamais fini : il lui manque deux amplis. On le trouve rarement dans un grenier, un coffre à jouets ou la vitrine d'un prêteur sur gages. Avec 2 Amplificateurs et 1 Fil électrique, il tire le même rayon que le pistolet à rayons, dans un corps de jouet.
+
 Il va avec le mod **Knox Visitor**, facultatif : dans l'histoire, c'est le pistolet à rayons des bricoleurs, monté d'après une revue pulp de 1954 ; les visiteurs de Knox Visitor portent leur propre version, bien meilleure, le Rayon du Visiteur (voir [La série Knox Visitor](#la-série-knox-visitor)).
 
-Version **0.4.4** · jeu 42.22 et plus (testé en 42.22.2 ; le code du pistolet est celui de la 0.2.8 : la 0.4.1 a changé son aspect, la 0.4.2 son nom dans la liste des mods, la 0.4.3 ses textes d'histoire, la 0.4.4 son butin (plus de revue de 1954 sur les présentoirs) ; la 0.4.1 se charge sans erreur (01/12/2026), le pistolet repeint n'a pas encore été vu en jeu ⏳) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
+Version **0.4.4** publiée ; **0.5.0 en préparation** sur cette branche : le pistolet de 1954, pas encore vu en jeu ⏳ (`modversion` passera à 0.5.0 à la sortie) · jeu 42.22 et plus (testé en 42.22.2 ; le rayon est celui de la 0.2.8, que la 0.5.0 donne aussi au pistolet de 1954 ; la 0.4.1 a changé l'aspect du pistolet à rayons, la 0.4.2 son nom dans la liste des mods, la 0.4.3 ses textes d'histoire, la 0.4.4 son butin (plus de revue de 1954 sur les présentoirs) ; la 0.4.1 se charge sans erreur (01/12/2026), le pistolet repeint n'a pas encore été vu en jeu ⏳) · solo (multijoueur : prévu mais jamais testé, voir [Multijoueur](#multijoueur)).
 Identifiants : Mod ID `RetroRayGun` (nom dans la liste des mods : « Knox Retro Ray Gun ») · Workshop ID : pas encore publié.
 L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -18,6 +20,17 @@ L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md)
 | <img src="docs/images/icone_cellule.png" width="64" alt="Icône de la cellule d'énergie"> | **Cellule d'énergie** (`RetroRayGun.EnergyCell`) | La munition. |
 | <img src="docs/images/icone_boite.png" width="64" alt="Icône de la boîte de cellules"> | **Boîte de cellules d'énergie** (`RetroRayGun.EnergyCellBox`) | 16 cellules. Double-clic pour l'ouvrir. |
 | <img src="docs/images/icone_revue.png" width="64" alt="Icône de la revue"> | **Récits palpitants du pistolet à rayons, vol. 1** (`RetroRayGun.RayGunMagazine`) | Revue pulp : la lire apprend à assembler le pistolet. |
+| <img src="docs/images/icone_pistolet1954_inacheve.png" width="64" alt="Icône du pistolet à rayons de 1954 inachevé : un jouet en tôle crème et rouge, deux coupelles vides sur le dessus"> | **Pistolet à rayons de 1954 (inachevé)** (`RetroRayGun.RayPistol1954Unfinished`) | Nouveau (0.5.0). Un souvenir : le jouet en tôle d'un enfant de 1954, avec deux coupelles vides. Se finit avec 2 Amplificateurs. |
+| <img src="docs/images/icone_pistolet1954.png" width="64" alt="Icône du pistolet à rayons de 1954 terminé : deux amplis sombres posés sur le dessus"> | **Pistolet à rayons de 1954** (`RetroRayGun.RayPistol1954`) | Nouveau (0.5.0). Le même rayon que le pistolet à rayons, dans un corps de jouet : 4 cellules, portée 12, s'use deux fois plus vite. |
+
+**Le pistolet de 1954 (0.5.0, en préparation).** Le 03/12/2026, sur une page de choix, le joueur a pris la version « tôle lithographiée » parmi trois, et « le petit frère » pour ce qu'il fait une fois fini :
+- un jouet en tôle des années 50, imprimé crème, rouge passé et gris-bleu, usé jusqu'au métal ; l'enfant a riveté deux coupelles de tôle sur le dessus, pour les amplis ;
+- inachevé : les deux coupelles sont vides et deux fils pendent ; sur la crosse, un bout de ruban adhésif porte, au crayon, « 2 amplis » ;
+- terminé : un ampli rond dans chaque coupelle, comme l'Amplificateur du jeu.
+
+![Rendu 3D du pistolet à rayons de 1954 : à gauche inachevé (deux coupelles de tôle vides, deux fils), à droite terminé (deux amplis ronds posés dans les coupelles)](docs/images/rendu_pistolet1954.png)
+
+*Le pistolet de 1954, inachevé à gauche, terminé à droite. Rendu Blender (`dev/blender/pistolet1954.py`) avec la caméra du jeu, en gros plan ; la texture fait 128 x 128, comme en jeu.*
 
 **Nouvelle peinture en 0.4.1.** Le pistolet, ses cellules, leur boîte et la revue sont repeints dans l'esprit du jeu : un vieil objet des années 50, usé et sali, aux couleurs passées, sans couleur fluo. C'est la version « émail passé », choisie par le joueur le 01/12/2026 parmi trois :
 - le pistolet : émail rouge passé, petits éclats aux arêtes, chromes ternis et rayés, verres verts éteints ;
@@ -39,6 +52,10 @@ L'état des tests en jeu de chaque version est dans [CHANGELOG.md](CHANGELOG.md)
 
 *La couverture de la revue, visible quand elle est posée au sol. En main, le jeu lui donne l'apparence d'une revue ordinaire.*
 
+![Le pistolet de 1954 posé au sol, côté droit en l'air : inachevé à gauche, terminé à droite](docs/images/pistolet1954_au_sol.png)
+
+*Le pistolet de 1954 posé au sol, comme le jeu devrait le coucher (côté droit, celui des coupelles, en l'air ; ⏳ pas encore vu en jeu).*
+
 </details>
 
 ## La série Knox Visitor
@@ -58,6 +75,12 @@ Les vrais objets, faits par les visiteurs, sont dans le mod **Knox Visitor** ([f
 revue pulp de 1954 (son infobulle : « Monté d'après les plans d'une revue pulp de 1954. »). On le trouve aussi
 dans les réserves de l'armée et aux scellés de la police. Les visiteurs de Knox Visitor portent leur propre
 version, bien meilleure : le Rayon du Visiteur, qui ne se trouve qu'au site du crash.
+
+**Le pistolet de 1954** (0.5.0) fait écho à une note de l'histoire : dans la marge du programme télé de 1954 de Knox
+Visitor, un enfant a écrit « Marche pas. Papa dit qu'il manque deux amplis. » Beaucoup d'enfants ont essayé après
+l'émission et se sont arrêtés au même endroit. Celui qu'on trouve en 1993 attend encore ses deux amplis. Il se
+comprend sans Knox Visitor : son infobulle dit seulement « Sur un bout de ruban adhésif, au crayon : « 2 amplis ». »
+Le pistolet fini dit : « Il lui manquait deux amplis. Il a attendu trente-neuf ans. »
 
 Dans la liste des mods du jeu, les trois copies s'appellent « Knox Retro Ray Gun », « Knox Ray Saber » et « Knox Ray Generator » (depuis le 01/12/2026, pour coller à la série). Leurs Mod ID ne changent pas.
 
@@ -182,6 +205,49 @@ Cartes dessinées par `pz_map.py` à partir des fichiers de carte du jeu ; nord 
 
 </details>
 
+### Le pistolet de 1954 (0.5.0)
+
+On ne trouve que le **Pistolet à rayons de 1954 (inachevé)** : on le finit soi-même (voir [Finir le pistolet de 1954](#finir-le-pistolet-de-1954)). C'est un souvenir, comme le Jouet pistolet à capsules du jeu : il est rangé là où l'on garde les vieilles choses et les jouets. Il est rare.
+
+![Carte du comté : les huit prêteurs sur gages en rouge, les quatre magasins de BD en bleu](docs/images/carte_pistolet1954.png)
+
+*Les meilleurs endroits : les vitrines des prêteurs sur gages (rouge) et le comptoir des magasins de BD (bleu). À Muldraugh, le prêteur et le magasin de BD sont dans la même rue (Perrine St). Greniers, chambres d'enfant, placards et salons sont partout.*
+
+| Où chercher | Villes et rues | Chance par meuble |
+|---|---|---|
+| **Vitrines des prêteurs sur gages** (objets anciens) | 8 prêteurs : Louisville (Waverly St, 2nd St, Load Haul St, Scholars Lane), Rosewood (Rosewood Road, Frederick Lane), Brandenburg (Main St), Muldraugh (Perrine St) | ≈ 1,2 % (1re vitrine), ≈ 0,2 % (2e) |
+| Premier comptoir des magasins de BD | Muldraugh (Perrine St), West Point (6th St), Louisville (Fresno St, 7e étage d'une tour), au sud-ouest d'Irvington (West St) | ≈ 0,24 % |
+| Meubles des chambres d'enfant (jouets) | partout : 1 485 chambres d'enfant sur la carte | ≈ 0,08 à 0,1 % |
+| Casiers des placards et des salons (objets anciens ou jouets) | partout | ≈ 0,08 à 0,09 % |
+| Étagères des prêteurs sur gages | les 8 prêteurs | ≈ 0,05 à 0,08 % |
+| Cartons, caisses et meubles des greniers ; meubles des couloirs et des salons | 60 greniers (Louisville 24, autour d'Ekron 10, Muldraugh, West Point…) ; couloirs et salons partout | ≈ 0,04 à 0,05 % |
+| Rangements des garages, garde-meubles | partout | ≈ 0,01 à 0,02 % |
+
+Chances calculées avec `loot_chance.py` (algorithme `ItemPickerJava` de 42.22.2, préréglage Apocalypse : un souvenir y est tiré avec le réglage de rareté 0,6), options du mod par défaut. Un meuble ne tire qu'une liste de sa pièce : quand il peut tirer les « objets anciens » ou les « jouets », sa chance additionne les deux. Le « Multiplicateur de butin du pistolet à rayons » compte aussi pour le pistolet de 1954. Le pistolet fini, lui, ne se trouve jamais.
+
+Pas de maisons d'accumulateurs : le jeu prévoit des pièces « hoarder » (`Distributions.lua`), mais aucune n'est sur la carte en 42.22.2 (ni dans les `.lotheader`, ni dans les sous-sols `.pzby`, ni dans le code Java : vérifié avec `pz_where.py` et une recherche dans les fichiers du jeu). La liste `JunkHoard` n'aurait été tirée que par des pièces ordinaires (cuisines, salons) : elle n'est pas utilisée.
+
+<details><summary>Coordonnées des prêteurs sur gages et des magasins de BD (mode debug ou admin)</summary>
+
+| # | Lieu | Ville | Rue | x, y, étage |
+|---|---|---|---|---|
+| 1 | Prêteur sur gages | Louisville | Waverly St | 13122, 2975, 0 |
+| 2 | Prêteur sur gages | Louisville | 2nd St | 12373, 1469, 0 |
+| 3 | Prêteur sur gages | Louisville | Load Haul St | 12323, 1330, 0 |
+| 4 | Prêteur sur gages | Louisville | Scholars Lane | 12489, 1384, 0 |
+| 5 | Prêteur sur gages | Rosewood | Rosewood Road | 8248, 11866, 0 |
+| 6 | Prêteur sur gages | Rosewood | Frederick Lane | 8059, 11598, 0 |
+| 7 | Prêteur sur gages | Brandenburg | Main St | 1996, 6379, 0 |
+| 8 | Prêteur sur gages | Muldraugh | Perrine St | 10762, 10336, 0 |
+| 9 | Magasin de BD | Muldraugh | Perrine St | 10757, 10358, 0 |
+| 10 | Magasin de BD | West Point | 6th St | 11786, 6879, 0 |
+| 11 | Magasin de BD | Louisville | Fresno St | 12723, 1538, 7 |
+| 12 | Magasin de BD | hors ville, côté Irvington | West St | 1764, 14786, 0 |
+
+Rues et carte : `pz_map.py` (fichiers de carte du jeu). Un prêteur sur gages n'a pas forcément de vitrine : la chance de la vitrine ne vaut que là où il y en a une (⏳ vitrines non recensées).
+
+</details>
+
 ### Le fabriquer
 
 Les recettes du pistolet et des cellules sont dans la catégorie « Électrique » du menu de fabrication ; celles de la boîte, dans « Emballage ».
@@ -193,6 +259,7 @@ Les recettes du pistolet et des cellules sont dans la catégorie « Électrique 
 | **Fabriquer des cellules d'énergie (batterie de voiture)** → 4 cellules | Électricité 3 | Tournevis (gardé) | 2 % de la charge d'une Batterie de voiture, 2 Pièces électroniques |
 | **Ouvrir une boîte de cellules d'énergie** → 16 cellules | — | — | 1 boîte (ou double-clic sur la boîte) |
 | **Ranger des cellules d'énergie dans une boîte** | — | — | 16 cellules |
+| **Finir le pistolet à rayons de 1954** (0.5.0) | Électricité 2 | Tournevis (gardé) | 1 Pistolet à rayons de 1954 (inachevé), 2 Amplificateurs non cassés, 1 Fil électrique |
 
 Le pistolet assemblé garde l'état du pistolet utilisé. Une batterie de voiture peut se recharger, une pile non : la batterie est la source de cellules la plus durable (⏳ recharge non vérifiée pour ce mod).
 
@@ -207,13 +274,15 @@ Le pistolet assemblé garde l'état du pistolet utilisé. Une batterie de voitur
 | Batterie de voiture | magasins de pièces auto ; sous le capot de n'importe quelle voiture, au tournevis |
 | Pistolet M9, M1911, D-E, Revolver M36, M625, Magnum | armureries, casiers à armes des commissariats et des postes de sécurité, casiers militaires |
 | Tournevis | Tournevis, Tournevis improvisé, Couteau suisse ou Outil multifonction |
+| Fil électrique (pour le pistolet de 1954) | étagères électriques des garages ; prêteurs sur gages ; salles des générateurs ; matériel électronique de l'armée ; en démontant une Multiprise |
+| Pistolet à rayons de 1954 (inachevé) | voir [Le pistolet de 1954](#le-pistolet-de-1954-050) dans « Où le trouver » |
 
 **Apprendre la recette du pistolet**, au choix :
 - lire la revue *Récits palpitants du pistolet à rayons, vol. 1* (clic droit, « Lire ») ;
 - atteindre **Électricité 8** : la recette s'apprend toute seule (⏳ pas testé en jeu) ;
 - avec un pistolet à rayons déjà trouvé : clic droit, « Recherche d'artisanat » (⏳ pas testé en jeu).
 
-Les recettes de cellules et de la boîte sont connues dès le départ.
+Les recettes de cellules et de la boîte sont connues dès le départ, comme celle qui finit le pistolet de 1954.
 
 ## Dans le jeu
 
@@ -232,20 +301,28 @@ Les recettes de cellules et de la boîte sont connues dès le départ.
 
 Avec l'option du jeu « **Chances d'infliger des dégâts** » (réglée sur « Zombies uniquement » dans les préréglages du jeu), un tir qui rate son jet de précision touche quand même à l'écran mais ne fait aucun dégât. Ce tir-là ne tue pas et ne désintègre jamais : le zombie garde toute sa santé. C'est la règle de toutes les armes à feu du jeu. Avec sa précision de 90, le pistolet à rayons rate rarement ce jet, sauf de loin, en courant, dans le noir ou paniqué.
 
-### Le pistolet comparé au Pistolet M9 du jeu
+### Finir le pistolet de 1954
 
-| | Pistolet à rayons | Pistolet M9 |
-|---|---|---|
-| Un tir qui porte | **tue le zombie**, où qu'il touche (option, activée par défaut) | blesse |
-| Dégâts | 0,9 à 1,4 : environ 45 % de plus (comptent seulement si l'option est désactivée, ou contre un joueur) | 0,6 à 1,0 |
-| Tête / bras ou jambe | ×3 / ×0,05 (règle de toutes les armes à feu ; sans effet sur un zombie avec l'option) | pareil |
-| Précision de base | **90** | 50 |
-| Portée | 16 | 15 |
-| Munitions | 8 cellules, chargées une par une | 15 balles, chargeur |
-| Bruit pour les zombies | entendu à 50 cases | 100 cases |
-| Enrayage | jamais | rare |
-| Usure | 1 chance sur 80 par tir : s'use environ 2,5 fois plus vite | 1 sur 200 |
-| Poids | 1,6 | 1,5 |
+1. **Le trouver** : voir [Le pistolet de 1954](#le-pistolet-de-1954-050) dans « Où le trouver ». Son infobulle dit ce qui lui manque : « Sur un bout de ruban adhésif, au crayon : « 2 amplis ». » Ce n'est pas une arme : on ne peut pas tirer avec.
+2. **Le finir** : menu de fabrication, catégorie « Électrique », recette **Finir le pistolet à rayons de 1954** : le jouet, **2 Amplificateurs** non cassés, **1 Fil électrique**, et un tournevis (gardé) ; il faut **Électricité 2**. Pas de livre : la recette est connue de tous. On gagne un peu d'expérience en Électricité.
+3. **S'en servir** comme du pistolet à rayons : mêmes cellules d'énergie, même rayon (un tir qui porte tue le zombie, squelette, désintégration), même précision de base (90), même éclair vert, mêmes sons. Un corps de jouet : **4 cellules** par charge au lieu de 8, **portée 12** au lieu de 16, et il **s'use deux fois plus vite**. Quand on le lâche ou qu'il casse, il fait les bruits du Jouet pistolet à capsules du jeu.
+4. **Le réparer** : clic droit sur le pistolet abîmé, « Réparer », avec **1 Amplificateur**. Il faut **Électricité 2** (⏳ pas testé en jeu).
+
+### Les pistolets comparés au Pistolet M9 du jeu
+
+| | Pistolet à rayons | Pistolet à rayons de 1954 (0.5.0) | Pistolet M9 |
+|---|---|---|---|
+| Un tir qui porte | **tue le zombie**, où qu'il touche (option, activée par défaut) | pareil | blesse |
+| Dégâts | 0,9 à 1,4 : environ 45 % de plus (comptent seulement si l'option est désactivée, ou contre un joueur) | pareil | 0,6 à 1,0 |
+| Tête / bras ou jambe | ×3 / ×0,05 (règle de toutes les armes à feu ; sans effet sur un zombie avec l'option) | pareil | pareil |
+| Précision de base | **90** | **90** | 50 |
+| Portée | 16 | **12** | 15 |
+| Munitions | 8 cellules, chargées une par une | **4 cellules**, chargées une par une | 15 balles, chargeur |
+| Bruit pour les zombies | entendu à 50 cases | pareil | 100 cases |
+| Enrayage | jamais | jamais | rare |
+| Usure | 1 chance sur 80 par tir : s'use environ 2,5 fois plus vite | **1 chance sur 40** par tir : deux fois plus vite que le pistolet à rayons | 1 sur 200 |
+| Réparer avec | 3 Pièces électroniques ou un autre pistolet à rayons (Électricité 4) | 1 Amplificateur (Électricité 2) | un autre M9 (Visée 3) |
+| Poids | 1,6 | 0,8 | 1,5 |
 
 En pratique : un tir, un zombie mort. Option désactivée : 2 à 3 tirs au corps, souvent un seul à la tête ; dans un bras ou une jambe, un tir ne fait presque rien. Un zombie a au plus 3,8 de santé (option du jeu « Résistance » : « Résistants » 3,5 à 3,8 ; « Normaux » 1,8 à 2,1 ; « Fragiles » 0,5 à 0,8 ; « Aléatoire » 0,5 à 3,8).
 
@@ -257,8 +334,8 @@ Page **Knox Retro Ray Gun** des options de la partie (le jeu affiche aussi le mi
 |---|---|---|---|---|
 | Un tir tue un zombie | activée | — | — | Un tir qui porte tue le zombie, quelle que soit sa santé, même dans un bras ou une jambe. Désactivée : dégâts normaux. Une partie créée avant la 0.2.8 la reçoit activée (⏳ pas testé en jeu). |
 | Chance de désintégration (%) | 10 | 0 | 100 | Avec « Un tir tue un zombie » : part des zombies tués par le rayon qui tombent avec l'effet de désintégration. Sans : chance qu'un tir qui blesse un zombie le désintègre (le tue d'un coup). |
-| Multiplicateur de dégâts du pistolet à rayons | 1,0 | 0,25 | 3,0 | Multiplie les dégâts du pistolet. Un pistolet déjà existant est mis à jour quand on le prend en main. Avec « Un tir tue un zombie », ne change rien contre les zombies. |
-| Multiplicateur de butin du pistolet à rayons | 1,0 | 0 | 5,0 | Multiplie la fréquence du pistolet, des cellules, de la boîte et de la revue. 0 = jamais (⏳ pas testé en jeu). |
+| Multiplicateur de dégâts du pistolet à rayons | 1,0 | 0,25 | 3,0 | Multiplie les dégâts du pistolet à rayons et du pistolet de 1954. Un pistolet déjà existant est mis à jour quand on le prend en main. Avec « Un tir tue un zombie », ne change rien contre les zombies. |
+| Multiplicateur de butin du pistolet à rayons | 1,0 | 0 | 5,0 | Multiplie la fréquence du pistolet, du pistolet de 1954 inachevé, des cellules, de la boîte et de la revue. 0 = jamais (⏳ pas testé en jeu). |
 
 ## Comment ça marche
 
@@ -312,6 +389,15 @@ En une phrase : le mod écoute chaque coup du pistolet, descend la santé du zom
   7. Chaque image est mesurée par `pz_style.py` (skill `pz-mod-docs`), qui la compare aux fichiers du jeu 42.22.2 : couleurs, pixels fluo, blanc pur, grain, aplats. Le rendu au sol passe de 70 à 100 sur 100 ; toutes les mesures sont dans le [CHANGELOG](CHANGELOG.md) de la 0.4.1.
 - **Sons.** Tous synthétisés par `make_assets.py`, sans enregistrement. Les sons de rechargement n'ont aucune note de musique (refaits en 0.2.6). Plusieurs `clip` dans un son = une variante au hasard.
 - **Conseil de l'écran de chargement.** Le jeu prend toutes les clés de traduction qui commencent par `UI_quick_tip` : celle du mod (`UI.json`) s'y ajoute (vérifié : `GameLoadingState.loadQuickTipList`, jar 42.22.2).
+- **Le pistolet de 1954 (0.5.0, ⏳ pas encore vu en jeu).**
+  1. **Deux armes, un rayon.** `RRG_Effect.lua` reconnaît les armes à rayon par leur nom complet, dans une liste : `RRG.RAY_WEAPONS` (`RetroRayGun.RayGun` et `RetroRayGun.RayPistol1954`) et la fonction `RRG.isRayWeapon`. Le coup (`OnWeaponHitCharacter`), le multiplicateur de dégâts (script de chaque arme au démarrage, et chaque pistolet quand on le prend en main) et l'éclair vert du tir (`RRG_ClientFX.lua`) passent par elle. Tout le reste de l'effet est celui du pistolet à rayons, sans changement. Le jouet inachevé n'est pas dans la liste.
+  2. **Le jouet inachevé** est un objet normal de catégorie `Memento` avec le tag `base:ismemento`, comme le Jouet pistolet à capsules du jeu (vérifié : `Base.Revolver_CapGun`, `scripts/generated/items/weapon.txt`). Ce n'est pas une arme : on ne peut ni le charger ni tirer avec.
+  3. **La recette** est une `craftRecipe` ordinaire, sans code Lua : `item 2 [Base.Amplifier] flags[NoBrokenItems]` et `item 1 [Base.ElectricWire]`, comme les radios de fortune du jeu (vérifié : `recipes/recipes_radio.txt`). Sans `NeedToBeLearn`, elle est connue de tous.
+  4. **L'usure.** À chaque tir d'une arme à feu chargée, le jeu fait perdre un point d'état avec une chance sur `ConditionLowerChanceOneIn`, sans bonus de la compétence Entretien pour une arme à feu (vérifié : `CombatManager.attackCollisionCheck` → `InventoryItem.damageCheck`, 42.22.2). 40 au lieu de 80, avec le même état maximal (10) : environ 400 tirs au lieu de 800 avant de casser, sans réparation.
+  5. **Le modèle 3D** est fait dans Blender par `dev/blender/pistolet1954.py` (règle du skill `pz-mod-docs` : tout nouveau modèle se fait dans Blender), puis écrit en `.x`, le format du pistolet à rayons, dans le même repère que le M9 du jeu (`M9_Pistol.x`). Pourquoi pas un FBX : le `.x` de ce mod est vu en jeu, dans la main et au sol, depuis la 0.2.0, alors que l'export FBX des armes n'est pas encore calibré. Le bas de la crosse est calé sur celui du M9 (mesuré dans `M9_Pistol.x`) : le point d'attache `Bip01_Prop2` du M9, qui place l'arme dans la main, est repris tel quel. Le point `muzzle` est au bord du réflecteur. Le banc `dev/test_1954.lua` relit les deux `.x` et compare ces points aux mesures.
+  6. **Posé au sol.** Pour une arme, le jeu tourne d'abord le modèle de (0°, 180°, 90°), puis applique l'inverse du point d'attache `world` ; pour un objet normal, seulement l'inverse de `world` (vérifié : `ItemModelRenderer.init`, `ModelInstanceRenderData.makeAttachmentTransform`, 42.22.2). Le pistolet fini a `world` = (x le plus grand du modèle, milieu, 0), tourné de 180 0 180, comme le Marteau du jeu (`models_weapons.txt`) : il se couche sur son côté gauche, les coupelles en l'air. Le jouet inachevé, avec le même maillage dans le même repère, a `world` tourné de 0 0 90 : c'est le même calcul, fait en une fois, et il se couche donc exactement comme le pistolet fini. Le banc fait ce calcul sur tous les sommets.
+  7. **La texture** (128 x 128) est cuite dans Blender (occlusion ambiante, arêtes) puis peinte par `dev/blender/p1954/peinture.py` : impressions de tôle lithographiée, usure jusqu'au métal, rouille, crasse, grain ; le bout de ruban adhésif et ses traits de crayon sont peints sur la crosse. Les icônes 32 x 32 viennent d'un rendu Blender réduit, lissé, ramené à 9 couleurs, avec un contour de 1 pixel ; les deux supports d'amplis y sont redessinés pixel par pixel (`pistolet1954_images.py`). `pz_style.py` : 100/100 pour les textures, les icônes et les rendus.
+  8. **Le butin** passe par le même code que le reste du mod (`RRG_Loot.lua`, côté serveur, avec le multiplicateur de butin) : `Antiques` 0,6, `CrateToys` 0,4, `PawnShopCases` 0,3, `ComicStoreCounter` 0,1. Le pistolet fini n'est dans aucune liste.
 
 ## Compatibilité
 
@@ -319,13 +405,14 @@ En une phrase : le mod écoute chaque coup du pistolet, descend la santé du zom
 - **Partie d'avant la 0.2.8** : elle reçoit l'option « Un tir tue un zombie » activée (le jeu donne leur valeur par défaut aux options absentes de la sauvegarde, ⏳ pas testé), et ses pistolets passent à la précision 90 quand on les prend en main.
 - **Partie de la 0.3.0** : les pistolets de politesse et les papiers de l'histoire n'existent plus dans ce mod : ils disparaissent de la partie (comme les objets d'un mod retiré). Le site déjà construit, fait de tuiles du jeu, reste en place avec ses cellules ; la marque « Secteur 7 » de la carte risque d'afficher sa clé brute (`IGUI_RRG_MapNote`) : on peut l'effacer sur la carte. Les options du site et des papiers restent dans la sauvegarde sans effet. Seules les parties de test de l'auteur sont concernées. ⏳ pas testé.
 - **Partie existante** : le mod peut être ajouté en cours de partie. Les recettes sont disponibles tout de suite ; le butin n'apparaît que dans les conteneurs pas encore générés (⏳ pas testé).
+- **Passer de la 0.4.x à la 0.5.0** : rien ne change pour les pistolets à rayons, les cellules et la revue déjà dans la partie. Le pistolet de 1954 n'apparaît que dans les meubles pas encore ouverts (⏳ pas testé).
 - **Retirer le mod** : les objets du mod disparaissent de la partie ; les cadavres squelettes restent des squelettes, car c'est un état du jeu de base (⏳ pas testé). Faire une copie de la sauvegarde avant.
 - **Ce que le mod change dans le jeu de base** : aucun fichier du jeu n'est remplacé. Le mod ajoute des lignes aux listes de butin et écoute des événements ; il ne remplace aucune fonction du jeu. Ses fichiers de traduction portent les mêmes noms que ceux du jeu, mais le jeu les fusionne : le journal les signale comme « overrides » sans conséquence (vérifié : `Translator.loadFiles` → `tryFillMapFromMods`, 42.22.2).
 - **Autres mods** : testé en même temps que le mod Ray Saber (alors appelé Plasma Saber), sans conflit (jusqu'à la 0.2.8). Fait pour aller avec Knox Visitor, facultatif (⏳ jamais testés ensemble). Tous les noms sont préfixés (`RetroRayGun.`, `RRG_`, `retroraygun:`).
 
 ## Multijoueur
 
-**État : jamais testé à plusieurs** (⏳, version 0.4.1). Le mod est écrit pour marcher sur un serveur dédié comme dans une partie hébergée, mais rien n'a encore été vérifié en jeu à plusieurs. Le banc `dev/test_effect.lua` simule le côté joueur et le côté serveur d'un tir. Les risques connus sont listés plus bas.
+**État : jamais testé à plusieurs** (⏳, versions 0.4.1 et 0.5.0). Le mod est écrit pour marcher sur un serveur dédié comme dans une partie hébergée, mais rien n'a encore été vérifié en jeu à plusieurs. Le banc `dev/test_effect.lua` simule le côté joueur et le côté serveur d'un tir. Les risques connus sont listés plus bas.
 
 Pour les joueurs, rien ne change : tout le monde doit avoir le mod, à la même version (`modversion` dans `mod.info`).
 
@@ -337,7 +424,10 @@ Pour les joueurs, rien ne change : tout le monde doit avoir le mod, à la même 
 | Modèle, texture et icônes (0.4.1) | chaque joueur, depuis ses propres fichiers du mod | chacun voit la peinture de sa version du mod : tout le monde doit avoir la 0.4.1 pour voir la même chose. Rien ne passe par le réseau. ⏳ |
 | Éclair vert et crépitement de la mort, éclair du tir | chaque joueur (`client/`), pour lui | lumières locales (`IsoLightSource`). ⚠️ Le son de la mort est joué par chaque joueur proche avec `getEmitter():playSound` (`RRG_ClientFX.lua:57`), que le jeu relaie aux voisins : chacun l'entendrait une fois par joueur proche (voir Limites connues) ⏳ |
 | Désintégration, option « Un tir tue un zombie » **désactivée** | le côté qui contrôle le zombie (`isLocal()`) | ⚠️ risque : voir plus bas |
-| Butin (pistolet, cellules, boîte, revue) | le serveur (`server/`) | les meubles se remplissent sur le serveur ⏳ |
+| Butin (pistolet, cellules, boîte, revue, pistolet de 1954 inachevé) | le serveur (`server/`) | les meubles se remplissent sur le serveur ; le serveur seul relit le butin quand l'option de butin change (`ItemPickerJava.Parse`, pas chez un joueur ; vérifié par `dev/test_1954.lua`) ⏳ |
+| Pistolet de 1954 : le rayon (0.5.0) | les mêmes chemins que le pistolet à rayons (`shared/`, `client/`) | il passe par `RRG.isRayWeapon` : un tir tue, squelette, désintégration, éclair vert, exactement comme ci-dessus. Le banc simule le côté joueur (santé rendue, puis la mort envoyée par le serveur garde l'effet) et le côté serveur (tué par le jeu) avec cette arme ⏳ |
+| Finir le pistolet de 1954 (0.5.0) | la recette du jeu (`craftRecipe`), comme toutes les recettes | aucun code Lua, aucune donnée de partie : la fabrication passe par le chemin normal du jeu en multijoueur ⏳ |
+| Modèles, textures, icônes du pistolet de 1954 | chaque joueur, depuis ses fichiers du mod | tout le monde doit avoir la même version du mod pour voir le même jouet ⏳ |
 | Multiplicateur de dégâts, précision des anciens pistolets | à la prise en main (`OnEquipPrimary`) | ⏳ le serveur calcule les dégâts depuis la 42.22 : un pistolet sauvegardé pourrait y garder ses anciennes valeurs |
 
 **Pour l'administrateur du serveur** :
@@ -354,13 +444,15 @@ Pour les joueurs, rien ne change : tout le monde doit avoir le mod, à la même 
 **Tester à plusieurs** :
 1. Menu principal > **Héberger** (un vrai serveur, mais l'hôte est administrateur et l'anti-triche est coupé), avec le mod coché ; lancer le jeu en `-debug` pour avoir les lignes `[RetroRayGun]`.
 2. Un deuxième ordinateur rejoint la partie, avec le même mod copié dans son `Zomboid/mods/`.
-3. À vérifier, pour chacun des deux joueurs : un tir dans un bras, une jambe, la tête tue le zombie ; le cadavre est un squelette chez les deux ; le zombie compte une seule fois dans les tués du tireur ; avec « Chance de désintégration » à 100, l'effet se voit chez les deux ; avec « Chances d'infliger des dégâts », un tir raté laisse le zombie vivant chez les deux ; option désactivée : la désintégration ne compte pas le zombie deux fois. Le son de la mort d'un zombie tué par le rayon s'entend-il deux fois quand les deux joueurs sont proches ?
+3. À vérifier, pour chacun des deux joueurs (avec le pistolet à rayons, puis avec le pistolet de 1954) : un tir dans un bras, une jambe, la tête tue le zombie ; le cadavre est un squelette chez les deux ; le zombie compte une seule fois dans les tués du tireur ; avec « Chance de désintégration » à 100, l'effet se voit chez les deux ; avec « Chances d'infliger des dégâts », un tir raté laisse le zombie vivant chez les deux ; option désactivée : la désintégration ne compte pas le zombie deux fois. Le son de la mort d'un zombie tué par le rayon s'entend-il deux fois quand les deux joueurs sont proches ? Pistolet de 1954 : un joueur finit le jouet (le pistolet fini apparaît chez lui, une seule fois, et l'autre joueur le voit dans sa main et au sol) ; un joueur qui rejoint la partie après voit aussi le pistolet posé au sol.
 4. Lire `~/Zomboid/console.txt` sur chaque ordinateur, et le journal du serveur.
 
 ## Limites connues
 
 - Un zombie touché par le rayon qui meurt ensuite sans nouveau coup d'arme (feu, chute…) devient quand même squelette (⏳).
 - ⚠️ Multijoueur, depuis la 0.2.x : le son de la mort d'un zombie tué par le rayon est joué par chaque joueur proche avec `getEmitter():playSound` (`RRG_ClientFX.lua:57`), que le jeu relaie aux voisins (règle du skill `pz-mod-docs`, `references/multijoueur.md` § 3) : il serait entendu une fois par joueur proche. Correction à étudier : le jouer seulement en local (l'émetteur d'un personnage a `playSoundImpl(nom, objet)`, à vérifier dans le jeu). ⏳ à confirmer en jeu.
+- Pistolet de 1954 (0.5.0), ⏳ tout reste à voir en jeu : le modèle dans la main (calé sur la crosse du M9, sans essai) ; posé au sol, le côté qui est en l'air (le calcul du banc dit : les coupelles en l'air) ; l'éclair du tir au bout du réflecteur ; les icônes ; la recette, la réparation et le butin.
+- Pistolet de 1954 : le jouet inachevé n'a pas de modèle dans la main (comme beaucoup d'objets du jeu) : tenu en main, on ne le voit pas (⏳).
 - Pas encore testé en jeu : la nouvelle peinture de la 0.4.1 (pistolet en main et au sol, tir depuis le bout du canon, cellule au sol, boîte, revue, icônes), le chargement de la 0.4.0 (mod allégé), « Un tir tue un zombie » et la précision 90 (0.2.8), les recettes d'assemblage et de cellules, la réparation, le rangement dans une boîte, le multiplicateur de butin, l'apprentissage à Électricité 8 et par recherche, le butin des laboratoires et des librairies (0.2.7), « Relire » sur la revue (0.2.7).
 
 ## Langues
@@ -376,6 +468,8 @@ Pour les joueurs, rien ne change : tout le monde doit avoir le mod, à la même 
 - **Mes tirs touchent mais le zombie ne bronche pas.** C'est l'option du jeu « Chances d'infliger des dégâts » : un tir qui rate son jet de précision touche à l'écran sans faire de dégâts, et ce tir-là ne tue pas. C'est la même chose pour toutes les armes à feu du jeu. Avec sa précision de 90, le pistolet à rayons rate rarement, sauf de loin, en courant, dans le noir ou paniqué.
 - **Le pistolet est trop fort.** Désactiver « Un tir tue un zombie » dans les options de partie : il fait alors ses dégâts normaux (2 à 3 tirs au corps).
 - **Je n'ai jamais vu de désintégration.** Par défaut, 1 zombie sur 10 tué par le rayon tombe avec l'effet de désintégration (éclair et crépitement plus longs). Pour la voir à coup sûr, mettre « Chance de désintégration (%) » à 100 dans une nouvelle partie.
+- **Où trouver le pistolet de 1954 ?** Le plus sûr : la vitrine des prêteurs sur gages (≈ 1,2 % pour la première), puis le comptoir des magasins de BD ; sinon, par chance, dans un grenier, une chambre d'enfant, un placard. Voir [Le pistolet de 1954](#le-pistolet-de-1954-050). Le pistolet fini ne se trouve jamais : il faut 2 Amplificateurs (en démontant des haut-parleurs, par exemple) et 1 Fil électrique.
+- **Le pistolet de 1954 est-il meilleur que le pistolet à rayons ?** Non : même rayon, mais 4 cellules par charge, moins de portée, et il s'use deux fois plus vite. Il est plus léger et se répare avec un seul Amplificateur.
 - **Où sont passés le site du crash et le pistolet de politesse ?** Dans le mod Knox Visitor, depuis la 0.4.0 : voir [La série Knox Visitor](#la-série-knox-visitor).
 - **Puis-je retirer le mod ?** Oui, mais ses objets disparaissent de la partie. Faire une copie de la sauvegarde avant.
 
@@ -394,13 +488,17 @@ Donner la version du jeu, la version du mod (`modversion` dans `mod.info`), la l
 | `mod/.../42/media/scripts/RetroRayGun/` | objets, recettes, réparation, sons, modèles |
 | `mod/.../42/media/lua/shared/RetroRayGun/RRG_Effect.lua` | effet du rayon (un tir tue, squelette, désintégration), précision des anciens pistolets et multiplicateur de dégâts |
 | `mod/.../42/media/lua/client/RetroRayGun/RRG_ClientFX.lua` | éclairs verts et son de désintégration |
-| `mod/.../42/media/lua/server/RetroRayGun/RRG_Loot.lua` | butin du pistolet, des cellules, de la boîte et de la revue |
+| `mod/.../42/media/lua/server/RetroRayGun/RRG_Loot.lua` | butin du pistolet, des cellules, de la boîte, de la revue et du pistolet de 1954 inachevé |
 | `mod/.../42/media/sandbox-options.txt` | options de partie |
 | `make_model.py` | le constructeur du pistolet : génère le modèle 3D (`.x`), sa texture peinte et les icônes du pistolet et de la cellule ; style A « émail passé » par défaut (`--style=B` ou `--style=C` pour les deux autres variantes montrées au joueur) |
 | `texkit.py`, `icone.py`, `rendu3d.py` | utilisés par `make_model.py` : uv dépliées et peinture de la texture ; icônes en pixel art ; petit moteur de rendu des icônes |
 | `make_assets.py` | génère les icônes de la boîte et de la revue, les textures de la cellule, de la boîte et de la revue, `icon.png`, l'affiche, l'aperçu et les sons |
 | `preview_model.py` | dessine un modèle `.x` en image, texture lissée comme en jeu, pour le vérifier sans Blender |
 | `preview_RayGun.png` | rendu du modèle actuel (même image que `docs/images/rendu_pistolet.png`) |
+| `dev/blender/pistolet1954.py` | le constructeur du pistolet de 1954, dans Blender (0.5.0) : modèles 3D des deux états (`.x`), textures peintes, `.blend`, mesures (`pistolet1954_mesures.json`) et rendus (`dev/blender/rendus/`, non versionné) |
+| `dev/blender/pistolet1954_images.py` | icônes 32 x 32 du pistolet de 1954 et ses images du README, depuis les rendus |
+| `dev/blender/p1954/` | pièces du constructeur : `modele.py` (les pièces du jouet), `geo.py` (maillages low-poly), `peinture.py` (la texture), `xfile.py` (écriture du `.x` dans le repère du jeu), `pngio.py` |
+| `dev/blender/pistolet1954.blend`, `pistolet1954_inacheve.blend` | les modèles dans Blender, à ouvrir ou retoucher |
 | `dev/` | outils de vérification : lecture du code du jeu, banc d'essai hors jeu, analyse des sons |
 | `docs/outils/visuels/` | historique : outils des images de la 0.3.0 (pistolet de politesse, icônes des papiers, planches de choix), passés avec le crash dans Knox Visitor ([leur README](docs/outils/visuels/README.md)) |
 | `docs/recherche/` | historique : recherches de la 0.3.0 (histoire, faisabilité du site, jeu et visuel), avec leurs croquis et leurs outils ; plan : `docs/plan_0.3.md` |
@@ -431,6 +529,15 @@ Options du constructeur `make_model.py` :
 
 Ces commandes redonnent les fichiers du mod à l'octet près (vérifié pour la 0.4.1 : 28 fichiers binaires).
 
+**Le pistolet de 1954** (0.5.0) se refait dans Blender 5.3, sans fenêtre (environ 1 min 30 avec les rendus), puis ses icônes et images (Blender sert ici pour numpy) :
+
+```sh
+blender -b --factory-startup -P dev/blender/pistolet1954.py              # --rapide, --sans-rendus
+blender -b --factory-startup -P dev/blender/pistolet1954_images.py
+```
+
+Le premier écrit `RayPistol1954.x`, `RayPistol1954Unfinished.x`, leurs textures, les deux `.blend` et `pistolet1954_mesures.json` ; si une mesure change (bout du canon, pose au sol), reporter le nombre dans `RRG_Models.txt` : le banc `dev/test_1954.lua` le vérifie. Le second écrit les deux icônes du jeu (`Item_RRG_RayPistol1954*.png`) et les images `rendu_pistolet1954.png` et `pistolet1954_au_sol.png`. Jamais `-y` ni `--enable-autoexec`.
+
 Les fichiers de la 0.3.0 (pistolet de politesse, son icône, icônes des papiers) ne sont plus dans ce mod depuis la 0.4.0. Leurs outils restent dans [docs/outils/visuels/](docs/outils/visuels/README.md), pour l'historique : ils refont les fichiers du tag `v0.3.0`.
 
 **Images de ce README** (`docs/images/`). Les icônes et la couverture sont agrandies sans flou avec `png_tools.py` du skill `pz-mod-docs` de Claude Code, le rendu avec `preview_model.py` (texture lissée), les cartes avec `pz_map.py` du même skill. La photo d'écran `jeu_pistolet_en_main.jpg` (test de la 0.2.0, ancienne peinture) n'est pas regénérée :
@@ -445,29 +552,35 @@ for f in RayGun:pistolet EnergyCell:cellule EnergyCellBox:boite RayGunMagazine:r
 done
 python3 -I -B $PNG upscale $M/RetroRayGun/RayGunMagazine.png docs/images/couverture_revue.png 6
 python3 -I -B preview_model.py $X/RayGun.x $M/RetroRayGun/RayGun.png docs/images/rendu_pistolet.png
+python3 -I -B $PNG upscale $M/Item_RRG_RayPistol1954Unfinished.png docs/images/icone_pistolet1954_inacheve.png 4
+python3 -I -B $PNG upscale $M/Item_RRG_RayPistol1954.png docs/images/icone_pistolet1954.png 4
 ```
 
-Les cartes de « Où le trouver » (0.2.7) ont été dessinées par `pz_map.py` avec `--point x,y,z,libellé --by-label` et les coordonnées de « Coordonnées ».
+Les cartes de « Où le trouver » (0.2.7) ont été dessinées par `pz_map.py` avec `--point x,y,z,libellé --by-label` et les coordonnées de « Coordonnées ». Celle du pistolet de 1954 (`carte_pistolet1954.png`, 0.5.0) : `pz_map.py --overview --by-label --markdown`, avec les 8 prêteurs sur gages et les 4 magasins de BD de son tableau de coordonnées.
 
 **Avant chaque version :**
 - `luac -p` sur chaque fichier Lua du mod ;
 - `lua dev/test_effect.lua` doit passer (16 cas ; sans argument, il lit `mod/.../RRG_Effect.lua`) ;
+- `lua dev/test_1954.lua` doit passer (20 cas ; il lit aussi les fichiers du jeu, chemin réglable par `PZ_MEDIA`) ;
+- `python3 -I -B dev/mutations_1954.py` : les 43 mutations doivent être tuées (le banc échoue sur chacune) ;
+- `python3 -I -B ~/.claude/skills/pz-mod-docs/scripts/kahlua_limits.py mod` : aucune fonction au-dessus de 200 locales ;
 - les appels Lua sont vérifiés contre Umbrella et contre les fonctions de base du jeu (Kahlua et `stdlib.lua`) ;
 - les scripts sont vérifiés contre pz-scripts-data.
 
 ## Sources et outils
 
-Toutes les sources du mod, vérifiées les 27 et 28/11/2026 avec le jeu 42.22.2. La 0.4.0 retire le site du crash, le pistolet de politesse et les papiers de la 0.3.0 (passés dans Knox Visitor), avec les sources qui ne servaient qu'à eux ; elle n'en ajoute aucune. La 0.4.1 ajoute les outils de la nouvelle peinture : le constructeur (`make_model.py`, `texkit.py`, `icone.py`, `rendu3d.py`) et la mesure du style (`pz_style.py`). Quand elles se contredisent ou se taisent, c'est le code du jeu qui a raison.
+Toutes les sources du mod, vérifiées les 27 et 28/11/2026 avec le jeu 42.22.2. La 0.4.0 retire le site du crash, le pistolet de politesse et les papiers de la 0.3.0 (passés dans Knox Visitor), avec les sources qui ne servaient qu'à eux ; elle n'en ajoute aucune. La 0.4.1 ajoute les outils de la nouvelle peinture : le constructeur (`make_model.py`, `texkit.py`, `icone.py`, `rendu3d.py`) et la mesure du style (`pz_style.py`). La 0.5.0 (le pistolet de 1954) ajoute Blender, son constructeur (`dev/blender/`), son banc et ses mutations, et le code du jeu vérifié le 03/12/2026 (lignes marquées 0.5.0). Quand elles se contredisent ou se taisent, c'est le code du jeu qui a raison.
 
 ### Ressources de tiers
 
 Aucune. Tout ce que contient `mod/` vient de ce dépôt :
 
 - le modèle 3D du pistolet, sa texture et les icônes du pistolet et de la cellule sont générés par `make_model.py` (avec `texkit.py`, `icone.py` et `rendu3d.py`) ;
+- les deux modèles 3D du pistolet de 1954, leurs textures et leurs icônes sont faits dans Blender par `dev/blender/pistolet1954.py` et `pistolet1954_images.py` : formes et impressions originales (aucun jouet, film ou marque copié) ; le M9 du jeu n'est lu que pour la taille et le calage de la crosse ;
 - les icônes de la boîte et de la revue, les textures de la cellule, de la boîte et de la revue, `icon.png`, l'affiche, l'aperçu et les 16 sons sont générés par `make_assets.py`. Les sons sont synthétisés en Python : aucun son enregistré ni importé ;
 - les scripts, le Lua, les traductions, `mod.info` et `workshop.txt` sont écrits à la main.
 
-Relancer ces scripts redonne les 28 fichiers binaires de `mod/` à l'octet près. Les images de ce README sont générées par les outils cités plus bas, sauf la photo d'écran du test de la 0.2.0, prise par l'auteur.
+Relancer `make_model.py` et `make_assets.py` redonne leurs 28 fichiers binaires de `mod/` à l'octet près ; ceux du pistolet de 1954 sont refaits par `dev/blender/` avec les mêmes mesures (triangles, boîte, bout du canon, pose au sol), mais pas à l'octet près : d'un lancement à l'autre, Blender range quelques sommets dans un autre ordre et la cuisson change quelques pixels (vérifié le 03/12/2026). Les images de ce README sont générées par les outils cités plus bas, sauf la photo d'écran du test de la 0.2.0, prise par l'auteur.
 
 Le mod réutilise aussi des éléments du jeu, sans les copier. Il les désigne par leur nom, et le jeu les charge depuis ses propres fichiers :
 
@@ -477,11 +590,13 @@ Le mod réutilise aussi des éléments du jeu, sans les copier. Il les désigne 
 | Maillage `WorldItems/HandGunAmmoBox` (boîte de balles) | Boîte de 16 cellules, avec une texture du mod | `RRG_Models.txt` |
 | Maillage `WorldItems/Magazine` | Revue posée au sol, avec une texture du mod | `RRG_Models.txt` |
 | Modèle `Magazine` (maillage et texture du jeu) | Revue tenue en main | `RRG_Items.txt` (`StaticModel`) |
-| Points d'attache `world` et `Bip01_Prop2` du pistolet M9 (modèle `Handgun03`) | Position du pistolet dans la main et au sol : valeurs recopiées | `RRG_Models.txt` |
+| Points d'attache `world` et `Bip01_Prop2` du pistolet M9 (modèle `Handgun03`) | Position du pistolet dans la main et au sol : valeurs recopiées (pour le pistolet de 1954 : `Bip01_Prop2` seulement) | `RRG_Models.txt` |
 | Sons `M9Break`, `M9Drop`, `BulletImpact`, `BoxOfRoundsPlaceAll`, `BoxOfRoundsPlaceOne` | Arme cassée, arme lâchée, impact, boîte posée | `RRG_Items.txt` |
+| Sons `CapGunRevolverDrop`, `CapGunRevolverBreak` (le Jouet pistolet à capsules) | Pistolet de 1954 lâché ou cassé (0.5.0) | `RRG_Items.txt` |
+| `M9_Pistol.x` (lu, jamais copié) | Taille et calage de la crosse du pistolet de 1954 ; rendu de contrôle `calage_m9` (non versionné) | `dev/blender/pistolet1954.py` |
 | Disposition des textures `Battery.png`, `BoxOfRounds38Special.png`, `MagazineElectronics1.png` | Les textures du mod sont dessinées aux mêmes endroits, pour coller aux maillages du jeu. Celle de la pile a été relevée dans les uv de `models_X/WorldItems/Battery.fbx` (Knox Visitor, `docs/outils/visuels/charge_style.py`). Les images du jeu ne sont pas lues par les scripts. | `make_assets.py` |
 
-Les recettes utilisent aussi des objets du jeu (pistolets, pièces électroniques, amplificateurs, ampoule, piles, batteries de voiture), ses actions (`MakingElectrical`, `OpenAmmoBox`, `PlaceAmmoInBox`) et ses animations (`Handgun`, `Run_Weapon2`).
+Les recettes utilisent aussi des objets du jeu (pistolets, pièces électroniques, amplificateurs, ampoule, piles, batteries de voiture, fil électrique), ses actions (`MakingElectrical`, `OpenAmmoBox`, `PlaceAmmoInBox`) et ses animations (`Handgun`, `Run_Weapon2`).
 
 ### Documentation et API
 
@@ -541,6 +656,14 @@ Fichiers lus : scripts vanilla (`media/scripts/generated/`), Lua vanilla (`media
 | Noms anglais des objets et de l'option du jeu, pour la description Workshop (« Scrap Electronics », « Patrol Revolver », « Firearms Use Damage Chance ») ; noms français des options « Résistance » et « Chances d'infliger des dégâts » | `media/lua/shared/Translate/EN/ItemName.json`, `Sandbox.json`, `media/lua/shared/Translate/FR/Sandbox.json` |
 | Au chargement d'une sauvegarde, le jeu ne change que les options qu'elle contient : une option ajoutée depuis garde sa valeur par défaut (⏳ pas testé en jeu pour ce mod ; le mod prend aussi « activée » si la valeur manque) | `SandboxOptions.load` |
 | Conseil de l'écran de chargement : toutes les clés `UI_quick_tip*` | `GameLoadingState.loadQuickTipList` |
+| 0.5.0 — Le Jouet pistolet à capsules est un souvenir : catégorie `Memento`, tags `base:ismemento` et `base:fakeweapon` | `scripts/generated/items/weapon.txt` (`Revolver_CapGun`) |
+| 0.5.0 — `Base.Amplifier` et `Base.ElectricWire` existent ; les radios de fortune demandent 1 Amplificateur et du fil électrique, `flags[NoBrokenItems]` ; une Multiprise se démonte en 1 fil électrique | `scripts/generated/items/normal.txt`, `recipes/recipes_radio.txt`, `recipes/recipes_electrical.txt` (`DismantlePowerBar`) |
+| 0.5.0 — Une arme à feu perd un point d'état à chaque tir avec une chance sur `ConditionLowerChanceOneIn`, sans bonus d'Entretien | `CombatManager.attackCollisionCheck`, `CombatManager.checkForConditionLoss`, `InventoryItem.damageCheck` |
+| 0.5.0 — Posé au sol : une arme est tournée de rotateXYZ(0, 180°, 90°) puis reçoit l'inverse de son point `world` ; un objet normal (`WorldStaticModel`), seulement l'inverse de `world` ; un point d'attache = translation(offset) puis rotateXYZ(rotate en degrés) | `ItemModelRenderer.renderMain`, `ItemModelRenderer.init`, `ModelInstanceRenderData.makeAttachmentTransform` |
+| 0.5.0 — Avec `rotate = 0 0 0`, le point `world` des armes est à leur x le plus petit (Barre d'haltères, Tuyau, Batte…) ; avec `180 0 180`, à leur x le plus grand (Marteau, Hachette…) : c'est le côté posé sur le sol | `scripts/generated/models_weapons.txt`, maillages `.x` mesurés |
+| 0.5.0 — Les faces des `.x` du jeu ont un volume signé positif (`M9_Pistol.x`, `ToyGun_Hand.x`), comme `RayGun.x` | `models_X/weapons/firearm/` (mesuré) |
+| 0.5.0 — Listes `Antiques` (greniers, placards, salons, couloirs, garde-meubles, vitrine des prêteurs sur gages), `CrateToys` (greniers, placards, chambres d'enfant, salons, garages), `PawnShopCases` (étagères des prêteurs), `ComicStoreCounter` ; les pièces `hoarder*` de `JunkHoard` ne sont sur aucune carte (ni `.lotheader`, ni `.pzby`, ni le jar) | `media/lua/server/Items/Distributions.lua`, `ProceduralDistributions.lua`, `media/maps/*/` , `media/binmap/*.pzby`, `projectzomboid.jar` ; `pz_where.py` |
+| 0.5.0 — Un souvenir (`Memento`) est tiré avec le réglage de rareté 0,6 du préréglage Apocalypse | `loot_chance.py` (`ItemPickerJava.getActualSpawnChance`), `media/lua/shared/Sandbox/Apocalypse.lua` |
 
 ### Sources web du rapport
 
@@ -587,6 +710,10 @@ Outils du dépôt, en Python standard (`python3 -I -B`) ou en Lua :
 | `dev/jdis.py` | Désassemble une méthode d'une classe du jeu : `python3 -I -B dev/jdis.py IsoZombie.class isRemoteZombie` |
 | `dev/members.py` | Liste les champs et méthodes d'une classe du jeu |
 | `dev/test_effect.lua` | Simule l'effet du rayon hors jeu, avec le comportement vérifié du jeu : un tir tue (santé 0,5 à 3,8, bras ou jambe, corps, tête, dégâts minuscules), tir ignoré, deux tirs, désintégration visuelle, autre arme, côtés joueur et serveur du multijoueur ; option désactivée (tir qui porte, tir ignoré, mort du tir, zombie contrôlé ailleurs) ; précision du script = celle du mod. Les bugs des 0.2.2 et 0.2.4 y échouent. Lua 5.3 ou plus récent. |
+| `dev/test_1954.lua` | Banc du pistolet de 1954 (0.5.0), 20 cas, avec les fichiers du mod et ceux du jeu : objets et stats (4 cellules, portée 12, usure 40, même rayon), sons, icônes, traductions ; recette et réparation (objets du jeu qui existent) ; modèles (`.x` relus : sens des faces, budget, bout du canon, crosse sur le M9, pose au sol calculée comme `ItemModelRenderer.init`) ; effet du rayon avec cette arme (un tir tue, tirs ignorés, désintégration, côtés joueur et serveur, multiplicateur, précision) ; éclair vert ; butin chargé sur `ProceduralDistributions.lua` du jeu ; limites de Kahlua sur tous les fichiers Lua (`luac -p`, `goto`, `math.random`, `os.clock`, `next()`, chaînes ASCII) |
+| `dev/mutations_1954.py` | Casse le mod de 43 façons, sur une copie, et vérifie que `dev/test_1954.lua` échoue à chaque fois (43 / 43 tuées) |
+| `dev/blender/pistolet1954.py`, `pistolet1954_images.py`, `p1954/` | Constructeur Blender du pistolet de 1954 (0.5.0) : modèles, textures, `.blend`, mesures, rendus, icônes, images du README |
+| Blender 5.3.0 (blender.org) | Modèles, cuisson et rendus du pistolet de 1954, toujours sans fenêtre : `blender -b --factory-startup -P …` |
 | `dev/analyse_sons.py` | Dit si un son est une note ou un bruit (part d'énergie des bandes les plus fortes) |
 | `docs/outils/visuels/` | Historique (0.3.0, passé dans Knox Visitor en 0.4.0). Pistolet de politesse (`make_origin_model.py`, `icone_propre.py`), icônes des papiers (`papiers_style_c.py`), planches de choix montrées au joueur, petit moteur de rendu (`rendu3d.py`), images du README de la 0.3.0 (`rendu_deux_pistolets.py`, `plan_site.lua`, `plan_site.py`). Ils travaillent sur les fichiers du tag `v0.3.0`. Voir [leur README](docs/outils/visuels/README.md). |
 | `docs/recherche/outils/` | Historique (0.3.0). `croquis_epave.py` et `croquis_pistolet.py` : croquis des pistes de l'épave et du pistolet d'origine pour les recherches (`docs/recherche/images/`), rendus maison, aucune image du jeu |
@@ -597,7 +724,7 @@ Outils de documentation, hors du dépôt (skill `pz-mod-docs` de Claude Code) :
 - `pz_map.py` : les cartes de « Où le trouver », dessinées depuis les fichiers de carte du jeu (`worldmap.xml`, `streets.xml`), avec `--point x,y,z,libellé --by-label` et les coordonnées de « Coordonnées » ;
 - `pz_lotheader.py` : lecture des pièces de la carte ;
 - `png_tools.py` : agrandit les icônes sans flou, planches d'images ;
-- `pz_style.py` et son guide `references/style-pz.md` : mesurent l'esprit graphique du jeu (couleurs sourdes, pas de fluo ni de blanc pur, grain, usure), en comparant une texture, une icône ou un rendu aux fichiers du jeu 42.22.2. Ils ont servi à la peinture de la 0.4.1 ;
+- `pz_style.py` et son guide `references/style-pz.md` : mesurent l'esprit graphique du jeu (couleurs sourdes, pas de fluo ni de blanc pur, grain, usure), en comparant une texture, une icône ou un rendu aux fichiers du jeu 42.22.2. Ils ont servi à la peinture de la 0.4.1 et au pistolet de 1954 (0.5.0 : textures, icônes et rendus à 100/100) ;
 - `check_readme.py` : contrôle final du README.
 
 ### Recherches
@@ -610,6 +737,11 @@ Historique : ces recherches ont mené au site du crash de la 0.3.0, passé dans 
   par des agents et validées par le joueur (hors dépôt). Elles fixent la règle des textes : une seule promesse des
   années 50 et deux constructeurs (les bricoleurs et les visiteurs), rien de repris d'un film, d'une série, d'un
   livre ou d'un jeu. Les textes de la 0.4.3 en viennent.
+- **Le pistolet de 1954** (03/12/2026) : un rapport de design (hors dépôt) avec trois maquettes faites dans Blender
+  (« tôle lithographiée », « kit en bakélite », « bricolage du jardin »), rendues avec la caméra du jeu à côté du M9,
+  mesurées par `pz_style.py` et posées sur une capture du jeu, et une page de choix. Le joueur a choisi la tôle
+  lithographiée et « le petit frère ». C'est l'étape 6 de la feuille de route de l'histoire (« il manque deux
+  amplis »). Les outils de la maquette choisie sont devenus `dev/blender/`.
 
 ### Tests en jeu
 

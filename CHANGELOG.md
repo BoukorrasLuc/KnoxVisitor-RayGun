@@ -4,6 +4,106 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.5.0 — en préparation
+
+**Le pistolet de 1954.** Étape 6 de la feuille de route de l'histoire de la série : le pistolet à rayons d'un enfant,
+monté en 1954 sur un jouet en tôle d'après l'émission de télé, jamais fini. C'est l'écho de la note du programme télé
+de Knox Visitor, « il manque deux amplis » : on le trouve, on y met deux Amplificateurs du jeu, et il marche. Le
+03/12/2026, sur la page de choix, le joueur a pris l'aspect **V1 « tôle lithographiée »** (parmi trois maquettes
+Blender) et le comportement **A « le petit frère »**. Branche `v0.5/pistolet1954` ; `modversion` reste 0.4.4 jusqu'à
+la sortie, après le test en jeu.
+
+Ce qui change :
+- **Deux objets.**
+  - `RetroRayGun.RayPistol1954Unfinished`, « Pistolet à rayons de 1954 (inachevé) » : un souvenir (`DisplayCategory =
+    Memento`, tag `base:ismemento`), comme le Jouet pistolet à capsules du jeu ; pas une arme. Infobulle : « Un
+    pistolet à rayons d'enfant, monté en 1954 sur un jouet en tôle d'après une émission de télé pour enfants, et
+    jamais fini. Deux coupelles vides sur le dessus. Sur un bout de ruban adhésif, au crayon : « 2 amplis ». »
+    (EN : "… On a strip of tape, in pencil: "2 amps"."). Le jouet montre lui-même ce qui lui manque.
+  - `RetroRayGun.RayPistol1954`, « Pistolet à rayons de 1954 » : le même rayon que le pistolet à rayons (mêmes
+    dégâts, précision 90, un tir qui porte tue, squelette, désintégration, mêmes cellules d'énergie, mêmes sons, même
+    éclair vert), dans un corps de jouet : **4 cellules** par charge (8), **portée 12** (16), **1 chance sur 40** de
+    perdre un point d'état à chaque tir (80) : il s'use deux fois plus vite. Poids 0,8 (1,6). Lâché ou cassé, il fait
+    les bruits du Jouet pistolet à capsules. Pas de recherche de recette. Infobulle : « Il lui manquait deux amplis.
+    Il a attendu trente-neuf ans. » puis ses chiffres.
+- **Recette « Finir le pistolet à rayons de 1954 »** (`RRG_FinishRayPistol1954`, catégorie Électrique) : le jouet +
+  2 `Base.Amplifier` non cassés + 1 `Base.ElectricWire`, tournevis gardé, **Électricité 2**, connue de tous (pas de
+  livre). **Réparation** : 1 `Base.Amplifier`, Électricité 2.
+- **Butin** (`RRG_Loot.lua`, serveur, multiplicateur de butin compris), seulement le jouet inachevé : `Antiques` 0,6,
+  `CrateToys` 0,4, `PawnShopCases` 0,3, `ComicStoreCounter` 0,1. Chances (`loot_chance.py`, Apocalypse, un souvenir
+  est tiré avec la rareté 0,6) : **vitrine des prêteurs sur gages ≈ 1,2 %** (1re), 0,2 % (2e) ; comptoir des magasins
+  de BD ≈ 0,24 % ; meubles des chambres d'enfant ≈ 0,08 à 0,1 % ; casiers des placards et des salons ≈ 0,08 à
+  0,09 % ; étagères des prêteurs ≈ 0,05 à 0,08 % ; greniers, couloirs ≈ 0,04 à 0,05 % ; garages, garde-meubles
+  ≈ 0,01 à 0,02 %. **Pas de `JunkHoard`** (maisons d'accumulateurs, prévu par le rapport de design) : les pièces
+  `hoarder*` qui la tirent ne sont sur aucune carte en 42.22.2 (ni `.lotheader`, ni `.pzby`, ni dans le jar) ; elle
+  n'aurait été tirée que par des cuisines et des salons ordinaires.
+- **Le rayon accepte une deuxième arme** : `RRG_Effect.lua` a `RRG.RAY_WEAPONS` et `RRG.isRayWeapon` ; le coup, le
+  multiplicateur de dégâts (scripts des deux armes, et chaque pistolet en main) et l'éclair vert (`RRG_ClientFX.lua`)
+  passent par elle. Rien d'autre ne change dans l'effet : le pistolet à rayons se comporte comme en 0.4.4.
+- **Modèles 3D, dans Blender** (`dev/blender/pistolet1954.py`, sans fenêtre ; `.blend` dans le dépôt) : un jouet en
+  tôle imprimée crème, rouge passé et gris-bleu, usé jusqu'au métal, deux coupelles de tôle rivées sur le dessus ;
+  inachevé 608 triangles (coupelles vides, deux fils), terminé 728 (un ampli rond dans chaque coupelle). Textures
+  128 x 128 cuites et peintes (le bout de ruban adhésif « 2 amplis » au crayon est sur la crosse). Écrits en `.x`,
+  dans le repère du M9 du jeu, le bas de la crosse calé sur celui du M9 : `Bip01_Prop2` du M9 ; `muzzle` au bord du
+  réflecteur (0 ; 0,1333 ; −0,0184). Au sol, couché sur le côté gauche, les coupelles en l'air : `world` = (0,0133 ;
+  0,0542 ; 0), tourné de 180 0 180 pour l'arme (comme le Marteau du jeu) et de 0 0 90 pour l'objet inachevé, que le
+  jeu ne tourne pas comme une arme (`ItemModelRenderer.init`, 42.22.2) : le calcul donne la même pose aux deux.
+  Pourquoi un `.x` et pas un FBX : le `.x` du pistolet à rayons est vu en jeu depuis la 0.2.0, l'export FBX des armes
+  n'est pas encore calibré.
+- **Icônes** 32 x 32 (rendu Blender réduit, lissage bilatéral, 9 couleurs, contour de 1 px ; les deux supports
+  d'amplis redessinés pixel par pixel : coupelles claires vides, ou amplis sombres).
+- Textes : noms, infobulles, recette FR / EN ; infobulles des options « multiplicateur de dégâts » et « multiplicateur
+  de butin » (elles comptent aussi pour le pistolet de 1954) ; description de `mod.info`.
+- README : aperçu (icônes, rendu), la série (l'écho de « il manque deux amplis »), « Où le trouver » (tableau, carte
+  des prêteurs et des magasins de BD, coordonnées), la recette, le mode d'emploi, le tableau comparé, « Comment ça
+  marche » (8 points prouvés), multijoueur, limites, questions, « Pour développer », sources.
+
+**Mesures** (`pz_style.py`, note sur 100 contre les fichiers du jeu 42.22.2) :
+
+| Image | Note | Saturation p90 | Pixels vifs | Presque blancs | Lum. p99 |
+|---|---|---|---|---|---|
+| Texture, inachevé (contre le métal du jeu) | 100 | 55 % | 0 % | 0 % | 177 |
+| Texture, terminé | 100 | 55 % | 0 % | 0 % | 174 |
+| Icône, inachevé | 100 | 64 % | 0 % | 0 % | 186 |
+| Icône, terminé | 100 | 64 % | 0 % | 0 % | 182 |
+| Rendu, inachevé (contre les objets posés du jeu) | 100 | 59 % | 0 % | 0 % | 169 |
+| Rendu, terminé | 100 | 59 % | 0 % | 0 % | 167 |
+
+**Bancs** :
+- ✅ `lua dev/test_1954.lua` : **20 cas OK** (objets, recette, réparation, modèles, pose au sol, effet du rayon avec
+  le pistolet de 1954 en solo, côté joueur et côté serveur, multiplicateur de dégâts, éclair, butin chargé sur les
+  listes du jeu, limites de Kahlua) ;
+- ✅ `python3 -I -B dev/mutations_1954.py` : **43 mutations sur 43 tuées** (le banc échoue sur chaque version
+  cassée : arme oubliée par l'effet, mauvais chiffres, objet du jeu inexistant, mauvaise liste ou mauvais poids de
+  butin, pose au sol fausse, main décalée, son inconnu, accent dans une chaîne Lua, `math.random`…) ;
+- ✅ `lua dev/test_effect.lua` : 16 cas OK (le pistolet à rayons ne change pas) ;
+- ✅ `luac -p` sur les 4 fichiers Lua ; `kahlua_limits.py` : 19 locales au plus ; JSON valides, mêmes clés FR et EN ;
+- ✅ `check_readme.py` : 0 erreur.
+
+**À tester en jeu** (⏳ tout) :
+1. **Le trouver en mode debug** : lancer le jeu en `-debug`, nouvelle partie avec le mod ; menu de debug >
+   « Liste des objets » (`IGUI_DebugMenu_Main_Items`, `ISDebugMenu.lua`) > chercher « 1954 » > double-clic sur
+   « Pistolet à rayons de 1954 (inachevé) » pour l'ajouter à l'inventaire. Ou aller à la vitrine d'un prêteur sur gages (Muldraugh, Perrine St, 10762,10336,0)
+   avec « Multiplicateur de butin du pistolet à rayons » à 5.
+2. **Le jouet** : son icône (deux coupelles claires), son nom, sa catégorie « Mémento », son infobulle avec « 2
+   amplis » au crayon ; le poser au sol : il se couche sur le côté, les coupelles en l'air, sans s'enfoncer dans le
+   sol ni flotter ; le bout de ruban clair se voit sur la crosse rouge.
+3. **Le finir** : avec 2 Amplificateurs, 1 Fil électrique, un tournevis et Électricité 2 (debug : régler la
+   compétence), menu de fabrication > Électrique > « Finir le pistolet à rayons de 1954 ». Le jouet disparaît, le
+   pistolet fini apparaît, le tournevis reste. Sans Électricité 2, ou avec un Amplificateur cassé, la recette refuse.
+4. **Le pistolet fini** : icône (deux amplis sombres) ; dans la main, la crosse dans la main comme le pistolet à
+   rayons (pas décalée, pas tournée) ; posé au sol, couché comme le jouet ; recharger avec des cellules d'énergie :
+   **4** au plus ; tirer : l'éclair vert part du bout (le réflecteur), le rayon tue un zombie d'un tir et le change en
+   squelette ; portée plus courte (12) ; `console.txt` en `-debug` : lignes `[RetroRayGun] hit zombie …`.
+5. **Usure et réparation** : après quelques dizaines de tirs, l'état baisse ; clic droit > « Réparer » avec 1
+   Amplificateur (Électricité 2).
+6. **Le butin** : nouvelle partie, ouvrir quelques vitrines de prêteurs sur gages et coffres à jouets de chambres
+   d'enfant ; jamais de pistolet fini dans un meuble.
+7. **Multijoueur** (« Héberger » + un deuxième ordinateur, ou serveur dédié avec `Mods=RetroRayGun`) : un joueur finit
+   le jouet ; l'autre voit le pistolet fini dans sa main et posé au sol ; un tir du pistolet de 1954 tue et fait un
+   squelette chez les deux joueurs ; un joueur qui rejoint après voit le jouet ou le pistolet posé au sol ; le
+   butin se remplit sur le serveur.
+
 ## 0.4.4 — 01/12/2026
 
 **Butin : la revue de 1954 quitte les présentoirs.** Le joueur a validé ce changement (relecture de l'histoire, point
