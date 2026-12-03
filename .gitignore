@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 tools/
 .emmyrc.json
+dev/blender/rendus/
+*.blend1

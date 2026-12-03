@@ -1,0 +1,74 @@
+{
+ "RayPistol1954": {
+  "couverture_uv": 0.626,
+  "decalage": [
+   0.0,
+   0.00512,
+   -0.0043
+  ],
+  "echelle": 0.84,
+  "max": [
+   0.0133,
+   0.1333,
+   0.0611
+  ],
+  "min": [
+   -0.0139,
+   -0.0248,
+   -0.0497
+  ],
+  "muzzle": [
+   0.0,
+   0.1333,
+   -0.0184
+  ],
+  "pieces": 16,
+  "sommets": 1090,
+  "texels_par_unite": 559,
+  "texture": "128x128",
+  "triangles": 728,
+  "volume_signe": 0.00014427672088328407,
+  "world": [
+   0.0133,
+   0.0542,
+   0.0
+  ]
+ },
+ "RayPistol1954Unfinished": {
+  "couverture_uv": 0.665,
+  "decalage": [
+   0.0,
+   0.00512,
+   -0.0043
+  ],
+  "echelle": 0.84,
+  "max": [
+   0.0133,
+   0.1333,
+   0.0611
+  ],
+  "min": [
+   -0.0183,
+   -0.0248,
+   -0.0487
+  ],
+  "muzzle": [
+   0.0,
+   0.1333,
+   -0.0184
+  ],
+  "pieces": 15,
+  "sommets": 940,
+  "texels_par_unite": 595,
+  "texture": "128x128",
+  "triangles": 608,
+  "volume_signe": 0.00013814415347269244,
+  "world": [
+   0.0133,
+   0.0542,
+   0.0
+  ]
+ },
+ "jeu": "42.22.2",
+ "version": "V1 tole lithographiee"
+}
