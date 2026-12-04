@@ -459,8 +459,22 @@ Pour les joueurs, rien ne change : tout le monde doit avoir le mod, à la même 
 
 | Langue | Code | Fichiers |
 |---|---|---|
-| Français | FR | `mod/.../42/media/lua/shared/Translate/FR/` (`ItemName`, `Recipes`, `Tooltip`, `Sandbox`, et `UI` pour l'écran de chargement) |
-| Anglais | EN | `mod/.../42/media/lua/shared/Translate/EN/` (mêmes fichiers) |
+| Anglais | EN | `mod/.../42/media/lua/shared/Translate/EN/` (`ItemName`, `Recipes`, `Tooltip`, `Sandbox`, et `UI` pour l'écran de chargement) |
+| Français | FR | `mod/.../42/media/lua/shared/Translate/FR/` (mêmes fichiers) |
+| Espagnol | ES, ES_MX, ES_CL | `mod/.../42/media/lua/shared/Translate/ES/`, copié tel quel dans `ES_MX/` et `ES_CL/` ; plus `Mod.json` |
+| Portugais du Brésil | PTBR | `mod/.../42/media/lua/shared/Translate/PTBR/` ; plus `Mod.json` |
+| Russe | RU | `mod/.../42/media/lua/shared/Translate/RU/` ; plus `Mod.json` |
+| Chinois simplifié | CN | `mod/.../42/media/lua/shared/Translate/CN/` ; plus `Mod.json` |
+
+Les traductions espagnole, portugaise, russe et chinoise sont **faites par IA, corrections bienvenues** (en
+commentaire sur la page Workshop). Le jeu affiche le mod dans sa langue ; une phrase qui manque reste en anglais.
+Vérifié dans le code du jeu 42.22.2 (détails dans « Sources et outils ») :
+- l'espagnol du Mexique et du Chili (`ES_MX`, `ES_CL`) ne reprend pas `ES` tout seul : sans la copie, ces joueurs
+  verraient l'anglais ;
+- `Mod.json` traduit la description dans la liste des mods ; le nom reste « Knox Retro Ray Gun » ;
+- le jeu prend lui-même ses polices russe et chinoise ; sa police chinoise n'a pas tous les caractères simplifiés :
+  certains ne s'affichent pas, dans le mod comme dans les textes du jeu (⏳ à voir en jeu) ;
+- contrôle : `python3 -I -B ~/.claude/skills/pz-mod-docs/scripts/check_translations.py . --game "<dossier Java du jeu>"`.
 
 ## Questions fréquentes
 
@@ -562,7 +576,7 @@ Les cartes de « Où le trouver » (0.2.7) ont été dessinées par `pz_map.py` 
 - `luac -p` sur chaque fichier Lua du mod ;
 - `lua dev/test_effect.lua` doit passer (16 cas ; sans argument, il lit `mod/.../RRG_Effect.lua`) ;
 - `lua dev/test_1954.lua` doit passer (21 cas ; il lit aussi les fichiers du jeu, chemin réglable par `PZ_MEDIA`) ;
-- `python3 -I -B dev/mutations_1954.py` : les 46 mutations doivent être tuées (le banc échoue sur chacune) ;
+- `python3 -I -B dev/mutations_1954.py` : les 48 mutations doivent être tuées (le banc échoue sur chacune) ;
 - `python3 -I -B ~/.claude/skills/pz-mod-docs/scripts/kahlua_limits.py mod` : aucune fonction au-dessus de 200 locales ;
 - les appels Lua sont vérifiés contre Umbrella et contre les fonctions de base du jeu (Kahlua et `stdlib.lua`) ;
 - les scripts sont vérifiés contre pz-scripts-data.
@@ -665,6 +679,9 @@ Fichiers lus : scripts vanilla (`media/scripts/generated/`), Lua vanilla (`media
 | 0.5.0 — Les faces des `.x` du jeu ont un volume signé positif (`M9_Pistol.x`, `ToyGun_Hand.x`), comme `RayGun.x` | `models_X/weapons/firearm/` (mesuré) |
 | 0.5.0 — Listes `Antiques` (greniers, placards, salons, couloirs, garde-meubles, vitrine des prêteurs sur gages), `CrateToys` (greniers, placards, chambres d'enfant, salons, garages), `PawnShopCases` (étagères des prêteurs), `ComicStoreCounter` ; les pièces `hoarder*` de `JunkHoard` ne sont sur aucune carte (ni `.lotheader`, ni `.pzby`, ni le jar) | `media/lua/server/Items/Distributions.lua`, `ProceduralDistributions.lua`, `media/maps/*/` , `media/binmap/*.pzby`, `projectzomboid.jar` ; `pz_where.py` |
 | 0.5.0 — Un souvenir (`Memento`) est tiré avec le réglage de rareté 0,6 du préréglage Apocalypse | `loot_chance.py` (`ItemPickerJava.getActualSpawnChance`), `media/lua/shared/Sandbox/Apocalypse.lua` |
+| Une phrase absente dans la langue du joueur reste en anglais ; `ES_MX` et `ES_CL` n'ont pas de langue de base (d'où la copie de `ES`) ; `Mod.json` traduit la description du `mod.info` dans la liste des mods ; un `language.json` dans un mod remplacerait la langue du jeu (le mod n'en a pas) | `Translator.forLanguageStack`, `Translator.tryFillMapFromFile`, `Translator.readModTranslation` (appelé par `ChooseGameInfo.readModInfoAux`), `LanguageFile` (clé `base`), `Languages.loadTranslateDirectory` ; `media/lua/shared/Translate/*/language.json` (aucun n'a de `base`) |
+| Le jeu charge lui-même ses polices selon la langue ; la police chinoise (la même que pour le chinois traditionnel, « Noto Sans TC », 15 862 caractères) n'a pas une partie des caractères simplifiés, qui ne sont pas dessinés | `TextManager.Init`, `TextManager.getFontFilePath`, `AngelCodeFont.render` ; `media/fonts/CN/fonts.txt`, `media/fonts/CN/1x/zomboidSmallChinese.fnt`, `media/fonts/RU/fonts.txt` |
+| Noms du jeu repris dans les traductions (objets, compétences, artisanat, options, « option de partie ») et registre de chaque langue (tutoiement, guillemets, point décimal) | `media/lua/shared/Translate/ES/`, `PTBR/`, `RU/`, `CN/` (`ItemName.json`, `IG_UI.json`, `Sandbox.json`, `UI.json`, `ContextMenu.json`) |
 
 ### Sources web du rapport
 
@@ -712,12 +729,13 @@ Outils du dépôt, en Python standard (`python3 -I -B`) ou en Lua :
 | `dev/members.py` | Liste les champs et méthodes d'une classe du jeu |
 | `dev/test_effect.lua` | Simule l'effet du rayon hors jeu, avec le comportement vérifié du jeu : un tir tue (santé 0,5 à 3,8, bras ou jambe, corps, tête, dégâts minuscules), tir ignoré, deux tirs, désintégration visuelle, autre arme, côtés joueur et serveur du multijoueur ; option désactivée (tir qui porte, tir ignoré, mort du tir, zombie contrôlé ailleurs) ; précision du script = celle du mod. Les bugs des 0.2.2 et 0.2.4 y échouent. Lua 5.3 ou plus récent. |
 | `dev/test_1954.lua` | Banc du pistolet de 1954 (0.5.0), 21 cas, avec les fichiers du mod et ceux du jeu : objets et stats (4 cellules, portée 12, usure 40, même rayon), sons, icônes, traductions ; recette et réparation (objets du jeu qui existent) ; modèles (`.x` relus : sens des faces, budget, bout du canon, crosse sur le M9, pose au sol calculée comme `ItemModelRenderer.init`) ; effet du rayon avec cette arme (un tir tue, tirs ignorés, désintégration, côtés joueur et serveur, multiplicateur, précision) ; éclair vert ; crépitement de la mort joué chez chaque joueur pour lui seul, pour les deux armes (0.5.1) ; butin chargé sur `ProceduralDistributions.lua` du jeu ; limites de Kahlua sur tous les fichiers Lua (`luac -p`, `goto`, `math.random`, `os.clock`, `next()`, chaînes ASCII) |
-| `dev/mutations_1954.py` | Casse le mod de 46 façons, sur une copie, et vérifie que `dev/test_1954.lua` échoue à chaque fois (46 / 46 tuées ; les 3 dernières, du crépitement, en 0.5.1) |
+| `dev/mutations_1954.py` | Casse le mod de 48 façons, sur une copie, et vérifie que `dev/test_1954.lua` échoue à chaque fois (48 / 48 tuées ; dont une clé absente en russe et en espagnol du Mexique, et 3 du crépitement, en 0.5.1) |
 | `dev/blender/pistolet1954.py`, `pistolet1954_images.py`, `p1954/` | Constructeur Blender du pistolet de 1954 (0.5.0) : modèles, textures, `.blend`, mesures, rendus, icônes, images du README |
 | Blender 5.3.0 (blender.org) | Modèles, cuisson et rendus du pistolet de 1954, toujours sans fenêtre : `blender -b --factory-startup -P …` |
 | `dev/analyse_sons.py` | Dit si un son est une note ou un bruit (part d'énergie des bandes les plus fortes) |
 | `docs/outils/visuels/` | Historique (0.3.0, passé dans Knox Visitor en 0.4.0). Pistolet de politesse (`make_origin_model.py`, `icone_propre.py`), icônes des papiers (`papiers_style_c.py`), planches de choix montrées au joueur, petit moteur de rendu (`rendu3d.py`), images du README de la 0.3.0 (`rendu_deux_pistolets.py`, `plan_site.lua`, `plan_site.py`). Ils travaillent sur les fichiers du tag `v0.3.0`. Voir [leur README](docs/outils/visuels/README.md). |
 | `docs/recherche/outils/` | Historique (0.3.0). `croquis_epave.py` et `croquis_pistolet.py` : croquis des pistes de l'épave et du pistolet d'origine pour les recherches (`docs/recherche/images/`), rendus maison, aucune image du jeu |
+| `check_translations.py` (skill `pz-mod-docs`) | contrôle des traductions : dans chaque langue, mêmes clés, paramètres (`%1`, `%%`) et balises que EN, JSON valide sans clé en double, textes restés en anglais, caractères absents des polices du jeu (`--game`) |
 
 Outils de documentation, hors du dépôt (skill `pz-mod-docs` de Claude Code) :
 - `pz_where.py` : liste de butin → pièces → villes et coordonnées, pour « Où le trouver » ;

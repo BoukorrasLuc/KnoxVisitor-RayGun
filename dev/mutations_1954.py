@@ -104,6 +104,10 @@ MUTATIONS = [
      '    "RetroRayGun.RayPistol1954Unfinished": "Pistolet à rayons de 1954 (inachevé)",\n', "", 0),
     ("traduction : le ruban ne dit plus « 2 amps »", "lua/shared/Translate/EN/Tooltip.json",
      'in pencil: \\"2 amps\\"', 'in pencil: \\"two amps\\"', 0),
+    ("traduction : nom russe de l'inachevé absent (langues)", "lua/shared/Translate/RU/ItemName.json",
+     '    "RetroRayGun.RayPistol1954Unfinished": "Лучевой пистолет 1954 года (незаконченный)",\n', "", 0),
+    ("traduction : ES_MX sans la recette pour finir (langues)", "lua/shared/Translate/ES_MX/Recipes.json",
+     '    "RRG_FinishRayPistol1954": "Terminar la pistola de rayos de 1954"', '    "RRG_Finish": "Terminar"', 0),
 ]
 # opérations sur des fichiers entiers
 FILE_OPS = [

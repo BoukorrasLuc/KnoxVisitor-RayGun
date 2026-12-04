@@ -1,0 +1,11 @@
+{
+    "Sandbox_RetroRayGun": "Knox Retro Ray Gun",
+    "Sandbox_RetroRayGun_OneHitKill": "Um Tiro Mata um Zumbi",
+    "Sandbox_RetroRayGun_OneHitKill_tooltip": "Um tiro da pistola de raios que acerta mata o zumbi, seja qual for a saúde dele, mesmo num braço ou numa perna. Tiros cujo dano o jogo ignora (opção \"Usar Chance de Dano com Armas de Fogo\") não matam. Desativado: a pistola de raios causa o dano normal.",
+    "Sandbox_RetroRayGun_DisintegrateChance": "Chance de Desintegração (%%)",
+    "Sandbox_RetroRayGun_DisintegrateChance_tooltip": "Com \"Um Tiro Mata um Zumbi\": chance de um zumbi morto pelo raio cair com o efeito de desintegração (clarão e estalos mais longos). Sem essa opção: chance de um tiro da pistola de raios que fere um zumbi matá-lo na hora; tiros cujo dano o jogo ignora (opção \"Usar Chance de Dano com Armas de Fogo\") nunca desintegram. Zumbis mortos pelo raio sempre viram esqueletos.",
+    "Sandbox_RetroRayGun_DamageMultiplier": "Multiplicador de Dano da Pistola de Raios",
+    "Sandbox_RetroRayGun_DamageMultiplier_tooltip": "Multiplica o dano da pistola de raios e da pistola de raios de 1954. 1 = normal. Pistolas que já existem são atualizadas quando empunhadas. Com \"Um Tiro Mata um Zumbi\", não muda nada contra zumbis.",
+    "Sandbox_RetroRayGun_LootMultiplier": "Multiplicador de Saque da Pistola de Raios",
+    "Sandbox_RetroRayGun_LootMultiplier_tooltip": "Multiplica a frequência com que se encontram a pistola de raios, a pistola de raios de 1954 inacabada, as células de energia, as caixas de células e a revista da pistola de raios. Não muda as células nem a caixa encontradas ao lado de uma pistola de raios. 0 = nunca, 1 = normal."
+}

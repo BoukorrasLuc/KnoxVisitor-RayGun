@@ -18,7 +18,7 @@
 -- Usage (Lua 5.3 ou plus récent), depuis la racine du dépôt :
 --   lua dev/test_1954.lua [<dossier media du mod>] [<dossier media du jeu>]
 -- Par défaut : mod/Contents/mods/RetroRayGun/42/media et le jeu de Steam (variable PZ_MEDIA sinon).
--- dev/mutations_1954.py casse le mod de 46 façons et vérifie que ce banc échoue à chaque fois.
+-- dev/mutations_1954.py casse le mod de 48 façons et vérifie que ce banc échoue à chaque fois.
 
 next = nil -- absent du Lua du jeu
 
@@ -85,14 +85,23 @@ local function sound_exists(name)
     return SOUNDS:find("sound " .. name .. "%s*{") ~= nil or VAN_SOUNDS:find("sound " .. name .. "%s*\n") ~= nil
 end
 
+-- Une clé par ligne (le format des fichiers du mod) : un \"…\": dans un texte n'est pas pris pour une clé.
 local function json_keys(path)
     local t = {}
-    for k in read(path):gmatch('"([^"]+)"%s*:') do t[k] = true end
+    for line in read(path):gmatch("[^\n]+") do
+        local k = line:match('^%s*"([^"]+)"%s*:')
+        if k then t[k] = true end
+    end
     return t
 end
 local TR = MEDIA .. "/lua/shared/Translate/"
+-- Langues livrées (décembre 2026) : EN, FR, puis ES (copié dans ES_MX et ES_CL), PTBR, RU, CN.
+local LANGS = { "EN", "FR", "ES", "ES_MX", "ES_CL", "PTBR", "RU", "CN" }
 local function translated(file, key)
-    return json_keys(TR .. "EN/" .. file .. ".json")[key] and json_keys(TR .. "FR/" .. file .. ".json")[key]
+    for _, lang in ipairs(LANGS) do
+        if not json_keys(TR .. lang .. "/" .. file .. ".json")[key] then return false end
+    end
+    return true
 end
 local function png_size(path)
     local s = read(path)
@@ -147,19 +156,27 @@ for _, it in ipairs({ { b = kit, id = "RayPistol1954Unfinished" }, { b = p54, id
     local icon = assert(param(it.b, "Icon"), "Icon")
     local w, h = png_size(MEDIA .. "/textures/Item_" .. icon .. ".png")
     assert(w == 32 and h == 32, "icône 32 x 32 : " .. icon)
-    assert(translated("ItemName", "RetroRayGun." .. it.id), "nom FR et EN : " .. it.id)
-    assert(translated("Tooltip", param(it.b, "Tooltip")), "infobulle FR et EN : " .. it.id)
+    assert(translated("ItemName", "RetroRayGun." .. it.id), "nom dans chaque langue : " .. it.id)
+    assert(translated("Tooltip", param(it.b, "Tooltip")), "infobulle dans chaque langue : " .. it.id)
 end
 local en = read(TR .. "EN/Tooltip.json"):match('"Tooltip_RRG_RayPistol1954Unfinished"%s*:%s*"(.-)",?\n')
 local fr = read(TR .. "FR/Tooltip.json"):match('"Tooltip_RRG_RayPistol1954Unfinished"%s*:%s*"(.-)",?\n')
 assert(en and en:find('in pencil: \\"2 amps\\"', 1, true), "infobulle EN : « 2 amps » au crayon")
 assert(fr and fr:find("au crayon : « 2 amplis »", 1, true), "infobulle FR : « 2 amplis » au crayon")
-for _, f in ipairs({ "ItemName", "Recipes", "Tooltip", "Sandbox", "UI" }) do
-    local a, b = json_keys(TR .. "EN/" .. f .. ".json"), json_keys(TR .. "FR/" .. f .. ".json")
-    for k in pairs(a) do assert(b[k], f .. " : clé absente en FR : " .. k) end
-    for k in pairs(b) do assert(a[k], f .. " : clé absente en EN : " .. k) end
+-- Le ruban dans les autres langues (CN : « 扬声器 » est le nom chinois du jeu pour Base.Amplifier).
+for lang, note in pairs({ ES = '\\"2 amplis\\"', ES_MX = '\\"2 amplis\\"', ES_CL = '\\"2 amplis\\"',
+                          PTBR = '\\"2 amplis\\"', RU = "«2 усилка»", CN = '\\"2个扬声器\\"' }) do
+    assert(read(TR .. lang .. "/Tooltip.json"):find(note, 1, true), "infobulle " .. lang .. " : la note du ruban " .. note)
 end
-ok("icônes 32 x 32, noms et infobulles FR / EN ; le ruban dit « 2 amplis » / \"2 amps\" ; mêmes clés FR et EN")
+for _, f in ipairs({ "ItemName", "Recipes", "Tooltip", "Sandbox", "UI" }) do
+    local a = json_keys(TR .. "EN/" .. f .. ".json")
+    for _, lang in ipairs(LANGS) do
+        local b = json_keys(TR .. lang .. "/" .. f .. ".json")
+        for k in pairs(a) do assert(b[k], f .. " : clé absente en " .. lang .. " : " .. k) end
+        for k in pairs(b) do assert(a[k], f .. " : clé de " .. lang .. " absente en EN : " .. k) end
+    end
+end
+ok("icônes 32 x 32, noms et infobulles en " .. #LANGS .. " langues ; le ruban dit « 2 amplis » / \"2 amps\" ; mêmes clés que EN partout")
 
 print("== B. La recette et la réparation")
 local rec = assert(block(RECIPES, "craftRecipe RRG_FinishRayPistol1954"), "recette RRG_FinishRayPistol1954 absente")
@@ -175,7 +192,7 @@ assert(count == 4, "4 entrées seulement (" .. count .. ")")
 assert(outputs:find("item 1 RetroRayGun.RayPistol1954%s*,"), "donne le pistolet fini")
 assert(param(rec, "SkillRequired") == "Electricity:2", "Électricité 2")
 assert(not rec:find("NeedToBeLearn"), "connue de tous : pas de livre")
-assert(translated("Recipes", "RRG_FinishRayPistol1954"), "nom de la recette FR et EN")
+assert(translated("Recipes", "RRG_FinishRayPistol1954"), "nom de la recette dans chaque langue")
 ok("finir : jouet + 2 Base.Amplifier non cassés + 1 Base.ElectricWire, tournevis gardé, Électricité 2, sans livre")
 
 local refs = 0
