@@ -6,6 +6,12 @@ Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas en
 
 ## 0.5.1 — 04/12/2026
 
+**Essai du joueur du 04/12/2026 (soir)**, solo, `-debug`, dans une partie de Knox Visitor rechargée : « crépitement ok
+une fois » ✅ (point 1 des essais ci-dessous, en solo ; le journal ne nomme pas l'arme utilisée). Le journal, sans
+erreur du mod : 15 tirs, 9 zombies tués, tous en squelette, dont 1 désintégré (tirage 4 pour un seuil de 10) ; 6 tirs
+ratés au jet de précision du jeu (`one-hit kill cancelled`) : le zombie garde sa santé, comme prévu. ⏳ Pas encore
+vu : les points 2 et 3 (à deux), les langues.
+
 **Multijoueur : le crépitement de la mort n'est plus joué deux fois.** Trouvé par l'audit multijoueur des mods
 « Knox » du 04/12/2026 (point M-1), sans essai en jeu. Rien ne change en solo.
 
