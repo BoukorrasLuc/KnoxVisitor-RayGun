@@ -279,7 +279,7 @@ combat.
 
 ### 7.2 Trois pistes pour l'épave
 
-![Trois croquis isométriques : 1 soucoupe plantée au bout de son sillon brûlé ; 2 soucoupe éventrée, une part arrachée posée à côté ; 3 soucoupe sous une bâche kaki, dans un carré de sacs de sable avec tentes, projecteurs et zombies](croquis_epave_3_pistes.png)
+![Trois croquis isométriques : 1 soucoupe plantée au bout de son sillon brûlé ; 2 soucoupe éventrée, une part arrachée posée à côté ; 3 soucoupe sous une bâche kaki, dans un carré de sacs de sable avec tentes, projecteurs et zombies](images/croquis_epave_3_pistes.png)
 
 *Croquis faits par `croquis_epave.py` (Python standard, petit moteur 3D maison, caméra isométrique du jeu, fin
 d'après-midi). Ce n'est pas un rendu du jeu : des formes simples pour comparer les idées. La soucoupe fait
@@ -322,7 +322,7 @@ d'après-midi). Ce n'est pas un rendu du jeu : des formes simples pour comparer 
 
 ### 7.5 Le pistolet d'origine
 
-![Planche : A le pistolet actuel rouge et chrome ; 1 un pistolet nacré en forme de goutte, fenêtre de verre verte, crosse fine et halo de cuivre ; 2 un pistolet en bronze patiné avec trois lampes de verre et un pavillon en cloche ; 3 un pistolet vert armée avec une sphère de verre sanglée devant. Sous chacun, son icône 32 × 32 agrandie](croquis_pistolet_origine.png)
+![Planche : A le pistolet actuel rouge et chrome ; 1 un pistolet nacré en forme de goutte, fenêtre de verre verte, crosse fine et halo de cuivre ; 2 un pistolet en bronze patiné avec trois lampes de verre et un pavillon en cloche ; 3 un pistolet vert armée avec une sphère de verre sanglée devant. Sous chacun, son icône 32 × 32 agrandie](images/croquis_pistolet_origine.png)
 
 *Croquis faits par `croquis_pistolet.py` : vue de côté, puis la même arme réduite à une icône 32 × 32 (bords nets,
 contour sombre, comme les icônes du mod), agrandie 4 fois. En jeu, dans la main, on ne lit que la silhouette et
@@ -407,7 +407,7 @@ Tous synthétisés en Python, comme les autres sons du mod :
   | `projectzomboid.jar`, `zombie/randomizedWorld/` | classes des histoires aléatoires (`RZSBurntWreck`, `RDSTinFoilHat`, `RDSSkeletonPsycho`…) |
   | `media/tile_definitions/*.tiles.txt` | planches de tuiles `floors_burnt_01`, `location_military_tent_01`, `location_military_generic_01`, `fencing_burnt_01`, `trash&junk_01` |
 
-- Recherche d'idées du 28/11 : `scratchpad/idees/I1_jeu.md` (idée « Visiteurs nocturnes ») et `I2_communaute.md`
+- Recherche d'idées du 28/11 : `idees/I1_jeu.md` (idée « Visiteurs nocturnes ») et `I2_communaute.md` (notes de travail, hors dépôt)
   (thèmes saturés du Workshop).
 - Croquis : `croquis_epave.py` et `croquis_pistolet.py`, dans ce dossier (`python3 -I -B <script> <dossier>`).
   Aucune image de tiers.

@@ -2,7 +2,7 @@
 
 Recherche en lecture seule, faite le 29/11/2026. Je n'ai modifié aucun dépôt et je n'ai lancé ni le jeu ni Java.
 - **V** = vérifié dans le code du jeu 42.22.2 : le jar (`projectzomboid.jar`, classes extraites et lues avec `jd.py`),
-  les fichiers `media/` du jeu, ou les règles déjà prouvées dans `~/.claude/skills/pz-mod-docs/references/multijoueur.md`.
+  les fichiers `media/` du jeu, ou les règles déjà prouvées dans `references/multijoueur.md` du skill `pz-mod-docs` (hors dépôt).
   `@n` = position dans le code compilé.
 - **D** = déduit du code, à confirmer par un test en jeu.
 - Les mods du Workshop sont lus comme des données (§ 6) : ils montrent ce qui se fait, ils ne prouvent rien.
@@ -490,7 +490,7 @@ marque protégée (voir les rapports A et C).
 
 ## Sources
 
-- **Code du jeu 42.22.2** (classes extraites dans `scratchpad/agent_render/jarx/`) :
+- **Code du jeu 42.22.2** (classes extraites dans un dossier de travail, hors dépôt) :
   - histoires : `IsoWorld.init`, `IsoWorld.getRandomizedWorldBase`, `RandomizedWorldBase` (`addTileObject`,
     `dirtBomb`, `createRandomDeadBody`, `addZombiesOnSquare`, `addItemOnGround`), `RandomizedZoneStoryBase.doRandomStory`,
     `RZSBurntWreck` ;
@@ -514,7 +514,7 @@ marque protégée (voir les rapports A et C).
     `lua/server/WorldGen/` ;
   - données : `clothing/clothing.xml`, `tile_definitions/newtiledefinitions.tiles.txt`, `spriteModels.txt`,
     `scripts/generated/vehicles/burntAndSmashedVehicles/burntvehicles.txt`.
-- **Recherches de l'utilisateur :** `~/.claude/skills/pz-mod-docs/references/multijoueur.md` ;
+- **Recherches de l'utilisateur :** `references/multijoueur.md` du skill `pz-mod-docs` (hors dépôt) ;
   `~/Documents/Dev/Repo/Projet/DragonBloodline/docs/recherche/02_formats_et_supports_3D.md` ; `docs/modele3d.md` ;
   code du mod `RetroRayGun/mod/.../RRG_ClientFX.lua`, `RRG_Loot.lua`.
 - **Mods du Workshop** (lecture seule) : 3813908957, 3816856700, 3745718141, 3725311427, 3628736763, 3543229299,
