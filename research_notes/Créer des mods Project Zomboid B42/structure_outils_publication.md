@@ -20,24 +20,24 @@ Research date: 2026-11-25. How the sources are labelled:
 
 ### Cited Findings
 **Workshop item layout and what upload accepts**
-- The official template shipped with the game is laid out as `Workshop/ModTemplate/{workshop.txt, preview.png, Contents/mods/ModTemplate/{mod.info, poster.png, media/maps/...}}` — [Local: game Workshop/ModTemplate](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/Workshop/ModTemplate). This template is a **map** mod in the old flat layout, with no `common/` or `42/`. It is outdated as a B42 code-mod example.
-- The same template is copied to the user's Workshop staging folder, `~/Zomboid/Workshop/ModTemplate/`. The user's own staging folder `~/Zomboid/Workshop/RetroRayGun/` sits next to it — [Local: ~/Zomboid/Workshop](file:///Users/user/Zomboid/Workshop).
+- The official template shipped with the game is laid out as `Workshop/ModTemplate/{workshop.txt, preview.png, Contents/mods/ModTemplate/{mod.info, poster.png, media/maps/...}}` — Local: game Workshop/ModTemplate (`dossier du jeu : Project Zomboid.app/Contents/Java/Workshop/ModTemplate`). This template is a **map** mod in the old flat layout, with no `common/` or `42/`. It is outdated as a B42 code-mod example.
+- The same template is copied to the user's Workshop staging folder, `~/Zomboid/Workshop/ModTemplate/`. The user's own staging folder `~/Zomboid/Workshop/RetroRayGun/` sits next to it — Local: ~/Zomboid/Workshop (`~/Zomboid/Workshop`).
 - Upload validation in 42.21, from the `SteamWorkshopItem` class and its EN UI strings:
   - `Contents/` may contain only the folders `buildings/ creative/ mods/`. Files directly in `Contents/` are rejected: "Only folders are allowed in Contents/".
   - `Contents/mods/` may contain only mod folders, and at least one is required: "Files are not allowed in the Contents/mods/ folder".
   - An empty `Contents/` gives `EmptyContentsFolder`, and an empty `mods/` gives `EmptyModsFolder`.
   - A missing `Contents/` gives "All the files and folders to upload must be inside a folder called Contents/".
-  - Sources: [Local: jar zombie/core/znet/SteamWorkshopItem.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar) and [Local: game Translate/EN/UI.json](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/lua/shared/Translate/EN).
+  - Sources: Local: jar zombie/core/znet/SteamWorkshopItem.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`) and Local: game Translate/EN/UI.json (`dossier du jeu : Project Zomboid.app/Contents/Java/media/lua/shared/Translate/EN`).
 
 **Where installed mods live**
-- Downloaded Workshop items have the `Contents/` level stripped: `workshop/content/108600/<WorkshopID>/mods/<ModFolder>/...`. `workshop.txt` and `preview.png` are not present. Example: `3813857786/mods/Fletcher/42/...` — [Local: workshop 3813857786](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600/3813857786/mods).
-- The mod folder name need not equal the `id`. Example: folder `Yaki's Hair Salon - BASE` in item 2761200458 — [Local: workshop 2761200458](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600/2761200458/mods).
-- The game searches mod folders in the default order `workshop,steam,mods`. That is the `ZomboidFileSystem.setModFoldersOrder` default string, and `-modfolders` is a recognised launch option — [Local: jar ZomboidFileSystem / MainScreenState](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
+- Downloaded Workshop items have the `Contents/` level stripped: `workshop/content/108600/<WorkshopID>/mods/<ModFolder>/...`. `workshop.txt` and `preview.png` are not present. Example: `3813857786/mods/Fletcher/42/...` — Local: workshop 3813857786 (`Workshop : 108600/3813857786/mods`).
+- The mod folder name need not equal the `id`. Example: folder `Yaki's Hair Salon - BASE` in item 2761200458 — Local: workshop 2761200458 (`Workshop : 108600/2761200458/mods`).
+- The game searches mod folders in the default order `workshop,steam,mods`. That is the `ZomboidFileSystem.setModFoldersOrder` default string, and `-modfolders` is a recognised launch option — Local: jar ZomboidFileSystem / MainScreenState (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
 - Mods for local testing go in `~/Zomboid/mods/<ModFolder>/` with the same inner structure — [gotmayonase pz-modding-guide, mod-structure.md](https://github.com/gotmayonase/pz-modding-guide).
 
 **`common/` and version folders in the parser**
-- The mod descriptor class (`ChooseGameInfo$Mod`) holds `dir`, `commonDir` and `versionDir`, built with `Paths.resolve("common")` and `ZomboidFileSystem.getModVersionDirName`. It reads `mod.info` and media from them. Strings `versionSubdir` and `commonSubdir` appear in the parser — [Local: jar ChooseGameInfo$Mod.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
-- `GameVersion` is parsed as `major.minor` plus an optional suffix, formatted `%d.%d%s`. Its validation messages are "major version must be greater than zero" and "minor version must be from 0 to 999" — [Local: jar zombie/core/GameVersion.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
+- The mod descriptor class (`ChooseGameInfo$Mod`) holds `dir`, `commonDir` and `versionDir`, built with `Paths.resolve("common")` and `ZomboidFileSystem.getModVersionDirName`. It reads `mod.info` and media from them. Strings `versionSubdir` and `commonSubdir` appear in the parser — Local: jar ChooseGameInfo$Mod.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
+- `GameVersion` is parsed as `major.minor` plus an optional suffix, formatted `%d.%d%s`. Its validation messages are "major version must be greater than zero" and "minor version must be from 0 to 999" — Local: jar zombie/core/GameVersion.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
 
 **How the version folder is chosen (PZwiki snippets only)**
 - The game picks the newest compatible directory. Its examples: a game running 42.1 uses the `42` folder, and 42.25 would use `42.21`.
@@ -53,17 +53,17 @@ Research date: 2026-11-25. How the sources are labelled:
 - A user found a mod failed on Steam Deck (Linux) until "Common" was renamed to lowercase "common" — [Steam discussion (search snippet)](https://steamcommunity.com/workshop/filedetails/discussion/2335368829/595136999981122571).
 
 **What real mods ship (local survey)**
-- Version folder names under mod folders: `common` 189, root `media` (B41 fallback) 132, `42.0` 108, `42.13` 99, `42` 55, `42.20` 54, `42.15` 7, `42.17` 6, `42.19` 5, `42.12` 5. A few use `42.16`, `42.16.0`, `42.20.4`, `42.1`, `42.0.0` or `41` — [Local: workshop](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600).
+- Version folder names under mod folders: `common` 189, root `media` (B41 fallback) 132, `42.0` 108, `42.13` 99, `42` 55, `42.20` 54, `42.15` 7, `42.17` 6, `42.19` 5, `42.12` 5. A few use `42.16`, `42.16.0`, `42.20.4`, `42.1`, `42.0.0` or `41` — Local: workshop (`Workshop : 108600`).
 - Contents of `common/` folders:
   - 48 arrive completely empty, with no files at all.
   - The rest carry placeholders or real content: Fletcher has `common/.gitkeep`; others have `readme.txt`, `README.txt`, `ChangeLog.txt`, `mod.info`, `poster.png` or `icon.png`.
   - Some put real shared assets in `common/media/`: `registries.lua`, `sandbox-options.txt`, `fileGuidTable.xml`, `.tiles` files.
-  - Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600).
+  - Source: Local: workshop (`Workshop : 108600`).
 - Two common patterns:
   - **KI5 vehicle mods** (e.g. 2409333430 `91range`): root `mod.info` + `media/` (B41), then `common/media`, then `42.0/`, `42.13/` and `42.20/`, each with its own `mod.info`, `icon.png`, `preview.png` and `media/`.
   - **Fletcher** (3813857786): everything in `42/` (`mod.info`, `icon.png`, `poster.png`, `media/`) plus `common/.gitkeep`.
-  - Source: [Local: workshop 2409333430 and 3813857786](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600).
-- Fletcher's `42/media/` holds `lua/{client,server,shared}`, `scripts/`, `textures/`, `models_X/`, `anims_X/`, `AnimSets/`, `clothing/`, `ui/`, `texturepacks/`, `registries.lua`, `sandbox-options.txt`, `perks.txt`, `fileGuidTable.xml`, `fletcher.tiles`. Translations are in `lua/shared/Translate/<LANG>/*.json` — [Local: workshop Fletcher/42/media](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600/3813857786/mods/Fletcher/42/media).
+  - Source: Local: workshop 2409333430 and 3813857786 (`Workshop : 108600`).
+- Fletcher's `42/media/` holds `lua/{client,server,shared}`, `scripts/`, `textures/`, `models_X/`, `anims_X/`, `AnimSets/`, `clothing/`, `ui/`, `texturepacks/`, `registries.lua`, `sandbox-options.txt`, `perks.txt`, `fileGuidTable.xml`, `fletcher.tiles`. Translations are in `lua/shared/Translate/<LANG>/*.json` — Local: workshop Fletcher/42/media (`Workshop : 108600/3813857786/mods/Fletcher/42/media`).
 - PZwiki describes `common/` as the place for large files (models, textures, animations) that do not change between versions, to keep mod size down — [PZwiki Mod structure (search snippet)](https://pzwiki.net/wiki/Mod_structure).
 
 **Conflicting claims in community guides**
@@ -116,12 +116,12 @@ Other keys seen in the wild are ignored by vanilla: `authors`, `pzversion`, `tag
 
 ### Cited Findings
 **Recognised keys and parser behaviour**
-- Prefix strings in the 42.21 mod.info parser (`ChooseGameInfo`): `name=`, `poster=`, `require=`, `incompatible=`, `loadModAfter=`, `loadModBefore=`, `id=`, `author=`, `modversion=`, `icon=`, `category=`, `url=`, `pack=`, `tiledef=`, `versionMax=`, `versionMin=`, plus `description=` — [Local: jar ChooseGameInfo.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
+- Prefix strings in the 42.21 mod.info parser (`ChooseGameInfo`): `name=`, `poster=`, `require=`, `incompatible=`, `loadModAfter=`, `loadModBefore=`, `id=`, `author=`, `modversion=`, `icon=`, `category=`, `url=`, `pack=`, `tiledef=`, `versionMax=`, `versionMin=`, plus `description=` — Local: jar ChooseGameInfo.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
   - Other constants near these keys: `\`, `,`, `split`, `asList`, `setRequire`, `setIncompatible`, `setLoadAfter`, `setLoadBefore`.
   - Error messages: "pack= line requires a file name", "unknown pack type=", "tiledef= line requires file name and file number", "tiledef=%s %d file number must be from %d to %d", "invalid versionMin: ", "invalid versionMax: ", "can't find mod.info in mod dir".
   - Pack-related strings: `useCompressionOption`, `type=`, `ui`, `.floor`.
-- The `Mod` object stores a `posters` ArrayList, so several `poster=` lines are allowed. It also stores `workshopId`, `url` (with a call to `LuaManager.isIndieStoneUrl`), `author`, `modVersion`, `icon`, `category`, `versionMin`/`versionMax` (as `GameVersion`), `packs` and `tileDefs` — [Local: jar ChooseGameInfo$Mod.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
-- Availability checks compare `getGameVersion()` against `versionMin` with `isGreaterThan` and against `versionMax` with `isLessThan`, inside `isAvailableSelf` and `isAvailableRequired` — [Local: jar ChooseGameInfo$Mod.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
+- The `Mod` object stores a `posters` ArrayList, so several `poster=` lines are allowed. It also stores `workshopId`, `url` (with a call to `LuaManager.isIndieStoneUrl`), `author`, `modVersion`, `icon`, `category`, `versionMin`/`versionMax` (as `GameVersion`), `packs` and `tileDefs` — Local: jar ChooseGameInfo$Mod.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
+- Availability checks compare `getGameVersion()` against `versionMin` with `isGreaterThan` and against `versionMax` with `isLessThan`, inside `isAvailableSelf` and `isAvailableRequired` — Local: jar ChooseGameInfo$Mod.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
 
 **Key usage across 483 local `mod.info` files**
 
@@ -153,14 +153,14 @@ Other keys seen in the wild are ignored by vanilla: `authors`, `pzversion`, `tag
 | `tags` | 1 |
 | `loadAfter` | 1 |
 
-Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600).
+Source: Local: workshop (`Workshop : 108600`).
 
 **The backslash in `require=` and similar lists**
 - Both list syntaxes appear in working mods: `require=\59meteor` (287 lines use a leading backslash) and `require=59meteor` (121 plain lines).
 - Multiple entries are comma-separated, e.g. `require=\ZombieBuddy,\Viewpoint,\Fletcher` and `incompatible=\TombBodyTexDOLL,\TombBodyTex`.
 - `loadModAfter=` shows both forms too: `Viewpoint,ProjectViewpointADS` and `\ZombieBuddy,\Viewpoint`.
-- Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600).
-- The active-mods file parser (`ActiveModsFile`) also contains a `\` constant, next to `VERSION`, `mods`, `mod` and `modID`. The local `~/Zomboid/mods/default.txt` uses `VERSION = 1, mods { mod = ZombieBuddy, ... }` — [Local: jar ActiveModsFile.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar); [Local: ~/Zomboid/mods/default.txt](file:///Users/user/Zomboid/mods/default.txt).
+- Source: Local: workshop (`Workshop : 108600`).
+- The active-mods file parser (`ActiveModsFile`) also contains a `\` constant, next to `VERSION`, `mods`, `mod` and `modID`. The local `~/Zomboid/mods/default.txt` uses `VERSION = 1, mods { mod = ZombieBuddy, ... }` — Local: jar ActiveModsFile.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`); Local: ~/Zomboid/mods/default.txt (`~/Zomboid/mods/default.txt`).
 - For dedicated servers, hosting guides describe B42 `Mods=\ModA;\ModB` with a backslash prefix next to `WorkshopItems=`. Other sources say current B42 no longer requires the backslash. The sources conflict — [low.ms B42 mods guide](https://low.ms/knowledgebase/project-zomboid-install-mods-build-42); [Supercraft: mods installed but not loading](https://wiki.supercraft.host/wiki/project-zomboid/pz_mods_installed_but_not_loading/).
 - A 42.20 bug report says the manual `Mods=` order is not respected on dedicated MP servers, with `loadAfter=` needed as a workaround. In that report the directive silently failed until a backslash was added before each mod name — [TIS bug report 97781 (search snippet)](https://theindiestone.com/forums/topic/97781-title-manual-mod-load-order-mods-line-not-respected-in-dedicated-mp-servers-loadafter-required-as-a-workaround-build-4220/).
 - A 42.11 bug report says the mod-order auto-sort fails when mods use `loadModAfter` — [TIS bug report 86573 (search snippet)](https://theindiestone.com/forums/topic/86573-4211-rev30715-mod-order-auto-sort-function-fails-if-mods-are-using-loadmodafter-in-modinfo/).
@@ -180,20 +180,20 @@ Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam
   pack=Fletcher
   tiledef=fletcher 1871
   ```
-  Its bridge sub-mod adds `require=\ZombieBuddy,\Viewpoint,\Fletcher`, `versionMin=42.21`, `javaJarFile=media/java/client/FletcherViewpoint.jar` and `javaPkgName=fletchervp` — [Local: workshop Fletcher mod.info](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600/3813857786/mods).
-- `versionMin` values in the wild: `42.21` (19), `42.0.0` (14), `42.22` (13), `42.20` (6), `42.13.0` (5), `42.19` (4), `42.0` (3), `41.0.0` (3) — [Local: workshop](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600).
-- `category` values in the wild: `vehicle` (238, the KI5 vehicle family), `Vehicles` (6), `features` (2) — [Local: workshop](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600).
-- The official template's `mod.info` has only `name=`, `id=`, `description=`, `poster=poster.png`. Its `poster.png` is 512x512 — [Local: game ModTemplate mod.info](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/Workshop/ModTemplate/Contents/mods/ModTemplate/mod.info).
+  Its bridge sub-mod adds `require=\ZombieBuddy,\Viewpoint,\Fletcher`, `versionMin=42.21`, `javaJarFile=media/java/client/FletcherViewpoint.jar` and `javaPkgName=fletchervp` — Local: workshop Fletcher mod.info (`Workshop : 108600/3813857786/mods`).
+- `versionMin` values in the wild: `42.21` (19), `42.0.0` (14), `42.22` (13), `42.20` (6), `42.13.0` (5), `42.19` (4), `42.0` (3), `41.0.0` (3) — Local: workshop (`Workshop : 108600`).
+- `category` values in the wild: `vehicle` (238, the KI5 vehicle family), `Vehicles` (6), `features` (2) — Local: workshop (`Workshop : 108600`).
+- The official template's `mod.info` has only `name=`, `id=`, `description=`, `poster=poster.png`. Its `poster.png` is 512x512 — Local: game ModTemplate mod.info (`dossier du jeu : Project Zomboid.app/Contents/Java/Workshop/ModTemplate/Contents/mods/ModTemplate/mod.info`).
 - `name` and `id` are described as required, everything else optional — [gotmayonase mod-structure.md](https://github.com/gotmayonase/pz-modding-guide).
 
 **Translating `name` and `description` (42.15+)**
 - 42.15.0 added "translation support for mod.info (title, description)" — [42.15.0 notes](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1826362059930323).
-- Observed implementation in 3 mods: `media/lua/shared/Translate/<LANG>/Mod.json` containing `{"name": "...", "description": "..."}`. Example: SeedSeasonIndicator `42/media/lua/shared/Translate/EN/Mod.json` — [Local: workshop 3734639991](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600/3734639991/mods/SeedSeasonIndicator/42/media/lua/shared/Translate/EN/Mod.json).
+- Observed implementation in 3 mods: `media/lua/shared/Translate/<LANG>/Mod.json` containing `{"name": "...", "description": "..."}`. Example: SeedSeasonIndicator `42/media/lua/shared/Translate/EN/Mod.json` — Local: workshop 3734639991 (`Workshop : 108600/3734639991/mods/SeedSeasonIndicator/42/media/lua/shared/Translate/EN/Mod.json`).
 
 **ZombieBuddy keys are third-party**
 - `javaJarFile`, `javaPkgName` and `ZBVersionMin` belong to ZombieBuddy, a third-party Java mod loader. It is installed locally as `ZombieBuddy.jar` in the game's Java folder.
 - `console.txt` shows `[ZB] patching zombie.debug.DebugLog...` and `[ZB] Java mod approvals read from ~/.zombie_buddy/mod_approvals.json`.
-- Source: [Local: ~/Zomboid/console.txt](file:///Users/user/Zomboid/console.txt).
+- Source: Local: ~/Zomboid/console.txt (`~/Zomboid/console.txt`).
 - The Indie Stone states that Java-based mods and third-party loaders "are not officially supported" — [A Note on Java Mods and Modding, 2026-10-21](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114028340).
 
 ### Inferences
@@ -255,32 +255,32 @@ Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam
 
 **Where the file goes and when it runs**
 - PZwiki says the file "should be located in media/registries.lua", is "loaded before all Lua files and scripts", and must have exactly that name. Its examples: `ItemTag.register("testmod:bobbypin")`, `CharacterTrait.register("testmod:nimblefingers")`, `ItemType.register("testmod:gamedev")`. Identifiers listed include CharacterTrait, CharacterProfession, ItemTag, Flier and ItemType — [PZwiki Registries (search snippets)](https://pzwiki.net/wiki/Registries).
-- In 42.21, `ModRegistries.init` iterates the active mod IDs. For each mod it checks `getVersionDir()` and `getCommonDir()` for `<dir>/media/registries.lua`, using the string recipe `\u0001/media/registries.lua`, and runs it through `LuaManager.RunLua` — [Local: jar zombie/scripting/objects/ModRegistries.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
+- In 42.21, `ModRegistries.init` iterates the active mod IDs. For each mod it checks `getVersionDir()` and `getCommonDir()` for `<dir>/media/registries.lua`, using the string recipe `\u0001/media/registries.lua`, and runs it through `LuaManager.RunLua` — Local: jar zombie/scripting/objects/ModRegistries.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
 
 **What can be registered and the ID rules**
 - Registry constants in the 42.21 `Registries` class: AMMO_TYPE, BOOK, BOOK_SUBJECT, BROCHURE, BUSINESS, CATALOGUE, CHARACTER_PROFESSION, CHARACTER_TRAIT, COMIC_BOOK, CONTAINER_TYPE, DOODLE, DOODLE_KIDS, FLIER, GAME_MODE, ITEM_BODY_LOCATION, ITEM_TAG, ITEM_TYPE, JOB, KEYBIND_ID, MAGAZINE, MAGAZINE_SUBJECT, MOODLE_TYPE, NEWSPAPER, OLD_NEWSPAPER, PET_NAME, PHOTO, POSTCARD, RPG_MANUAL, SEASON_RECIPE, SOUND_KEY, SURVIVAL_GUIDE_ENTRY, TILE_PROPERTY_KEY, WEAPON_CATEGORY.
   - Each matching class (`zombie/scripting/objects/AmmoType`, `ItemTag`, `ItemType`, `CharacterTrait`, `CharacterProfession`, `ItemBodyLocation`, `MoodleType`, `WeaponCategory`, `ContainerType`, `Flier`, ..., `zombie/input/KeybindId`, `zombie/core/properties/TilePropertyKey`, `zombie/core/SurvivalGuideEntry`) has a `register` method.
   - There is also a debug window class `zombie/debug/debugWindows/RegistriesViewer`.
-  - Source: [Local: jar](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
+  - Source: Local: jar (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
 - `ResourceLocation` behaviour in 42.21:
   - splits on `:`;
   - lowercases with `toLowerCase(Locale.ENGLISH)`;
   - has `DEFAULT_NAMESPACE` = `base`;
   - throws "Namespace cannot be null or empty", "Path cannot be null or empty" and "Identifier cannot be null or empty".
   - `AmmoType` has `itemKey`, `register`, `registerBase` and `getByItemKey`.
-  - Source: [Local: jar ResourceLocation.class, AmmoType.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
+  - Source: Local: jar ResourceLocation.class, AmmoType.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
 - The official JavaDoc lists `public static ItemTag register(String id)` — [projectzomboid.com JavaDoc ItemTag (search snippet)](https://projectzomboid.com/modding/zombie/scripting/objects/ItemTag.html).
 
 **What mods actually register**
-- Across the 27 `registries.lua` files in local Workshop mods: `ItemBodyLocation.register(` 98 times, `ItemTag.register(` 31, `AmmoType.register(` 30, `CharacterTrait.register(` 3. The files sit in `42/media/`, `42.13/media/`, `42.15/media/`, `42.17/media/`, `42.19/media/`, `42.20/media/`, `42.16.0/media/` and `common/media/` — [Local: workshop](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600).
-- Fletcher's `42/media/registries.lua` (header: "identifiers registered before scripts load (Build 42.13+). Must live at media/registries.lua with exactly this name") — [Local: Fletcher registries.lua](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600/3813857786/mods/Fletcher/42/media/registries.lua):
+- Across the 27 `registries.lua` files in local Workshop mods: `ItemBodyLocation.register(` 98 times, `ItemTag.register(` 31, `AmmoType.register(` 30, `CharacterTrait.register(` 3. The files sit in `42/media/`, `42.13/media/`, `42.15/media/`, `42.17/media/`, `42.19/media/`, `42.20/media/`, `42.16.0/media/` and `common/media/` — Local: workshop (`Workshop : 108600`).
+- Fletcher's `42/media/registries.lua` (header: "identifiers registered before scripts load (Build 42.13+). Must live at media/registries.lua with exactly this name") — Local: Fletcher registries.lua (`Workshop : 108600/3813857786/mods/Fletcher/42/media/registries.lua`):
   ```lua
   ItemBodyLocation.register("fletcher:bow")
   CharacterTrait.register("fletcher:archer")
   ItemTag.register("fletcher:fletching")
   AmmoType.register("fletcher:arrow_wood", "Fletcher.WoodenArrow")  -- second argument = item full type
   ```
-- How Fletcher's scripts consume those IDs — [Local: Fletcher scripts](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600/3813857786/mods/Fletcher/42/media/scripts/Fletcher):
+- How Fletcher's scripts consume those IDs — Local: Fletcher scripts (`Workshop : 108600/3813857786/mods/Fletcher/42/media/scripts/Fletcher`):
   - Items use `ItemType = base:weapon`, `Tags = fletcher:launcher`, `AmmoType = fletcher:arrow_wood`.
   - Recipes use `item 1 tags[base:longstick] flags[Prop2]` and `item 1 tags[fletcher:fletching]`.
   - The trait is `character_trait_definition fletcher:archer { CharacterTrait = fletcher:archer, Cost = 6, UIName = ..., XPBoosts = Archery=2;Carving=1, Texture = media/ui/Traits/trait_fletcher_archer.png }`.
@@ -324,16 +324,16 @@ Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam
 ### Cited Findings
 **Item types and crafting**
 - B41 `Type = Container` becomes B42 `ItemType = base:container`. Common values: `base:container`, `base:normal`, `base:food`, `base:weapon`, `base:clothing` — [gotmayonase b42-changes.md](https://github.com/gotmayonase/pz-modding-guide).
-- `ItemType` values in vanilla 42.21 scripts: clothing 1395, normal 1099, food 722, literature 561, weapon 409, moveable 393, container 308, drainable 150, radio 17, alarmclockclothing 16, map 15, weaponpart 11, key 6, alarmclock 2, animal 1 — [Local: game media/scripts](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/scripts).
-- Vanilla 42.21 scripts contain about 936–965 `craftRecipe` blocks and no legacy `recipe` blocks. Other block types include `evolvedrecipe` (50), `entity`, `xuiSkin`, `timedAction`, `fluid`, `character_trait_definition` (91) and `character_profession_definition` (25) — [Local: game media/scripts](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/scripts).
+- `ItemType` values in vanilla 42.21 scripts: clothing 1395, normal 1099, food 722, literature 561, weapon 409, moveable 393, container 308, drainable 150, radio 17, alarmclockclothing 16, map 15, weaponpart 11, key 6, alarmclock 2, animal 1 — Local: game media/scripts (`dossier du jeu : Project Zomboid.app/Contents/Java/media/scripts`).
+- Vanilla 42.21 scripts contain about 936–965 `craftRecipe` blocks and no legacy `recipe` blocks. Other block types include `evolvedrecipe` (50), `entity`, `xuiSkin`, `timedAction`, `fluid`, `character_trait_definition` (91) and `character_profession_definition` (25) — Local: game media/scripts (`dossier du jeu : Project Zomboid.app/Contents/Java/media/scripts`).
 - The old B41 `recipe Make Wooden Plank { TreeBranch=2, keep Saw, Result:WoodenPlank, ... }` "will not work in B42". The B42 form is `craftRecipe MakeWoodenPlank { timedAction = Making, Time = 50, category = Carpentry, SkillRequired = Woodwork:2, inputs { item 2 [Base.TreeBranch], item 1 tags[base:saw] mode:keep, } outputs { item 1 Base.WoodenPlank, } }` — [gotmayonase b42-changes.md](https://github.com/gotmayonase/pz-modding-guide).
-- A real input line: `item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight]`. Modules use `imports { Base }` — [Local: Fletcher_Recipes.txt](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600/3813857786/mods/Fletcher/42/media/scripts/Fletcher).
+- A real input line: `item 1 tags[base:sharpknife] mode:keep flags[Prop1;IsNotDull;MayDegradeLight]`. Modules use `imports { Base }` — Local: Fletcher_Recipes.txt (`Workshop : 108600/3813857786/mods/Fletcher/42/media/scripts/Fletcher`).
 
 **Traits and professions as scripts**
 - Vanilla traits: `media/scripts/generated/characters/character_traits.txt` with `character_trait_definition base:adrenalinejunkie { CharacterTrait = base:adrenalinejunkie, Cost = 4, UIName = UI_trait_AdrenalineJunkie, MutuallyExclusiveTraits = base:agoraphobic;... }`.
 - Vanilla professions: `character_profession_definition base:burglar { CharacterProfession = base:burglar, Cost = -6, GrantedTraits = base:burglar, XPBoosts = Nimble=2;..., GrantedRecipes = ... }`.
 - Vanilla Lua contains zero `TraitFactory.addTrait` or `ProfessionFactory.addProfession` calls.
-- Source: [Local: game scripts/generated/characters](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/scripts/generated/characters/character_traits.txt).
+- Source: Local: game scripts/generated/characters (`dossier du jeu : Project Zomboid.app/Contents/Java/media/scripts/generated/characters/character_traits.txt`).
 
 **Translations (42.15+)**
 - 42.15.0 (2026-03-09) notes — [42.15.0 notes](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1826362059930323):
@@ -341,8 +341,8 @@ Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam
   - The MODS section links a "New modding guide/changelog" (TIS topic 92433).
   - It also lists "Fixed translation loading order", "Fixed mod translation, modID, client-server files check logic", "Fixed icon/poster file path for mods on Linux" and "Improved error message when clients are missing a mod from the server".
 - The old format was `.txt` files with the language code in the filename (e.g. `ItemName_EN.txt`). The new format is `.json` files without the language code (`ItemName.json`), UTF-8 encoded. Mods using the old format have broken translations in 42.15+ — [gotmayonase version-changelog.md](https://github.com/gotmayonase/pz-modding-guide).
-- The vanilla EN folder contains only JSON (`ItemName.json`, `IG_UI.json`, `Recipes.json`, `Sandbox.json`, `Tooltip.json`, `UI.json`, `ContextMenu.json`, `Moveables.json`, ...). The key format is `"Base.3030Box": "Box of .30-30 Rounds"` — [Local: game Translate/EN](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/lua/shared/Translate/EN).
-- In local mods, translation files under version folders `42.15`, `42.16`, `42.17`, `42.20`, `42` and `common` are mostly `.json`. Those under `42.0`, `42.12`, `42.13` and root `media` are mostly `.txt` — [Local: workshop](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600).
+- The vanilla EN folder contains only JSON (`ItemName.json`, `IG_UI.json`, `Recipes.json`, `Sandbox.json`, `Tooltip.json`, `UI.json`, `ContextMenu.json`, `Moveables.json`, ...). The key format is `"Base.3030Box": "Box of .30-30 Rounds"` — Local: game Translate/EN (`dossier du jeu : Project Zomboid.app/Contents/Java/media/lua/shared/Translate/EN`).
+- In local mods, translation files under version folders `42.15`, `42.16`, `42.17`, `42.20`, `42` and `common` are mostly `.json`. Those under `42.0`, `42.12`, `42.13` and root `media` are mostly `.txt` — Local: workshop (`Workshop : 108600`).
 - New JSON translation files cannot be used on older versions of PZ — [Nexus mods page, German B42 translation (search snippet)](https://www.nexusmods.com/projectzomboid/mods/259).
 - 42.20.1: "Added the ability for mods to write .json files", "Fixed percent symbol handling in translation files", "Mod translations should use %% to display % characters" — [42.20.1 notes](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1840310314338766).
 - 42.20.2: a temporary workaround allows both methods, "however mod makers should update their mods to use %% ... as this workaround will be removed in a future unstable update". Error logs flag the offending strings — [42.20.2 notes](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1840310314339441).
@@ -392,9 +392,9 @@ Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam
 
 ### Cited Findings
 **Launch options and keybinds**
-- Launch options recognised by 42.21 (`MainScreenState`): `-debug`, `-cachedir=`, `-modfolders`, `-nosteam`, `-debuglog=`, `-debugLogFile=`, `-debugcfg=`, `-debugtranslation`, `-imgui`, `-imguidebugviewports` — [Local: jar MainScreenState.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
+- Launch options recognised by 42.21 (`MainScreenState`): `-debug`, `-cachedir=`, `-modfolders`, `-nosteam`, `-debuglog=`, `-debugLogFile=`, `-debugcfg=`, `-debugtranslation`, `-imgui`, `-imguidebugviewports` — Local: jar MainScreenState.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
 - To set them: Steam > Project Zomboid > Properties > General > Launch Options > `-debug` — [pzfans debug guide (search snippet)](https://pzfans.com/taking_control_of_project_zomboid_b42_console_commands__debug_power/).
-- `~/Zomboid/Lua/keysB42.ini` `[Debug]` section: `Toggle Lua Debugger=key:87` (LWJGL code 87 = F11) and `ToggleLuaConsole=key:41` (code 41 = grave/backtick). These are bound through `KeybindId.TOGGLE_LUA_DEBUGGER` / `TOGGLE_LUA_CONSOLE` in `media/lua/shared/keyBinding.lua` — [Local: ~/Zomboid/Lua/keysB42.ini](file:///Users/user/Zomboid/Lua/keysB42.ini); [Local: game keyBinding.lua](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/lua/shared/keyBinding.lua).
+- `~/Zomboid/Lua/keysB42.ini` `[Debug]` section: `Toggle Lua Debugger=key:87` (LWJGL code 87 = F11) and `ToggleLuaConsole=key:41` (code 41 = grave/backtick). These are bound through `KeybindId.TOGGLE_LUA_DEBUGGER` / `TOGGLE_LUA_CONSOLE` in `media/lua/shared/keyBinding.lua` — Local: ~/Zomboid/Lua/keysB42.ini (`~/Zomboid/Lua/keysB42.ini`); Local: game keyBinding.lua (`dossier du jeu : Project Zomboid.app/Contents/Java/media/lua/shared/keyBinding.lua`).
 - The community guide matches: launch with `-debug`, F11 for the debug panel, and the `` ` `` key for the console — [gotmayonase testing.md](https://github.com/gotmayonase/pz-modding-guide).
 
 **Debug UIs and reloading**
@@ -403,20 +403,20 @@ Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam
   - spawn tools: `ISSpawnHordeUI`, `ISSpawnVehicleUI`, `ISTeleportDebugUI`, `ISRemoveItemTool`;
   - `DebugMenu/` with tabs `Scripts/ISScriptsDebugWindow.lua`, `Entity/ISEntityInstancesPanel.lua` (has a "reload scripts" button), `Recipes`, `Xui`, `UnitTests/UnitTestsDebug.lua`, `UnitTestsTimedActionsPanel.lua`, and others.
   - Lua calls found: `reloadLuaFile(`, `reloadScripts(`, `reloadEntityScripts(`, `reloadXui(`.
-  - Source: [Local: game media/lua/client/DebugUIs](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/lua/client/DebugUIs).
-- `ZomboidFileSystem` has `modFileWatcher` and `watchedModFolders` fields — [Local: jar ZomboidFileSystem.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
+  - Source: Local: game media/lua/client/DebugUIs (`dossier du jeu : Project Zomboid.app/Contents/Java/media/lua/client/DebugUIs`).
+- `ZomboidFileSystem` has `modFileWatcher` and `watchedModFolders` fields — Local: jar ZomboidFileSystem.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
 - 42.15 added `.glb` model support to "the mod watcher" — [gotmayonase version-changelog.md](https://github.com/gotmayonase/pz-modding-guide).
 - The same guide claims Lua reloads without a restart via `/reloadlua` in the debug console, and that "item script and recipe changes do require a full restart" — [gotmayonase testing.md](https://github.com/gotmayonase/pz-modding-guide). Hosting guides describe `/reloadlua "filename"` as a **server** command — [BisectHosting console commands (search snippet)](https://www.bisecthosting.com/blog/project-zomboid-console-commands-cheats-god-mode-invisibility-spawn-items-move-player). Treat `/reloadlua` in single-player as unverified.
 
 **Logs**
-- macOS (verified locally): `~/Zomboid/console.txt`, plus `~/Zomboid/Logs/` with dated folders like `logs_2026-11-06_18-53` and per-session `*_DebugLog.txt`, plus `~/Zomboid/debuglog.ini`. The ini sets per-category levels, e.g. `Lua=General`, `Mod=Debug`, `Network=General`, `Combat=Debug` — [Local: ~/Zomboid](file:///Users/user/Zomboid).
-- Lines in `console.txt` confirm mod loading and file overrides: `LOG : Mod f:0> loading Viewpoint` and `mod "ZombieBuddy" overrides media/lua/shared/translate/en/ui.json`. The header shows the JVM (Azul Java 25.0.1) and OS — [Local: ~/Zomboid/console.txt](file:///Users/user/Zomboid/console.txt).
+- macOS (verified locally): `~/Zomboid/console.txt`, plus `~/Zomboid/Logs/` with dated folders like `logs_2026-11-06_18-53` and per-session `*_DebugLog.txt`, plus `~/Zomboid/debuglog.ini`. The ini sets per-category levels, e.g. `Lua=General`, `Mod=Debug`, `Network=General`, `Combat=Debug` — Local: ~/Zomboid (`~/Zomboid`).
+- Lines in `console.txt` confirm mod loading and file overrides: `LOG : Mod f:0> loading Viewpoint` and `mod "ZombieBuddy" overrides media/lua/shared/translate/en/ui.json`. The header shows the JVM (Azul Java 25.0.1) and OS — Local: ~/Zomboid/console.txt (`~/Zomboid/console.txt`).
 - Windows `%UserProfile%\Zomboid\console.txt`; macOS and Linux `~/Zomboid/console.txt` (Linux paths case-sensitive); co-op host `coop-console.txt`; dedicated server `server-console.txt`; archives under `Zomboid/Logs/`. One source instead places the Windows log in `Zomboid\Logs\console.txt`, which is a conflict — [Supercraft check logs](https://supercraft.host/wiki/project_zomboid/check_logs/).
 - `-cachedir=` relocates the whole user folder, logs included — [Supercraft logs (search snippet)](https://supercraft.host/wiki/project-zomboid/logs/). The option name is confirmed locally in `MainScreenState`.
 
 **JVM and game files**
-- The game runs on a bundled JRE (Java 25; `jre-aarch64`/`jre-x86_64` in `Contents/PlugIns`). `Info.plist` JVM options include `-Xmx3072m`, `-XX:+UseZGC` and `-Dzomboid.steam=1` — [Local: game Info.plist](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Info.plist).
-- The game's own Lua is shipped readable in `Contents/Java/media/lua/{client,server,shared}` and makes the best reference for vanilla behaviour. `media/luaexamples/` contains `ISTimer.lua`, `testtimed.lua` and `ui/` — [Local: game media](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media).
+- The game runs on a bundled JRE (Java 25; `jre-aarch64`/`jre-x86_64` in `Contents/PlugIns`). `Info.plist` JVM options include `-Xmx3072m`, `-XX:+UseZGC` and `-Dzomboid.steam=1` — Local: game Info.plist (`dossier du jeu : Project Zomboid.app/Contents/Info.plist`).
+- The game's own Lua is shipped readable in `Contents/Java/media/lua/{client,server,shared}` and makes the best reference for vanilla behaviour. `media/luaexamples/` contains `ISTimer.lua`, `testtimed.lua` and `ui/` — Local: game media (`dossier du jeu : Project Zomboid.app/Contents/Java/media`).
 
 **IDE typings: Umbrella**
 - Umbrella is "a collection of EmmyLua type stubs for Project Zomboid's Lua API" — [PZ-Umbrella/Umbrella README](https://github.com/PZ-Umbrella/Umbrella).
@@ -444,7 +444,7 @@ Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam
 
 **Testing aids**
 - A community-suggested setup: put the mod in `~/Zomboid/mods/`, enable it in the Mods menu, and test on a Sandbox save with high XP. In debug mode the item tooltip shows the full `Module.ItemID` — [gotmayonase testing.md](https://github.com/gotmayonase/pz-modding-guide).
-- The game ships unit-test debug panels: `DebugMenu/UnitTests/UnitTestsDebug.lua` and `UnitTestsTimedActionsPanel.lua` — [Local: game DebugUIs/DebugMenu/UnitTests](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/lua/client/DebugUIs/DebugMenu/UnitTests).
+- The game ships unit-test debug panels: `DebugMenu/UnitTests/UnitTestsDebug.lua` and `UnitTestsTimedActionsPanel.lua` — Local: game DebugUIs/DebugMenu/UnitTests (`dossier du jeu : Project Zomboid.app/Contents/Java/media/lua/client/DebugUIs/DebugMenu/UnitTests`).
 - Other tools: PZ Log Analyzer (github.com/Calvy/PZ-Log-Analyzer) and KnoxKit instance manager (github.com/cursey/KnoxKit-App) — [JBD-Mods awesome list](https://github.com/JBD-Mods/awesome-project-zomboid-build42-resources).
 
 ### Inferences
@@ -474,7 +474,7 @@ Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam
 
 ### Cited Findings
 **workshop.txt**
-- `SteamWorkshopItem` 42.21 strings: `version=`, `id=`, `title=`, `description=`, `tags=` (split on `;`), `visibility=`, with values `public`, `friendsOnly`, `private` and `unlisted`. Also `changeNote`, `publishedFileId`, `#` and `version=1` (written) — [Local: jar SteamWorkshopItem.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
+- `SteamWorkshopItem` 42.21 strings: `version=`, `id=`, `title=`, `description=`, `tags=` (split on `;`), `visibility=`, with values `public`, `friendsOnly`, `private` and `unlisted`. Also `changeNote`, `publishedFileId`, `#` and `version=1` (written) — Local: jar SteamWorkshopItem.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
   - It contains `CreateWorkshopItem`, `SubmitWorkshopItem` and `GetItemUpdateProgress`.
   - It reads `WorkshopTags.txt` through `getMediaFile`.
 - Template `workshop.txt`:
@@ -488,25 +488,25 @@ Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam
   tags=
   visibility=public
   ```
-  Source: [Local: game ModTemplate/workshop.txt](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/Workshop/ModTemplate/workshop.txt).
-- Submit screen flow in `WorkshopSubmitScreen.lua` (42.21) — [Local: game WorkshopSubmitScreen.lua](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/lua/client/OptionScreens/WorkshopSubmitScreen.lua):
+  Source: Local: game ModTemplate/workshop.txt (`dossier du jeu : Project Zomboid.app/Contents/Java/Workshop/ModTemplate/workshop.txt`).
+- Submit screen flow in `WorkshopSubmitScreen.lua` (42.21) — Local: game WorkshopSubmitScreen.lua (`dossier du jeu : Project Zomboid.app/Contents/Java/media/lua/client/OptionScreens/WorkshopSubmitScreen.lua`):
   - Tags come from `SteamWorkshopItem.getAllowedTags()` and are shown as checkboxes.
   - Visibility is set with `setVisibilityInteger(self.visibility.selected - 1)`, then `writeWorkshopTxt()`.
   - After creation, `OnSteamWorkshopItemCreated(itemID, bUserNeedsToAcceptWorkshopLegalAgreement)` calls `self.item:setID(itemID)` and `self.item:writeWorkshopTxt()`. This is how the `id=` line gets added.
   - For updates the user picks "This is an existing workshop item I want to update. Let me enter the workshop ID". Change notes are set via `setChangeNote(text)` from "Edit Change Notes".
-- UI strings: Visibility "Public / Friends Only / Hidden / Unlisted", where "Hidden" is `private`; "Put your content for each item in a separate directory here:"; "Upload to Steam Workshop now!"; "Create and update items" — [Local: game Translate/EN UI.json](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/lua/shared/Translate/EN).
+- UI strings: Visibility "Public / Friends Only / Hidden / Unlisted", where "Hidden" is `private`; "Put your content for each item in a separate directory here:"; "Upload to Steam Workshop now!"; "Create and update items" — Local: game Translate/EN UI.json (`dossier du jeu : Project Zomboid.app/Contents/Java/media/lua/shared/Translate/EN`).
 - Contradicting community example: `workshop.txt` with `workshopid=0` "until you've published" and `tags=Build 42;Items;Recipes` — [gotmayonase mod-structure.md](https://github.com/gotmayonase/pz-modding-guide). The 42.21 parser only has `id=`, not `workshopid=`.
 
 **Valid tags**
-- The tag list in 42.21 `media/WorkshopTags.txt`: Build 40, Build 41, Build 42, Animals, Audio, Balance, Building, Clothing/Armor, Farming, Food, Framework, Hardmode, Interface, Items, Language/Translation, Literature, Map, Military, Misc, Models, Multiplayer, Pop Culture, Realistic, Silly/Fun, Skills, Textures, Traits, Vehicles, QoL, WIP, Weapons — [Local: game media/WorkshopTags.txt](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/WorkshopTags.txt).
+- The tag list in 42.21 `media/WorkshopTags.txt`: Build 40, Build 41, Build 42, Animals, Audio, Balance, Building, Clothing/Armor, Farming, Food, Framework, Hardmode, Interface, Items, Language/Translation, Literature, Map, Military, Misc, Models, Multiplayer, Pop Culture, Realistic, Silly/Fun, Skills, Textures, Traits, Vehicles, QoL, WIP, Weapons — Local: game media/WorkshopTags.txt (`dossier du jeu : Project Zomboid.app/Contents/Java/media/WorkshopTags.txt`).
 
 **preview.png**
-- 42.21 error strings: "A 256x256 PNG preview image is required for all workshop items"; "The preview.png file must be no larger than 1000KB"; "The preview.png file must be exactly 256x256 pixels in size"; and "could not be read. The format appears to be invalid" — [Local: game Translate/EN](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/lua/shared/Translate/EN).
-- The template `preview.png` is a 256x256 RGB PNG of 38 KB — [Local: game ModTemplate/preview.png](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/Workshop/ModTemplate/preview.png).
+- 42.21 error strings: "A 256x256 PNG preview image is required for all workshop items"; "The preview.png file must be no larger than 1000KB"; "The preview.png file must be exactly 256x256 pixels in size"; and "could not be read. The format appears to be invalid" — Local: game Translate/EN (`dossier du jeu : Project Zomboid.app/Contents/Java/media/lua/shared/Translate/EN`).
+- The template `preview.png` is a 256x256 RGB PNG of 38 KB — Local: game ModTemplate/preview.png (`dossier du jeu : Project Zomboid.app/Contents/Java/Workshop/ModTemplate/preview.png`).
 - Possible conflict: 42.15.0 says "Fixed WorkshopItem description generation, added support for 512x512 mod image preview" — [42.15.0 notes](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1826362059930323). The `SteamWorkshopItem` bytecode contains `sipush 256` ten times and `sipush 512` once, which does not settle it.
 
 **Validation errors**
-- The full list in 42.21 — [Local: jar + Translate/EN](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/lua/shared/Translate/EN):
+- The full list in 42.21 — Local: jar + Translate/EN (`dossier du jeu : Project Zomboid.app/Contents/Java/media/lua/shared/Translate/EN`):
   - `MissingContents`
   - `FolderNotAllowedInContents` (only `buildings/ creative/ mods/`)
   - `FileNotAllowedInContents`
@@ -523,16 +523,16 @@ Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam
   - `PreviewDimensions`
   - `PreviewFormat`
   - `IOError` ("An unexpected I/O error has occured.")
-- The validator walks each mod folder for `mod.info`, `common`, `media` and versioned dirs (`validateModFolder`, `validateMediaFolder`, `validateModDotInfo`, `getGameVersionIntFromName`) — [Local: jar SteamWorkshopItem.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
-- `.jar` is not in the forbidden list. FletcherViewpoint ships `42/media/java/client/FletcherViewpoint.jar` on the Workshop — [Local: workshop 3813857786](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600/3813857786/mods/FletcherViewpoint/42).
+- The validator walks each mod folder for `mod.info`, `common`, `media` and versioned dirs (`validateModFolder`, `validateMediaFolder`, `validateModDotInfo`, `getGameVersionIntFromName`) — Local: jar SteamWorkshopItem.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
+- `.jar` is not in the forbidden list. FletcherViewpoint ships `42/media/java/client/FletcherViewpoint.jar` on the Workshop — Local: workshop 3813857786 (`Workshop : 108600/3813857786/mods/FletcherViewpoint/42`).
 
 **Security popup and legal agreement**
 - 42.17.0 TECHNICAL: "Added additional security validation" and "Added a warning to the SteamWorkshopItem Submit screen for the new popup" — [42.17.0 notes](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1830163047266254).
-- The 42.21 class contains the confirmation text: "WARNING: Steam Workshop upload requested! Please confirm you want to upload this mod to the Steam Workshop: %s%s If you did not request this, click Cancel." — [Local: jar SteamWorkshopItem.class](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/projectzomboid.jar).
-- Legal agreement: the publish page shows "By submitting this item, you agree to the workshop terms of service". The link opens `https://steamcommunity.com/sharedfiles/workshoplegalagreement` in the Steam overlay or browser. The create/update callbacks log "user must agree to the Workshop legal agreement" when Steam reports `bUserNeedsToAcceptWorkshopLegalAgreement` — [Local: game WorkshopSubmitScreen.lua lines ~754–827, 1155–1178](file:///Users/user/Library/Application%20Support/Steam/steamapps/common/ProjectZomboid/Project%20Zomboid.app/Contents/Java/media/lua/client/OptionScreens/WorkshopSubmitScreen.lua); [Steam Workshop legal agreement](https://steamcommunity.com/sharedfiles/workshoplegalagreement).
+- The 42.21 class contains the confirmation text: "WARNING: Steam Workshop upload requested! Please confirm you want to upload this mod to the Steam Workshop: %s%s If you did not request this, click Cancel." — Local: jar SteamWorkshopItem.class (`dossier du jeu : Project Zomboid.app/Contents/Java/projectzomboid.jar`).
+- Legal agreement: the publish page shows "By submitting this item, you agree to the workshop terms of service". The link opens `https://steamcommunity.com/sharedfiles/workshoplegalagreement` in the Steam overlay or browser. The create/update callbacks log "user must agree to the Workshop legal agreement" when Steam reports `bUserNeedsToAcceptWorkshopLegalAgreement` — Local: game WorkshopSubmitScreen.lua lines ~754–827, 1155–1178 (`dossier du jeu : Project Zomboid.app/Contents/Java/media/lua/client/OptionScreens/WorkshopSubmitScreen.lua`); [Steam Workshop legal agreement](https://steamcommunity.com/sharedfiles/workshoplegalagreement).
 
 **What subscribers receive**
-- Subscribers receive `content/108600/<id>/mods/...`: the `Contents/` children only, without `workshop.txt` or `preview.png` — [Local: workshop](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600).
+- Subscribers receive `content/108600/<id>/mods/...`: the `Contents/` children only, without `workshop.txt` or `preview.png` — Local: workshop (`Workshop : 108600`).
 - Uploading through Main Menu > Workshop with a `workshop.txt` is the standard route — [Supercraft build-a-mod guide (search snippet)](https://supercraft.host/wiki/project-zomboid/build_a_project_zomboid_mod/).
 
 ### Inferences
@@ -576,12 +576,12 @@ Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam
 - Lua and scripts load alphabetically, including folder names. Vanilla loads before mods in each folder (vanilla shared, then modded shared). Script files prefixed `template_` load first.
 - Redefine globals, or hook modules, from a file that loads later. For locals, use the "nuclear option" of temporarily stubbing `Events.X.Add` around a `require`.
 - Maps use a separate order where earlier maps win per 300x300 cell.
-- The game logs overrides: `mod "ZombieBuddy" overrides media/lua/shared/translate/en/ui.json` — [Local: ~/Zomboid/console.txt](file:///Users/user/Zomboid/console.txt).
+- The game logs overrides: `mod "ZombieBuddy" overrides media/lua/shared/translate/en/ui.json` — Local: ~/Zomboid/console.txt (`~/Zomboid/console.txt`).
 
 **Compatibility patches**
-- Real example: Fletcher ships an optional `FletcherViewpoint` sub-mod in the same Workshop item, with `require=\ZombieBuddy,\Viewpoint,\Fletcher` — [Local: workshop 3813857786](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600/3813857786/mods).
+- Real example: Fletcher ships an optional `FletcherViewpoint` sub-mod in the same Workshop item, with `require=\ZombieBuddy,\Viewpoint,\Fletcher` — Local: workshop 3813857786 (`Workshop : 108600/3813857786/mods`).
 - Translation patch mods advise loading after the original, and two alternative patches are "mutually incompatible by design" because they translate the same keys — [search summary of Moodle Descriptions Expanded patch](https://steamcommunity.com/sharedfiles/filedetails/?id=3684807879).
-- `incompatible=` is used by body texture packs, e.g. `incompatible=\TombBodyTexDOLL,\TombBodyTex` — [Local: workshop](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600).
+- `incompatible=` is used by body texture packs, e.g. `incompatible=\TombBodyTexDOLL,\TombBodyTex` — Local: workshop (`Workshop : 108600`).
 
 **Versioning across patches**
 - Pre-Release builds are kept "for at least one week" before Stable — [42.22 Pre-Release post](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114049399).
@@ -657,7 +657,7 @@ Source: [Local: workshop](file:///Users/user/Library/Application%20Support/Steam
 **Other guides and example mods**
 - Steam guide "How to Update Your Mod for Build 42" — [Steam guide 3391657438](https://steamcommunity.com/sharedfiles/filedetails/?id=3391657438). It returned 429 to my fetch and was not read.
 - Example B42 mods recommended for study: Hydrocraft Wheelbarrow (2926995676) and SaucedCarts (3651954650) — [gotmayonase resources.md](https://github.com/gotmayonase/pz-modding-guide).
-- Locally available complete B42 reference: Fletcher (3813857786, `versionMin=42.20`, uses registries, JSON translations, craftRecipe, traits, sandbox options, tiles, animations) — [Local: workshop 3813857786](file:///Users/user/Library/Application%20Support/Steam/steamapps/workshop/content/108600/3813857786/mods/Fletcher/42).
+- Locally available complete B42 reference: Fletcher (3813857786, `versionMin=42.20`, uses registries, JSON translations, craftRecipe, traits, sandbox options, tiles, animations) — Local: workshop 3813857786 (`Workshop : 108600/3813857786/mods/Fletcher/42`).
 
 ### Inferences
 - Current Stable is 42.22.2, and TIS itself says more API docs are "planned". The most reliable references for a 42.21/42.22 mod are therefore, in order:
