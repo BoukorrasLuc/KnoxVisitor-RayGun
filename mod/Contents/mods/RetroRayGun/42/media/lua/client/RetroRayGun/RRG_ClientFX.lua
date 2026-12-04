@@ -3,6 +3,7 @@
 -- - À chaque tir : un bref éclair de lumière verte autour du tireur (à la place de la flamme
 --   orange des armes à poudre, retirée du script de l'arme).
 -- - Quand un zombie tué par le rayon devient squelette : un crépitement et un éclair vert sur lui.
+--   Chaque joueur joue son crépitement pour lui seul (0.5.1) : rien ne part sur le réseau.
 --
 -- Les lumières passent par getCell():addLamppost(), comme le mod Fletcher. Chaque ajout ou retrait
 -- recalcule l'éclairage : on réutilise un éclair encore allumé tout près au lieu d'en ajouter un.
@@ -51,10 +52,15 @@ local function onWeaponSwingHitPoint(character, weapon)
     addFlash(character:getX(), character:getY(), character:getZ(), 0.25, 1.0, 0.35, 5, 140)
 end
 
--- Appelé par RRG_Effect.lua quand un zombie tué par le rayon devient squelette.
+-- Appelé par RRG_Effect.lua quand un zombie tué par le rayon devient squelette (les deux armes à rayon).
+-- Le crépitement est joué sur un émetteur libre du monde, à la place du zombie, avec playSoundImpl, qui ne part
+-- pas sur le réseau (0.5.1). zombie:getEmitter():playSound l'envoyait aussi aux autres joueurs proches
+-- (FMODSoundEmitter.playSound -> paquet PlaySound, relayé par PlaySoundPacket.processServer), qui jouent déjà
+-- le leur : chacun reçoit la mort du zombie et passe ici. À deux, on l'entendait deux fois.
 function RRG.onSkeletonized(zombie, disintegrated)
     if isServer() then return end
-    zombie:getEmitter():playSound("RRG_Disintegrate")
+    local e = getWorld():getFreeEmitter(zombie:getX(), zombie:getY(), zombie:getZ())
+    if e then e:playSoundImpl("RRG_Disintegrate", false, nil) end
     local ms = disintegrated and 380 or 220
     addFlash(zombie:getX(), zombie:getY(), zombie:getZ(), 0.3, 1.0, 0.4, 4, ms)
 end

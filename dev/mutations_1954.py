@@ -1,4 +1,4 @@
-"""Mutations du pistolet de 1954 (Knox Retro Ray Gun 0.5.0) : le banc dev/test_1954.lua doit échouer sur chacune.
+"""Mutations du pistolet de 1954 (Knox Retro Ray Gun 0.5.0 ; crépitement local en 0.5.1) : le banc dev/test_1954.lua doit échouer sur chacune.
 
     python3 -I -B dev/mutations_1954.py [--garder]
 
@@ -44,6 +44,14 @@ MUTATIONS = [
      "    if not RRG.isRayWeapon(weapon) then return end",
      "    if not weapon or weapon:getFullType() ~= RRG.WEAPON then return end", 0),
     ("éclair : le son de la mort joué aussi sur le serveur", FX, "    if isServer() then return end\n", "", 0),
+    ("crépitement : relayé aux autres joueurs, entendu deux fois à deux (0.5.0)", FX,
+     '    local e = getWorld():getFreeEmitter(zombie:getX(), zombie:getY(), zombie:getZ())\n'
+     '    if e then e:playSoundImpl("RRG_Disintegrate", false, nil) end\n',
+     '    zombie:getEmitter():playSound("RRG_Disintegrate")\n', 0),
+    ("crépitement : émetteur libre sans place (part de son ancienne place)", FX,
+     "getWorld():getFreeEmitter(zombie:getX(), zombie:getY(), zombie:getZ())", "getWorld():getFreeEmitter()", 0),
+    ("crépitement : son qui n'existe pas", FX,
+     'e:playSoundImpl("RRG_Disintegrate", false, nil)', 'e:playSoundImpl("RRG_Disintegration", false, nil)', 0),
     ("objet : 8 cellules au lieu de 4", ITEMS, "MaxAmmo = 4,", "MaxAmmo = 8,", 0),
     ("objet : portée 16 au lieu de 12", ITEMS, "MaxRange = 12.0,", "MaxRange = 16.0,", 0),
     ("objet : s'use comme le pistolet à rayons (80)", ITEMS,

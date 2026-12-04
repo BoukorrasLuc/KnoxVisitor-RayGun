@@ -8,7 +8,8 @@
 --      calée sur le M9 du jeu, main du M9, et la pose au sol (l'inachevé se couche comme le fini) ;
 --   D. l'effet du rayon (RRG_Effect.lua) avec le pistolet de 1954 : un tir tue, squelette, tirs ignorés,
 --      désintégration, multijoueur (côté joueur, côté serveur), multiplicateur de dégâts, précision ;
---   E. l'éclair vert du tir (RRG_ClientFX.lua) pour les deux armes, et rien sur un serveur ;
+--   E. l'éclair vert du tir (RRG_ClientFX.lua) pour les deux armes, et rien sur un serveur ; le crépitement de la
+--      mort joué chez chaque joueur pour lui seul, rien d'envoyé aux autres (0.5.1) ;
 --   F. le butin (RRG_Loot.lua) chargé sur les vraies listes du jeu (ProceduralDistributions.lua) : bonnes listes,
 --      bons poids, listes tirées par des pièces (Distributions.lua), multiplicateur, serveur / joueur ;
 --   G. les limites du Lua du jeu (Kahlua) sur tous les fichiers Lua du mod : luac -p, pas de goto, de
@@ -17,7 +18,7 @@
 -- Usage (Lua 5.3 ou plus récent), depuis la racine du dépôt :
 --   lua dev/test_1954.lua [<dossier media du mod>] [<dossier media du jeu>]
 -- Par défaut : mod/Contents/mods/RetroRayGun/42/media et le jeu de Steam (variable PZ_MEDIA sinon).
--- dev/mutations_1954.py casse le mod de 43 façons et vérifie que ce banc échoue à chaque fois.
+-- dev/mutations_1954.py casse le mod de 46 façons et vérifie que ce banc échoue à chaque fois.
 
 next = nil -- absent du Lua du jeu
 
@@ -504,13 +505,51 @@ assert(lights == 1, "pas d'éclair pour une autre arme")
 getTimestampMs = function() return 5000 end
 tick()
 assert(lights == 0, "éclair éteint")
+-- Crépitement de la mort (0.5.1) : émetteur libre du monde à la place du zombie (IsoWorld.getFreeEmitter(x, y, z),
+-- qui pose setPlayRemoteEvents(false)) et playSoundImpl(nom, false, nil), qui reste chez ce joueur
+-- (FMODSoundEmitter.playSoundImpl -> playClip, aucun paquet). zombie:getEmitter():playSound (z.sound ci-dessous)
+-- envoie un paquet PlaySound que le serveur relaie aux joueurs proches (PlaySoundPacket.processServer) : chacun
+-- joue déjà le sien en recevant la mort du zombie, on l'entendait donc deux fois à deux.
+local played = {}
+getWorld = function()
+    return { getFreeEmitter = function(_, x, y, z)
+        if SERVER then error("getFreeEmitter sur un serveur", 2) end
+        if type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" then
+            error("getFreeEmitter(x, y, z) attendu : sans place, le son part de l'ancienne place de l'émetteur", 2)
+        end
+        return { playSoundImpl = function(_, name, doWorld, parent)
+            if doWorld ~= false or parent ~= nil then error("playSoundImpl(nom, false, nil) attendu (son local)", 2) end
+            played[#played + 1] = { name = name, x = x, y = y, z = z }
+            return 1
+        end }
+    end }
+end
 local zs = Zombie(1); RRG.onSkeletonized(zs, true)
-assert(zs.sound == "RRG_Disintegrate", "son de la mort chez un joueur")
+assert(#played == 1 and played[1].name == "RRG_Disintegrate", "son de la mort chez un joueur")
 SERVER = true
 local zs2 = Zombie(1); RRG.onSkeletonized(zs2, true)
-assert(zs2.sound == nil, "rien sur un serveur")
+assert(zs2.sound == nil and #played == 1, "rien sur un serveur")
 SERVER = false
 ok("éclair vert au tir du pistolet de 1954 (pas pour une autre arme), éteint ensuite ; son de la mort chez un joueur, rien sur un serveur")
+
+-- À deux joueurs proches, chez l'un d'eux (même chose chez l'autre) : le zombie tué au rayon par l'une ou l'autre
+-- arme meurt chez lui par la mort envoyée par le serveur (DeadCharacterPacket -> Kill -> OnZombieDead), il joue son
+-- crépitement une fois, à la place du zombie, et n'envoie rien aux autres.
+assert(sound_exists("RRG_Disintegrate"), "le son RRG_Disintegrate existe (RRG_Sounds.txt)")
+CLIENT = true
+for _, w in ipairs({ W1954, WRAY }) do
+    played = {}
+    local z = Zombie(3.0); z.remote = true
+    hit(z, 1.0, true, "limb", w); tick()
+    assert(#played == 0, "rien avant la mort envoyée par le serveur")
+    z:Kill()
+    assert(z.dead and z.skel, "squelette à la mort réseau")
+    assert(z.sound == nil, "crépitement relayé aux autres joueurs (zombie:getEmitter():playSound) : entendu deux fois à deux")
+    assert(#played == 1 and played[1].name == "RRG_Disintegrate", "un seul crépitement, joué chez ce joueur")
+    assert(played[1].x == z:getX() and played[1].y == z:getY() and played[1].z == z:getZ(), "crépitement à la place du zombie")
+end
+CLIENT = false
+ok("multijoueur : crépitement de la mort joué chez chaque joueur pour lui seul (émetteur libre, playSoundImpl), rien d'envoyé, pour les deux armes")
 
 print("== F. Le butin")
 -- le fichier du jeu cite des tables d'autres fichiers (ClutterTables.DeskJunk, BagsAndContainers…) : pendant sa

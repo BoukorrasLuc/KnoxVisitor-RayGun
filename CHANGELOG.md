@@ -4,6 +4,48 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.5.1 — 04/12/2026
+
+**Multijoueur : le crépitement de la mort n'est plus joué deux fois.** Trouvé par l'audit multijoueur des mods
+« Knox » du 04/12/2026 (point M-1), sans essai en jeu. Rien ne change en solo.
+
+Ce qui change :
+- **Crépitement d'un zombie tué par le rayon** (`RRG_ClientFX.lua`, `RRG.onSkeletonized`) : il est joué sur un
+  émetteur libre du monde, posé sur le zombie, avec `getWorld():getFreeEmitter(x, y, z)` puis
+  `playSoundImpl("RRG_Disintegrate", false, nil)`, qui ne part pas sur le réseau. Avant, `zombie:getEmitter():playSound`
+  l'envoyait aussi aux joueurs proches, qui jouaient déjà le leur : chaque joueur reçoit la mort du zombie et passe
+  par là. À deux joueurs proches, on l'entendait donc deux fois. C'est la méthode de Knox Visitor (Rayon du Visiteur,
+  bip de la balise).
+- **Pistolet de 1954** : même chemin de code (`OnZombieDead` → `RRG.onSkeletonized`, pour toute arme de
+  `RRG.isRayWeapon`) : corrigé lui aussi, sans code à part.
+- Code du jeu vérifié (42.22.2, `dev/jdis.py`) : `FMODSoundEmitter.playSound` envoie un paquet `PlaySound` depuis un
+  joueur, que `PlaySoundPacket.processServer` relaie à chaque joueur à portée du son ;
+  `FMODSoundEmitter.playSoundImpl(nom, booléen, objet)` → `playSoundImpl(nom, objet)` → `playClip`, sans paquet ;
+  `IsoWorld.getFreeEmitter(x, y, z)` donne un émetteur posé à cette place, avec `setPlayRemoteEvents(false)` ;
+  `IsoZombie.onKilled` lance `OnZombieDead` chez chaque processus qui reçoit la mort. API dans Umbrella :
+  `IsoWorld:getFreeEmitter(x, y, z)`, `BaseSoundEmitter:playSoundImpl(file, doWorldSound, parent)`.
+- README : section Multijoueur (tableau, « Tester à plusieurs »), « Limites connues » (le risque est corrigé), « Pour
+  développer », sources (code du jeu de la 0.5.1).
+
+**Bancs** :
+- ✅ `lua dev/test_1954.lua` : **21 cas OK** (20 avant). Nouveau cas : à deux joueurs, chez l'un d'eux, un zombie tué
+  par le pistolet de 1954 puis par le pistolet à rayons meurt par la mort envoyée par le serveur ; un seul
+  crépitement, joué chez ce joueur, à la place du zombie, et rien d'envoyé aux autres. Le cas d'avant (son chez un
+  joueur, rien sur un serveur) passe aussi par l'émetteur libre. Avec le `RRG_ClientFX.lua` de la 0.5.0, le banc
+  échoue (« son de la mort chez un joueur ») ;
+- ✅ `python3 -I -B dev/mutations_1954.py` : **46 mutations sur 46 tuées** (43 avant), dont 3 nouvelles : le son
+  relayé comme en 0.5.0, l'émetteur libre sans place, un nom de son qui n'existe pas ;
+- ✅ `lua dev/test_effect.lua` : 16 cas OK (rien ne change dans l'effet) ;
+- ✅ `luac -p` sur les 4 fichiers Lua ; chaînes Lua en ASCII ; `check_readme.py` : 0 erreur.
+
+**À tester en jeu** (⏳ tout) :
+1. **Solo** : tuer un zombie au rayon, avec chaque arme : le crépitement s'entend toujours, à la place du zombie (pas
+   au joueur ni au milieu de la carte), un peu plus long quand il se désintègre.
+2. **À deux** (« Héberger » + un deuxième ordinateur, mêmes fichiers du mod) : les deux joueurs côte à côte, l'un tue
+   un zombie au rayon : chacun entend le crépitement **une seule fois**. Recommencer avec le pistolet de 1954, puis en
+   inversant les joueurs.
+3. **À deux, un peu plus loin** : le joueur 2 à 20 ou 30 cases : il entend le crépitement une seule fois au plus.
+
 ## 0.5.0 — 04/12/2026
 
 **Essai du joueur du 04/12/2026** : « je testé et c'est ok » ✅ (solo). ⏳ Pas encore vu : en multijoueur.
