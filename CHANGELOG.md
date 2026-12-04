@@ -4,7 +4,9 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
-## 0.5.0 — en préparation
+## 0.5.0 — 04/12/2026
+
+**Essai du joueur du 04/12/2026** : « je testé et c'est ok » ✅ (solo). ⏳ Pas encore vu : en multijoueur.
 
 **Le pistolet de 1954.** Étape 6 de la feuille de route de l'histoire de la série : le pistolet à rayons d'un enfant,
 monté en 1954 sur un jouet en tôle d'après l'émission de télé, jamais fini. C'est l'écho de la note du programme télé

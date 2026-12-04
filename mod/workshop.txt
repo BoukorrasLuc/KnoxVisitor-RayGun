@@ -8,6 +8,7 @@ description=[list]
 description=[*]A custom 3D ray gun with its own retro sounds (power-up, aim, empty fizzle, cell reload, zap) and a green flash at every shot, with no muzzle flame.
 description=[*]One shot, one dead zombie (sandbox option, on by default). Zombies killed by the ray leave skeleton corpses.
 description=[*]Energy cells, boxes of 16, and a pulp magazine that teaches the build.
+description=[*][b]The 1954 ray pistol[/b] (0.5.0): a child's unfinished tin ray pistol from 1954, found as a rare keepsake (pawn shop display cases, comic store counters, toy boxes, attics). A note on the tape says "2 amps": fit two of the game's Amplifiers, an electric wire and a screwdriver (Electricity 2) and it fires the same ray, as a little brother: 4 shots per charge, range 12, wears out twice as fast, repaired with an Amplifier.
 description=[*]Sandbox options: one shot kills, disintegration chance, damage multiplier, loot multiplier.
 description=[*]English and French.
 description=[/list]
