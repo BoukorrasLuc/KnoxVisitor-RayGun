@@ -12,7 +12,7 @@ une jambe, et le laisse en squelette ; certains se désintègrent dans un éclai
 d'énergie, faites avec la charge d'une pile ou d'une batterie de voiture. Et, dans la vitrine d'un prêteur sur gages,
 le pistolet à rayons inachevé d'un enfant de 1954 attend encore ses deux amplis.
 
-Version **0.5.1** · Build 42.22+ · solo et multijoueur · 6 langues · Mod ID `RetroRayGun` · Workshop : bientôt
+Version **0.5.2** · Build 42.22+ · solo et multijoueur · 6 langues · Mod ID `RetroRayGun` · Workshop : bientôt
 
 <!-- in-game animation: coming -->
 
@@ -52,8 +52,8 @@ Version **0.5.1** · Build 42.22+ · solo et multijoueur · 6 langues · Mod ID 
 
 Pour essayer une version précise (un tag) sans le Workshop :
 
-1. Sur GitHub, ouvrez **Tags**, choisissez la version (par exemple `v0.5.1`) et téléchargez **Source code (zip)**.
-2. Dézippez-le : vous obtenez un dossier `KnoxVisitor-RayGun-0.5.1/`. Le jeu n'a besoin que de son dossier `mod/` (`Contents/`,
+1. Sur GitHub, ouvrez **Tags**, choisissez la version (par exemple `v0.5.2`) et téléchargez **Source code (zip)**.
+2. Dézippez-le : vous obtenez un dossier `KnoxVisitor-RayGun-0.5.2/`. Le jeu n'a besoin que de son dossier `mod/` (`Contents/`,
    `preview.png`, `workshop.txt`) ; le reste est la documentation.
 3. Copiez `mod/` dans votre dossier `Zomboid/Workshop/` et renommez-le `KnoxVisitor-RayGun` :
    - Windows : `C:\Users\<nom>\Zomboid\Workshop\KnoxVisitor-RayGun`
@@ -235,18 +235,23 @@ une partie hébergée :
 
 | Quoi | Qui s'en charge |
 |---|---|
-| Un tir tue, squelette | le serveur tue le zombie par le chemin normal du jeu et envoie sa mort et son état squelette à tous |
-| Tirage de la désintégration | chaque machine, avec le même résultat |
-| Éclairs verts, crépitement | chaque joueur, pour lui seul : chacun entend le crépitement une fois |
+| Un tir tue, squelette | le serveur tue le zombie par le chemin normal du jeu et envoie sa mort à tous ; chaque joueur en fait un squelette, les autres joueurs d'après l'arme que le tueur a en main |
+| Tirage de la désintégration | chaque machine, avec le même résultat (il ne dépend que du zombie) |
+| Éclairs verts, crépitement | chaque joueur, pour lui seul : chacun voit l'éclair du tir d'un autre joueur et entend le crépitement une fois |
 | Butin | le serveur |
 
 **Pour l'administrateur** : `Mods=RetroRayGun` (et `WorkshopItems=` une fois publié) dans
 `Zomboid/Server/<serveur>.ini` ; options dans `<serveur>_SandboxVars.lua`, table `RetroRayGun`. Anti-triche : rien à
 régler.
 
-**État** : jamais essayé à plusieurs. Des bancs d'essai hors jeu simulent les deux côtés d'un tir. Risques connus :
-les principaux dans « Limites connues », la liste complète dans [docs/multijoueur.md](docs/multijoueur.md), avec qui
-exécute quoi, les preuves et un essai à deux.
+**État** : un essai multijoueur local réel a eu lieu le 05/12/2026 (un serveur dédié et deux jeux sur le même
+ordinateur). Ses bugs sont corrigés en 0.5.2 : un cadavre normal au lieu du squelette chez les autres joueurs, l'éclair
+du tir vu du seul tireur, un tirage de la désintégration différent entre le tireur et le serveur. Les mêmes
+corrections ont été vérifiées en jeu le même jour sur le Rayon du Visiteur de Knox Visitor 0.5.2, qui a le même code ;
+le pistolet lui-même n'a pas encore été essayé à plusieurs. Des bancs d'essai hors jeu simulent le tireur, le serveur
+et les autres joueurs.
+Risques connus : les principaux dans « Limites connues », la liste complète dans
+[docs/multijoueur.md](docs/multijoueur.md), avec qui exécute quoi, les preuves et un essai à deux.
 
 ## Compatibilité
 
@@ -287,10 +292,12 @@ Le détail, avec le code du jeu qui prouve chaque point : [docs/technique.md](do
 - Un zombie touché par le rayon qui meurt ensuite sans nouveau coup d'arme (feu, chute…) devient quand même un
   squelette.
 - Le Pistolet à rayons de 1954 (inachevé) ne se voit pas dans la main, comme beaucoup d'objets du jeu.
+- Multijoueur : un zombie achevé d'un coup de pied par un joueur qui tient l'un des deux pistolets à rayons devient un
+  squelette chez les autres joueurs, mais pas chez lui.
 - Multijoueur, risques lus dans le code du jeu, pas encore vérifiés : avec « Un tir tue un zombie » désactivée, un
-  zombie désintégré pourrait compter deux fois, ou ne mourir que pour un seul joueur ; les autres joueurs ne voient sans
-  doute pas l'éclair vert du tir ; un pistolet sauvegardé avant la 0.2.8, ou après un changement du multiplicateur de
-  dégâts, pourrait garder son ancienne précision ou ses anciens dégâts sur le serveur.
+  zombie désintégré pourrait compter deux fois, ou ne mourir que pour un seul joueur ; un pistolet sauvegardé avant la
+  0.2.8, ou après un changement du multiplicateur de dégâts, pourrait garder son ancienne précision ou ses anciens
+  dégâts sur le serveur.
 - Pas encore essayés en jeu : les recettes d'assemblage et de cellules, la réparation, le multiplicateur de butin, les
   quatre dernières langues ([docs/essais.md](docs/essais.md)).
 

@@ -38,6 +38,19 @@ et change le zombie en squelette au moment de sa mort.
   modèle squelette en a 45, et viser un squelette vivant faisait planter le jeu (❌ en 0.1.0, corrigé en 0.2.0 ;
   vérifié : `libPZBullet`, `MaleBody.x`, `Male_Skeleton.x`). Un zombie touché ensuite par une autre arme perd la
   marque : il laisse un cadavre normal.
+- **Squelette chez les autres joueurs** (0.5.2). En multijoueur, chez un joueur qui n'a pas tiré, la mort envoyée
+  par le serveur (`DeadZombiePacket`, priorité « immédiate ») arrive avant le coup relayé, qui sort sur `isDead()` :
+  pas de marque, donc un cadavre normal (❌ essai multijoueur local du 05/12/2026, sur la 0.5.1). Depuis la 0.5.2, à
+  `OnZombieDead`, un zombie sans marque tué par un **autre** joueur qui tient une arme à rayon devient squelette chez
+  ce joueur aussi (`killedByRemoteRay`, seulement si `isClient()`). Le tueur vient du paquet de mort :
+  `IsoGameCharacter.Kill` pose `setAttackedBy` puis appelle `onKilled`, et `IsoZombie.onKilled` déclenche
+  `OnZombieDead` (vérifié, 42.22.2) ; le mod le lit avec `getAttackedBy()` et regarde son arme en main
+  (`getPrimaryHandItem`), connue de tous. Le cadavre ne peut pas être changé après coup : `IsoDeadBody` n'a pas de
+  `setSkeleton`, et son changement `BECOME_SKELETON` viderait ses vêtements, ses objets attachés et son conteneur,
+  chez les joueurs seulement (vérifié : `IsoDeadBody.loadChange`). Cas rare laissé : un zombie achevé d'un coup de
+  pied par un joueur qui tient une arme à rayon sera squelette chez les autres, normal chez lui et au serveur. Même
+  correction, vérifiée en jeu sur le Rayon du Visiteur (Knox Visitor 0.5.2) : ✅ 3 sur 3 ; le pistolet lui-même reste ⏳
+  en jeu.
 - **Un tir tue un zombie** (option, depuis la 0.2.8 ; ✅ vu en jeu le 2026-12-04 en 0.5.1, solo : 15 tirs, 9 zombies
   tués, tous en squelette, 6 tirs ignorés par le jeu et santé rendue).
   1. Monter les dégâts ne suffirait pas. Un zombie a jusqu'à 3,8 de santé (vérifié : `IsoZombie.resetForReuse`,
@@ -57,12 +70,25 @@ et change le zombie en squelette au moment de sa mort.
      `CombatManager.applyDamage`). Le mod lui rend la santé notée. La santé est un nombre à virgule du jeu (float) :
      0,0001 revient en Lua comme 0,0000999…, d'où une petite marge dans la comparaison.
   4. Deux tirs avant l'image suivante : la santé notée reste celle d'avant le premier.
-  5. Désintégration : le même tirage qu'avant, mais il ne fait plus que choisir l'effet visuel de la mort (éclair et
-     crépitement plus longs). Il est refait à chaque tir. Un tir ignoré efface son résultat, là où le jeu décide de
-     la mort (solo, serveur).
+  5. Désintégration : un tirage qui ne fait plus que choisir l'effet visuel de la mort (éclair plus long). Il est
+     refait à chaque tir ; en multijoueur, il ne dépend que du zombie et donne donc le même résultat à chaque tir
+     (voir « Tirage de la désintégration »). Un tir ignoré efface son résultat, là où le jeu décide de la mort (solo,
+     serveur).
   6. Banc d'essai : `dev/test_effect.lua` (santé 0,5 à 3,8, bras ou jambe, corps, tête, dégâts minuscules, tirs
-     ignorés, deux tirs, autre arme, côté joueur et côté serveur du multijoueur, option désactivée). Voir
+     ignorés, deux tirs, autre arme, côté joueur et côté serveur du multijoueur, option désactivée ; depuis la
+     0.5.2, un autre joueur, le même tirage chez le tireur et au serveur, le coup de crosse). Voir
      [essais.md](essais.md).
+- **Seulement un tir** (0.5.2). Un coup donné une arme à rayon en main sans tirer (coup de crosse, coup de pistolet,
+  coup de pied) arrive aussi dans `OnWeaponHitCharacter` avec cette arme. Le mod le reconnaît comme le jeu, à
+  `attacker:isDoShove()` (`isShove`), et le traite comme une autre arme : santé jamais touchée, pas de squelette, pas
+  de tirage de désintégration, marque d'un tir d'avant effacée. Le jeu ne fait déjà pas de dégâts sur une poussée
+  (`IsoGameCharacter.Hit` : `ignoreDamage` quand l'attaquant `isDoShove()` et ne vise pas le sol) : avec « Un tir tue
+  un zombie », un coup de crosse ne tuait pas. Le cas réel fermé : option désactivée, un coup de pied qui faisait des
+  dégâts pouvait lancer le tirage de désintégration (le `Kill` du mod). Chez le tireur, `CombatManager` pose
+  `setDoShove(true)` dès que l'animation de poussée joue ; sur le serveur, l'état vient du paquet de coup
+  (`fields.hit.Player`, bit 2 de `playerFlags`). `isAiming()` ne convient pas : on pousse aussi en visant. Banc :
+  `dev/test_effect.lua` (cas 19). En jeu : vérifié seulement sans régression sur le Rayon du Visiteur (les tirs tuent
+  toujours) ; le pistolet lui-même reste ⏳.
 - **« Chances d'infliger des dégâts ».** Avec cette option du jeu (réglée sur « Zombies uniquement » dans les
   préréglages du jeu), un tir qui rate son jet de précision touche quand même à l'écran mais ne fait aucun dégât. Ce
   tir-là ne tue pas et ne désintègre jamais : le zombie garde toute sa santé. C'est la règle de toutes les armes à
@@ -84,13 +110,24 @@ et change le zombie en squelette au moment de sa mort.
      `NetworkZombieComponent.isRemote`, `NetworkComponent.isLocal`).
   4. Le Lua du jeu (Kahlua) n'a pas `next()` : le mod compte lui-même les zombies en attente (❌ en 0.2.2, corrigé
      en 0.2.3).
-- **Tirage de la désintégration.** En solo, `ZombRand(100)`. En multijoueur, chaque côté doit tomber sur le même
-  résultat : il est calculé à partir du numéro réseau du zombie (`getOnlineID`) et des dégâts du coup.
+- **Tirage de la désintégration.** En solo, `ZombRand(100)`. En multijoueur, avec « Un tir tue un zombie », chaque
+  côté (tireur, serveur, autres joueurs) doit tomber sur le même résultat : il est calculé à partir du seul numéro
+  réseau du zombie (`getOnlineID`, `rollPercent`, 0.5.2). Jusqu'à la 0.5.1, les dégâts du coup entraient aussi dans
+  le calcul ; ils ne sont pas les mêmes chez le tireur et au serveur (1,29 contre 3,47 pour un même tir, ❌ essai
+  multijoueur local du 05/12/2026 avec le Rayon du Visiteur de Knox Visitor, même calcul). Option désactivée : la
+  désintégration tue vraiment, et seul le côté qui contrôle le zombie la décide : un vrai `ZombRand(100)` à chaque
+  tir. Même correction, vérifiée en jeu sur le Rayon du Visiteur (Knox Visitor 0.5.2) : ✅ même tirage chez le tireur
+  et au serveur (53, 2, 4) ; le pistolet lui-même reste ⏳ en jeu.
 - **Éclairs verts.** Une lumière `IsoLightSource` ajoutée avec `getCell():addLamppost()` puis retirée après 140 ms
   (tir), 220 ms (mort) ou 380 ms (désintégration) ; six éclairs au plus en même temps, et un éclair à moins de 3 cases
   d'un éclair allumé le prolonge au lieu d'en ajouter un. Les armes n'ont pas de flamme de tir (pas de
   `MuzzleFlashModelKey`), mais le jeu ajoute toujours sa propre lumière de tir : l'éclair vert s'y ajoute (vérifié :
-  `EffectsManager.startMuzzleFlash`).
+  `EffectsManager.startMuzzleFlash`). L'éclair du tir part d'`OnWeaponSwingHitPoint` chez le tireur ; chez les autres
+  joueurs, le jeu ne déclenche que `OnWeaponSwing` (❌ essai multijoueur local du 05/12/2026 : jusqu'à la 0.5.1, seul
+  le tireur voyait l'éclair). Depuis la 0.5.2, `OnWeaponSwing` d'un autre joueur qui vise avec une arme à rayon
+  allume le même éclair chez l'observateur ; un joueur qui ne vise pas pousse au lieu de tirer : pas d'éclair. Même
+  correction, vérifiée en jeu sur le Rayon du Visiteur (Knox Visitor 0.5.2) : ✅ à chaque tir (9 sur 9) ; le pistolet
+  lui-même reste ⏳ en jeu.
 - **Crépitement de la mort** (0.5.1). Joué par chaque joueur qui reçoit la mort du zombie, pour lui seul : un
   émetteur libre du monde posé sur le zombie (`getWorld():getFreeEmitter(x, y, z)`) et
   `playSoundImpl("RRG_Disintegrate", false, nil)`, qui n'envoie rien sur le réseau. Détail et preuves dans

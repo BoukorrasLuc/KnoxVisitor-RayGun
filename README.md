@@ -12,7 +12,7 @@ as a skeleton; some disintegrate in a green flash. It runs on energy cells, made
 battery. And somewhere in a pawn shop display case, a child's unfinished ray pistol from 1954 is still waiting for its
 two amps.
 
-Version **0.5.1** · Build 42.22+ · single player and multiplayer · 6 languages · Mod ID `RetroRayGun` · Workshop: coming
+Version **0.5.2** · Build 42.22+ · single player and multiplayer · 6 languages · Mod ID `RetroRayGun` · Workshop: coming
 soon
 
 <!-- in-game animation: coming -->
@@ -50,8 +50,8 @@ soon
 
 To try a given version (a tag) without the Workshop:
 
-1. On GitHub, open **Tags**, pick the version (for example `v0.5.1`) and download **Source code (zip)**.
-2. Unzip it: you get a folder `KnoxVisitor-RayGun-0.5.1/`. The game only needs its `mod/` folder (`Contents/`, `preview.png`,
+1. On GitHub, open **Tags**, pick the version (for example `v0.5.2`) and download **Source code (zip)**.
+2. Unzip it: you get a folder `KnoxVisitor-RayGun-0.5.2/`. The game only needs its `mod/` folder (`Contents/`, `preview.png`,
    `workshop.txt`); the rest is documentation.
 3. Copy `mod/` into your `Zomboid/Workshop/` folder and rename it `KnoxVisitor-RayGun`:
    - Windows: `C:\Users\<name>\Zomboid\Workshop\KnoxVisitor-RayGun`
@@ -228,17 +228,21 @@ hosted games alike:
 
 | What | Who handles it |
 |---|---|
-| One-shot kill, skeleton | the server kills the zombie through the game's normal path and sends its death and skeleton state to everyone |
-| Disintegration roll | every machine, with the same result |
-| Green flashes, crackle | each player, for themselves: everyone hears the crackle once |
+| One-shot kill, skeleton | the server kills the zombie through the game's normal path and sends its death to everyone; each player turns it into a skeleton, other players based on the weapon the killer holds |
+| Disintegration roll | every machine, with the same result (it only depends on the zombie) |
+| Green flashes, crackle | each player, for themselves: everyone sees another player's shot flash and hears the crackle once |
 | Loot | the server |
 
 **For the server admin**: `Mods=RetroRayGun` (and `WorkshopItems=` once published) in `Zomboid/Server/<server>.ini`;
 options in `<server>_SandboxVars.lua`, table `RetroRayGun`. Anti-cheat: nothing to set.
 
-**Status**: never tested with several players. Off-game test benches simulate both sides of a shot. Known risks: the
-main ones in "Known issues", the full list in [docs/multijoueur.md](docs/multijoueur.md) (in French), with who runs
-what, the proofs and a two-player test plan.
+**Status**: a real local multiplayer test took place on 2026-12-05 (a dedicated server and two game clients on the
+same computer). Its bugs are fixed in 0.5.2: other players saw a normal corpse instead of a skeleton, only the shooter
+saw the shot flash, and the disintegration roll could differ between the shooter and the server. The same fixes were
+checked in game that day on Knox Visitor 0.5.2's Visitor's Ray, which has the same code; the ray gun itself has not
+been tried with several players yet. Off-game test benches simulate the shooter, the server and the other players.
+Known risks: the main ones in "Known issues", the full list in [docs/multijoueur.md](docs/multijoueur.md) (in French),
+with who runs what, the proofs and a two-player test plan.
 
 ## Compatibility
 
@@ -275,9 +279,11 @@ Full details, with the game code each point was checked against (in French): [do
 
 - A zombie hit by the ray that later dies without another weapon hit (fire, a fall…) still turns into a skeleton.
 - The 1954 Ray Pistol (unfinished) does not show in your hand, like many game items.
+- Multiplayer: a zombie finished off with a kick by a player holding either ray gun turns into a skeleton for the other
+  players, but not for that player.
 - Multiplayer risks, read in the game code, not yet checked: with "One shot kills a zombie" off, a disintegrated zombie
-  might count twice, or die for one player only; other players probably do not see the green shot flash; a gun saved
-  before 0.2.8, or after a change of the damage multiplier, might keep its old hit chance or damage on the server.
+  might count twice, or die for one player only; a gun saved before 0.2.8, or after a change of the damage multiplier,
+  might keep its old hit chance or damage on the server.
 - Not yet tested in game: the assembly and cell recipes, repair, the loot multiplier, the four newest languages
   ([docs/essais.md](docs/essais.md), in French).
 

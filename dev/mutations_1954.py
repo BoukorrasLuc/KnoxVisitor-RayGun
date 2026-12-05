@@ -37,6 +37,29 @@ MUTATIONS = [
     ("multijoueur : un joueur efface l'effet que la mort du serveur doit garder", EFFECT,
      "            if isClient() then\n", "            if false then\n", 0),
     ("Kahlua : math.random au lieu de ZombRand", EFFECT, "return ZombRand(100)", "return math.random(100) - 1", 0),
+    # 0.5.2 : les autres joueurs (essai local du 05/12/2026)
+    ("multijoueur : chez les autres joueurs, plus de squelette", EFFECT,
+     "    elseif killedByRemoteRay(zombie) then", "    elseif false then", 0),
+    ("multijoueur : chez les autres, squelette quelle que soit l'arme du tueur", EFFECT,
+     "    return RRG.isRayWeapon(killer:getPrimaryHandItem())", "    return true", 0),
+    ("multijoueur : le joueur local compté comme un autre", EFFECT,
+     "killer:isLocalPlayer() then return false end", "false then return false end", 0),
+    ("multijoueur : squelette déduit de l'arme aussi sur le serveur", EFFECT,
+     "    if not isClient() then return false end\n    local killer", "    local killer", 0),
+    ("multijoueur : le tirage dépend encore des dégâts", EFFECT,
+     "local roll = RRG.oneHitKill() and rollPercent(target) or ZombRand(100)",
+     "local roll = RRG.oneHitKill() and (rollPercent(target) + math.floor((damage or 0) * 1000)) % 100 or ZombRand(100)", 0),
+    ("modData créée à chaque mort de zombie", EFFECT,
+     "local md = zombie:hasModData() and zombie:getModData() or nil", "local md = zombie:getModData()", 0),
+    # 0.5.2 : le coup de crosse, l'arme à rayon en main (essai local du 05/12/2026, Rayon de Knox Visitor)
+    ("coup de crosse compté comme un tir (tue, squelette)", EFFECT,
+     "    local shove = isRay and isShove(attacker)\n", "    local shove = false\n", 0),
+    ("coup de crosse : la marque d'un tir d'avant reste", EFFECT,
+     "    if not isRay or shove then\n", "    if shove then return end\n    if not isRay then\n", 0),
+    ("coup de crosse reconnu à isAiming() (on pousse aussi en visant)", EFFECT,
+     "attacker:isDoShove() == true", "not attacker:isAiming()", 0),
+    ("chaque coup du rayon pris pour un coup de crosse", EFFECT,
+     "local shove = isRay and isShove(attacker)", "local shove = isRay", 0),
     ("Kahlua : accent dans une chaîne Lua", EFFECT,
      'debugLog("old ray gun: hit chance set to " .. RRG.HIT_CHANCE)',
      'debugLog("vieux pistolet : précision " .. RRG.HIT_CHANCE)', 0),
@@ -128,10 +151,15 @@ def replace_nth(s, old, new, nth):
 
 
 def run_bench(media):
-    p = subprocess.run(["lua", "dev/test_1954.lua", media], cwd=ROOT, capture_output=True, text=True, timeout=300)
-    last = (p.stdout + p.stderr).strip().splitlines()
-    err = [l for l in last if l.startswith("lua:")]
-    return p.returncode, (err[0] if err else (last[-1] if last else ""))
+    # 0.5.2 : aussi dev/test_effect.lua sur l'effet de la copie (les mutations du multijoueur, autres joueurs)
+    for cmd in (["lua", "dev/test_1954.lua", media], ["lua", "dev/test_effect.lua", os.path.join(media, EFFECT)]):
+        p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=300)
+        last = (p.stdout + p.stderr).strip().splitlines()
+        err = [l for l in last if l.startswith("lua:")]
+        msg = err[0] if err else (last[-1] if last else "")
+        if p.returncode != 0:
+            return p.returncode, msg
+    return 0, msg
 
 
 def main():

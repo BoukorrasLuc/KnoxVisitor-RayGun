@@ -7,7 +7,7 @@ L'historique des versions et des essais en jeu est au [CHANGELOG](../CHANGELOG.m
 |---|---|
 | [technique.md](technique.md) | Comment ça marche, avec la preuve de chaque mécanisme dans le code du jeu 42.22.2 : le rayon, les chiffres des armes, le pistolet de 1954, le butin, les recettes, les modèles et les sons, les traductions, la compatibilité avec les anciennes versions |
 | [ou-trouver.md](ou-trouver.md) | Où trouver chaque objet : chance par meuble, villes et rues, plans de quartier, coordonnées, le pistolet de 1954, les ingrédients des recettes |
-| [multijoueur.md](multijoueur.md) | Qui exécute quoi en multijoueur, réglages de l'administrateur, risques connus, comment tester à plusieurs |
+| [multijoueur.md](multijoueur.md) | L'essai multijoueur local du 2026-12-05 et ses corrections (0.5.2), qui exécute quoi en multijoueur, réglages de l'administrateur, risques connus, comment tester à plusieurs |
 | [essais.md](essais.md) | Bancs d'essai hors jeu, contrôles avant une version, état de chaque fonction en jeu, fichiers à lire après un essai, mode debug |
 | [sources.md](sources.md) | Sources et outils : ressources de tiers (aucune), éléments du jeu réutilisés, code du jeu vérifié, documentation de la communauté, mods étudiés, outils, recherches |
 | [developper.md](developper.md) | Organisation du dépôt, installation pour le développement, commandes qui régénèrent modèles, images et sons |

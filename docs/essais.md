@@ -7,30 +7,34 @@ bancs, les contrôles avant une version, l'état de chaque fonction en jeu et le
 
 | Banc | Ce qu'il vérifie |
 |---|---|
-| `dev/test_effect.lua` (16 cas) | Simule l'effet du rayon hors jeu, avec le comportement vérifié du jeu : un tir tue (santé 0,5 à 3,8, bras ou jambe, corps, tête, dégâts minuscules), tir ignoré, deux tirs, désintégration visuelle, autre arme, côtés joueur et serveur du multijoueur ; option désactivée (tir qui porte, tir ignoré, mort du tir, zombie contrôlé ailleurs) ; précision du script = celle du mod. La santé y est un float, comme dans le jeu (`string.pack`). Les bugs des 0.2.2 et 0.2.4 y échouent. Sans argument, il lit `mod/.../RRG_Effect.lua`. |
+| `dev/test_effect.lua` (19 cas) | Simule l'effet du rayon hors jeu, avec le comportement vérifié du jeu : un tir tue (santé 0,5 à 3,8, bras ou jambe, corps, tête, dégâts minuscules), tir ignoré, deux tirs, désintégration visuelle, autre arme, côtés joueur et serveur du multijoueur ; option désactivée (tir qui porte, tir ignoré, mort du tir, zombie contrôlé ailleurs) ; précision du script = celle du mod ; 0.5.2 : chez un autre joueur, la mort reçue avant le coup relayé (squelette si le tueur tient le pistolet à rayons ou celui de 1954 ; pas pour une hache, le joueur de ce jeu, un tueur inconnu, ni sur le serveur) et le même tirage chez le tireur et au serveur malgré des dégâts différents (1,29 et 3,47) ; coup de crosse ou coup de pied, arme à rayon en main (solo, serveur, tireur ; en visant ou non ; pistolet de 1954 ; option désactivée) : jamais compté comme un tir. La santé y est un float, comme dans le jeu (`string.pack`). Les bugs des 0.2.2 et 0.2.4 y échouent. Sans argument, il lit `mod/.../RRG_Effect.lua`. |
 | `dev/test_1954.lua` (21 cas) | Le pistolet de 1954, avec les fichiers du mod et ceux du jeu (chemin réglable par `PZ_MEDIA`) : objets et stats (4 cellules, portée 12, usure 40, même rayon), sons, icônes, traductions des 8 dossiers de langue ; recette et réparation (objets du jeu qui existent) ; modèles (`.x` relus : sens des faces, budget, bout du canon, crosse sur le M9, pose au sol calculée comme `ItemModelRenderer.init`) ; effet du rayon avec cette arme (un tir tue, tirs ignorés, désintégration, côtés joueur et serveur, multiplicateur, précision) ; éclair vert ; crépitement de la mort joué chez chaque joueur pour lui seul, pour les deux armes (0.5.1) ; butin chargé sur `ProceduralDistributions.lua` du jeu ; limites de Kahlua sur tous les fichiers Lua (`luac -p`, `goto`, `math.random`, `os.clock`, `next()`, chaînes ASCII). |
-| `dev/mutations_1954.py` (46 mutations) | Casse le mod de 46 façons, sur une copie, et vérifie que `dev/test_1954.lua` échoue à chaque fois : arme oubliée par l'effet, mauvais chiffres, objet du jeu inexistant, mauvaise liste ou mauvais poids de butin, pose au sol fausse, main décalée, son inconnu, accent dans une chaîne Lua, `math.random`, une clé absente en russe ou en espagnol du Mexique, 3 mutations du crépitement (0.5.1)… |
+| `dev/mutations_1954.py` (58 mutations) | Casse le mod de 58 façons, sur une copie, et vérifie que `dev/test_1954.lua` ou `dev/test_effect.lua` (0.5.2) échoue à chaque fois : arme oubliée par l'effet, mauvais chiffres, objet du jeu inexistant, mauvaise liste ou mauvais poids de butin, pose au sol fausse, main décalée, son inconnu, accent dans une chaîne Lua, `math.random`, une clé absente en russe ou en espagnol du Mexique, 3 mutations du crépitement (0.5.1), 6 du multijoueur (0.5.2 : squelette chez les autres joueurs, tirage qui dépend des dégâts…), 4 du coup de crosse (0.5.2)… |
 
-Lua 5.3 ou plus récent (`brew install lua`) pour imiter la santé en nombre à virgule du jeu. L'ancien README donnait
-48 mutations : le fichier en contient 46 (vérifié le 2026-12-04), comme le dit le CHANGELOG de la 0.5.1.
+Lua 5.3 ou plus récent (`brew install lua`) pour imiter la santé en nombre à virgule du jeu. Le compte des mutations
+comprend les 2 mutations de fichiers (`FILE_OPS` : icône absente, modèle remplacé) : 56 changements de texte + 2 =
+58 (compté le 2026-12-05). En 0.5.1, il y en avait 48 (46 + 2) : le CHANGELOG de la 0.5.1 et l'ancienne version de
+cette page disaient 46, sans les 2 mutations de fichiers.
 
 ## Avant chaque version
 
 - `luac -p` sur chaque fichier Lua du mod ;
-- `lua dev/test_effect.lua` doit passer (16 cas) ;
+- `lua dev/test_effect.lua` doit passer (19 cas) ;
 - `lua dev/test_1954.lua` doit passer (21 cas) ;
-- `python3 -I -B dev/mutations_1954.py` : les 46 mutations doivent être tuées (le banc échoue sur chacune) ;
+- `python3 -I -B dev/mutations_1954.py` : les 58 mutations doivent être tuées (un des deux bancs échoue sur chacune) ;
 - `python3 -I -B <skill pz-mod-docs>/scripts/kahlua_limits.py mod` : aucune fonction au-dessus de 200 locales ;
 - `python3 -I -B <skill pz-mod-docs>/scripts/check_translations.py . --game "<dossier Java du jeu>"` ;
 - les appels Lua sont vérifiés contre Umbrella et contre les fonctions de base du jeu (Kahlua et `stdlib.lua`) ;
 - les scripts sont vérifiés contre pz-scripts-data ;
 - `python3 -I -B <skill pz-mod-docs>/scripts/check_readme.py .` sans erreur.
 
-Le 2026-12-04, sur la 0.5.1 : `test_effect.lua` 16 cas OK, `test_1954.lua` 21 cas OK.
+Le 2026-12-05, sur la 0.5.2 : `test_effect.lua` 19 cas OK, `test_1954.lua` 21 cas OK, `mutations_1954.py` 58 / 58
+tuées.
 
 ## État des essais en jeu
 
-Tous les essais en jeu sont en **solo** (jeu 42.22.2, souvent en `-debug`). Le détail de chacun est au CHANGELOG.
+Les essais en jeu du joueur sont en **solo** (jeu 42.22.2, souvent en `-debug`). Un essai multijoueur local réel a
+eu lieu le 2026-12-05 (serveur dédié local et deux jeux sur le même Mac). Le détail de chacun est au CHANGELOG.
 
 | Fonction | État | Version, date |
 |---|---|---|
@@ -53,7 +57,8 @@ Tous les essais en jeu sont en **solo** (jeu 42.22.2, souvent en `-debug`). Le d
 | Partie d'avant la 0.2.8 (option activée, précision 90), partie de la 0.3.0 | ⏳ | — |
 | Espagnol, portugais du Brésil, russe, chinois simplifié (0.5.1) | ⏳ | — |
 | Liens avec Knox Visitor (cellules de la caisse K-7) et Knox Ray Generator (cellules acceptées) | ⏳ | écrits dans les autres mods, pas notés au CHANGELOG de ce mod |
-| **Multijoueur** | ⏳ jamais | protocole : [multijoueur.md](multijoueur.md#tester-à-plusieurs) |
+| **Multijoueur** | ❌ puis ⏳ | essai local du 2026-12-05 sur la 0.5.1 : cadavre normal chez l'autre joueur, éclair du tir vu du seul tireur, tirage différent entre le tireur et le serveur ; corrigés en 0.5.2. Même correction, vérifiée en jeu sur le Rayon du Visiteur (Knox Visitor 0.5.2, 2026-12-05 après-midi : squelette 3 sur 3, même tirage, éclair 9 tirs sur 9) ; le pistolet lui-même reste ⏳ en jeu. Protocole : [multijoueur.md](multijoueur.md#tester-à-plusieurs) |
+| Coup de crosse, arme à rayon en main : jamais compté comme un tir (0.5.2) | ⏳ | vérifié seulement sans régression sur le Rayon du Visiteur (Knox Visitor 0.5.2, 2026-12-05 vers 17 h : les tirs tuent toujours) ; pas avec ce pistolet ([technique.md](technique.md#le-rayon)) |
 
 ## Fichiers à lire après un essai
 
@@ -71,8 +76,10 @@ Lus en lecture seule. Les résultats vont dans le [CHANGELOG](../CHANGELOG.md).
 from the save options »), une par liste de butin introuvable (« loot list not found ») ; avec le jeu lancé en `-debug`, deux par coup
 d'une arme à rayon (« hit zombie… » puis « one-hit kill: health … -> 0.0001 »), « one-hit kill cancelled » quand le
 jeu a ignoré le tir, « zombie dead -> skeleton=… » à la mort, « old ray gun: hit chance set to 90 » pour un ancien
-pistolet. Option désactivée : « disintegrate… », « disintegrate cancelled… », « disintegrate left to the side that
-controls this zombie… ».
+pistolet. En multijoueur, chez un joueur qui n'a pas tiré (0.5.2) : « zombie … killed by … holding a ray weapon
+(another player): skeleton here too ». Coup de crosse ou de pied, arme à rayon en main (0.5.2) : « shove zombie …
+with a ray weapon in hand (not a shot) ». Option désactivée : « disintegrate… », « disintegrate cancelled… »,
+« disintegrate left to the side that controls this zombie… ».
 
 **Mode debug.** Avec `-debug`, Ctrl+A et Ctrl+D sont des raccourcis cachés du jeu : apparition d'un taureau (plante
 en solo) et mort instantanée (`NetworkPlayerAI.checkDebugInput`). Si Ctrl sert à viser, visez au clic droit. Pour

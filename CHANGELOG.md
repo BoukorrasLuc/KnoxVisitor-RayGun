@@ -4,6 +4,97 @@ Chaque version correspond à une itération : modifications, puis test en jeu. L
 
 Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas encore testé
 
+## 0.5.2 — 05/12/2026
+
+**En jeu** : même correction, vérifiée en jeu sur le Rayon du Visiteur (Knox Visitor 0.5.2) ; le pistolet lui-même
+reste ⏳ en jeu. Essai du 05/12/2026 après-midi, serveur dédié local et deux jeux : le pistolet à rayons de ce mod
+n'a pas été tiré, seulement le Rayon du Visiteur, qui porte exactement les mêmes corrections (même structure de code).
+- squelette chez l'observateur : ✅ 3 sur 3 ;
+- même tirage chez le tireur et au serveur : ✅ (53, 2, 4) ;
+- éclair chez l'observateur : ✅ une lampe verte de rayon 5 à la place du tireur, à chaque tir ; `OnWeaponSwing` reçu
+  avec la visée à vrai sur 9 tirs sur 9 ;
+- aucune erreur Lua.
+
+Correction d'un premier constat : ces 3 zombies n'ont pas été tués d'un coup de crosse, comme on l'a cru d'abord, mais
+par de vrais tirs. Avec la visée tenue par le script d'essai, le jeu tire tout seul, comme un bouton maintenu ; les
+charges « restées à 6 » étaient revenues entre-temps (la partie d'essai recharge environ une charge toutes les 25 s
+réelles). Deuxième essai, vers 17 h, toujours avec le Rayon : 3 tirs tuent avec squelette et les charges baissent ;
+`isDoShove()` est faux au coup, chez le tireur comme au serveur. Pour la sécurité du coup de crosse (plus bas), cet
+essai montre seulement qu'il n'y a pas de régression : les tirs tuent toujours.
+
+**Essai multijoueur local réel du 05/12/2026**, sur la 0.5.1 : un serveur dédié local et deux jeux sur le même Mac.
+C'est le premier essai du mod à plusieurs. Il a trouvé trois bugs du rayon, vus chez le joueur qui ne tire pas ou
+entre le tireur et le serveur ; certains ont été mesurés avec le Rayon du Visiteur de Knox Visitor, qui a le même
+code. Tous sont corrigés ici. En solo, seule la sécurité du coup de crosse change quelque chose.
+
+Ce qui change :
+- **Squelette chez les autres joueurs** (`RRG_Effect.lua`, `killedByRemoteRay`). Chez un joueur qui n'a pas tiré, un
+  zombie tué au rayon laissait un cadavre normal : la mort envoyée par le serveur (`DeadZombiePacket`, priorité
+  « immédiate ») arrive avant le coup relayé, qui sort alors sur `isDead()`. Maintenant, à `OnZombieDead`, un zombie
+  tué par un **autre joueur qui tient une arme à rayon** en main devient squelette chez lui aussi. Le tueur vient du
+  paquet de mort : `IsoGameCharacter.Kill` pose le tueur (`setAttackedBy`) puis appelle `IsoZombie.onKilled`, qui
+  déclenche `OnZombieDead` ; le mod le lit avec `getAttackedBy()`. L'arme qu'un autre joueur a en main est connue de
+  tous. Seulement chez un joueur (`isClient()`) : le serveur et le tireur gardent la marque de leur propre coup. Les
+  deux armes, pistolet de 1954 compris. Le cadavre ne peut pas être changé après coup : `IsoDeadBody` n'a pas de
+  `setSkeleton`, et son changement `BECOME_SKELETON` viderait ses vêtements et son conteneur, chez les joueurs
+  seulement (`IsoDeadBody.loadChange`). Cas rare laissé : un zombie achevé d'un coup de pied par un joueur qui a une
+  arme à rayon en main sera squelette chez les autres, normal chez lui et au serveur.
+- **Même tirage de désintégration chez le tireur et au serveur** (`RRG_Effect.lua`, `rollPercent`). Avec « Un tir tue
+  un zombie », le tirage (un effet visuel) ne dépend plus que de l'identifiant réseau du zombie (`getOnlineID`), le
+  même partout. Avant, les dégâts du coup entraient dans le calcul ; ils ne sont pas les mêmes chez le tireur et au
+  serveur (1,29 contre 3,47 pour un même tir, mesurés avec le Rayon du Visiteur, même calcul) : les deux côtés
+  pouvaient tomber sur deux résultats. En multijoueur, un même zombie a donc le même tirage à chaque tir ; chez les
+  autres joueurs, un zombie tué par un autre est tiré avec le même calcul. Option désactivée : la désintégration tue
+  vraiment et seul le côté qui contrôle le zombie la décide : un vrai tirage au hasard (`ZombRand`) à chaque tir,
+  comme avant. En solo, toujours `ZombRand`.
+- **Éclair vert du tir d'un autre joueur** (`RRG_ClientFX.lua`, `OnWeaponSwing`). Chez les autres joueurs, le jeu ne
+  déclenche pas `OnWeaponSwingHitPoint`, seulement `OnWeaponSwing` : jusqu'à la 0.5.1, seul le tireur voyait
+  l'éclair. Maintenant, quand un autre joueur vise avec une arme à rayon et tire, l'observateur voit le même éclair
+  autour de lui. Un joueur qui ne vise pas pousse au lieu de tirer : pas d'éclair. Le tireur garde son éclair.
+- **Un coup sans tirer n'est jamais compté comme un tir** (`RRG_Effect.lua`, `isShove`). Un coup de crosse, de
+  pistolet ou de pied donné une arme à rayon en main arrive aussi dans `OnWeaponHitCharacter` avec cette arme. Le mod
+  le reconnaît à `attacker:isDoShove()`, comme le jeu : il le traite comme une autre arme (pas de mort forcée, pas de
+  squelette, pas de tirage de désintégration ; la marque d'un tir d'avant est effacée). Avec « Un tir tue un zombie »
+  activée, un coup de crosse ne tuait déjà pas : le jeu ne fait pas de dégâts sur une poussée (`IsoGameCharacter.Hit`,
+  `ignoreDamage` quand l'attaquant `isDoShove()` et ne vise pas le sol). Le cas réel fermé : option désactivée, un
+  coup de pied qui faisait des dégâts pouvait lancer le tirage de désintégration (le `Kill` du mod). Sur le serveur,
+  l'état vient du paquet de coup (`fields.hit.Player`, bit 2 de `playerFlags`). `isAiming()` ne convenait pas : on
+  pousse aussi en visant.
+- Code du jeu vérifié (42.22.2, `dev/jdis.py`, `dev/members.py`) : `IsoGameCharacter.Kill` → `setAttackedBy` puis
+  `onKilled` ; `IsoZombie.onKilled` → `OnZombieDead` ; `IsoDeadBody` a `isSkeleton` sans `setSkeleton`, et
+  `loadChange` (`BECOME_SKELETON`) vide `WornItems`, `AttachedItems` et le conteneur ; `OnWeaponSwing` part de
+  `SwipeStatePlayer`, `OnWeaponSwingHitPoint` de `CombatManager`.
+- README (EN, FR) : « Multijoueur » (tableau, état), « Limites connues » ; `docs/` : multijoueur.md, technique.md,
+  essais.md, sources.md.
+
+**Bancs** :
+- ✅ `lua dev/test_effect.lua` : **19 cas OK** (16 avant). Nouveaux : chez un autre joueur, la mort envoyée par le
+  serveur avant le coup relayé donne un squelette si le tueur tient le pistolet à rayons ou le pistolet de 1954, avec
+  ou sans désintégration, et le coup en retard ne change rien ; cadavre normal pour un tueur à la hache (sans créer
+  de modData), pour le joueur de ce jeu, pour un tueur inconnu, et sur le serveur ; même tirage chez le tireur
+  (dégâts 1,29) et au serveur (3,47), à 61 et 62 % de chance ; coup de crosse ou coup de pied, arme à rayon en main
+  (solo, serveur, tireur ; en visant ou non ; pistolet de 1954 ; option désactivée) : santé jamais touchée, pas de
+  marque, pas de squelette ni de désintégration, et un tir juste après tue ;
+- ✅ `python3 -I -B dev/mutations_1954.py` : **58 mutations sur 58 tuées** (48 avant), dont 10 nouvelles : plus de
+  squelette chez les autres, squelette quelle que soit l'arme du tueur, joueur local compté comme un autre, squelette
+  déduit de l'arme aussi sur le serveur, tirage qui dépend encore des dégâts, modData créée à chaque mort ; coup de
+  crosse compté comme un tir, marque d'un tir d'avant gardée, coup de crosse reconnu à `isAiming()`, chaque coup du
+  rayon pris pour un coup de crosse. Le script lance maintenant aussi `dev/test_effect.lua` sur la copie. Les 48
+  d'avant : 46 changements de texte et 2 de fichiers (icône, modèle) ; le CHANGELOG de la 0.5.1 disait 46, sans les
+  2 derniers ;
+- ✅ `lua dev/test_1954.lua` : 21 cas OK (rien de nouveau ; `luac -p` et chaînes ASCII sur les 4 fichiers Lua) ;
+- ✅ `check_readme.py` : 0 erreur.
+
+**À tester en jeu avec le pistolet lui-même** (⏳ tout ; serveur dédié ou « Héberger », deux joueurs, mêmes fichiers
+du mod) :
+1. Le joueur 1 tue un zombie au rayon, avec chaque arme : le cadavre est un **squelette chez les deux joueurs**.
+2. Le joueur 2 voit l'**éclair vert** de chaque tir du joueur 1 ; rien quand le joueur 1 pousse sans viser.
+3. « Chance de désintégration » à 50 : pour chaque zombie, désintégré (éclair plus long) ou non **chez les deux à la
+   fois**.
+4. Recommencer en inversant les joueurs.
+5. Un coup de crosse, pistolet en main : le zombie ne meurt pas d'un coup et ne devient pas squelette ; un tir juste
+   après le tue.
+
 ## 0.5.1 — 04/12/2026
 
 **Essai du joueur du 04/12/2026 (soir)**, solo, `-debug`, dans une partie de Knox Visitor rechargée : « crépitement ok

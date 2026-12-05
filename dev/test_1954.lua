@@ -397,6 +397,8 @@ local function float(v) return (string.unpack("f", string.pack("f", v))) end
 local player = { class = "IsoPlayer", k = 0 }
 function player:getZombieKills() return self.k end
 function player:setZombieKills(v) self.k = v end
+function player:isDoShove() return false end -- des tirs seulement (coup de crosse : dev/test_effect.lua)
+function player:isAiming() return true end
 local function Zombie(health)
     local z = { class = "IsoZombie", h = float(health), dead = false, md = {} }
     function z:isDead() return self.dead end

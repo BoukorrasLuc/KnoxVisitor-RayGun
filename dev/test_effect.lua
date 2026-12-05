@@ -10,7 +10,11 @@
 --     un coup mortel compte le zombie dans les tués du tireur puis le tue (hitConsequences), ce qui
 --     déclenche OnZombieDead tout de suite ; en multijoueur, chez un joueur, le jeu ignore les dégâts
 --     d'un zombie qu'il ne contrôle pas (IsoZombie.hitConsequences) et ne tue jamais : le serveur tue
---     et envoie la mort (DeadCharacterPacket → dieNetwork → Kill, quelle que soit la santé) ;
+--     et envoie la mort (DeadCharacterPacket → dieNetwork → Kill, quelle que soit la santé) ; Kill pose d'abord
+--     le tueur (setAttackedBy) puis déclenche OnZombieDead (IsoGameCharacter.Kill, IsoZombie.onKilled) ;
+--   - chez un AUTRE joueur, la mort envoyée par le serveur (priorité « immédiate ») arrive avant le coup relayé,
+--     qui sort alors sur isDead() (essai local du 05/12/2026, avec le Rayon de Knox Visitor, même code) : seul le
+--     tueur du paquet de mort renseigne (0.5.2) ;
 --   - armes à feu : dégâts ×0,05 dans un bras ou une jambe, ×3 à la tête
 --     (CombatManager.applyRangeHitLocationDamage), puis encore réduits (jusqu'à ×0,2 environ).
 --
@@ -40,14 +44,19 @@ local function float(v) return (string.unpack("f", string.pack("f", v))) end
 local player = { class = "IsoPlayer", k = 0 }
 function player:getZombieKills() return self.k end
 function player:setZombieKills(v) self.k = v end
+-- Coup de crosse ou coup de pied en cours (IsoLivingCharacter.isDoShove) ; viser (isAiming : seulement
+-- pour la mutation qui s'y fierait). Un tir : ni l'un ni l'autre posé, isDoShove() faux.
+function player:isDoShove() return self.doShove == true end
+function player:isAiming() return self.aiming ~= false end
 
 local function Zombie(health)
     local z = { class = "IsoZombie", h = float(health), dead = false, md = {} }
     function z:isDead() return self.dead end
     function z:getHealth() return self.h end
     function z:setHealth(v) self.h = float(v); self.sets = (self.sets or 0) + 1 end
-    function z:getModData() return self.md end
-    function z:hasModData() return true end
+    function z:getModData() self.mdCalls = (self.mdCalls or 0) + 1; return self.md end
+    function z:hasModData() return self.hasMd ~= false end
+    function z:getAttackedBy() return self.attackedBy end
     function z:getOnlineID() return 7 end
     function z:isRemoteZombie() return true end -- comme dans le jeu en solo
     function z:isLocal() return not self.remote end
@@ -269,5 +278,126 @@ function gun:setHitChance(v) self.hc = v end
 handlers.OnEquipPrimary(player, gun)
 assert(gun.hc == hc, "ancien pistolet mis à jour")
 ok("précision : script " .. hc .. " = mod ; un pistolet d'avant la 0.2.8 (50) passe à " .. hc .. " en main")
+
+-- Chez un AUTRE joueur (0.5.2) : il n'a pas vu le coup avant la mort (le coup relayé arrive après et sort sur
+-- isDead()). La mort envoyée par le serveur donne le tueur (Kill -> setAttackedBy, puis OnZombieDead).
+local pistol = { getFullType = function() return "RetroRayGun.RayPistol1954" end }
+local function remotePlayer(weapon, isLocal)
+    return { class = "IsoPlayer", getPrimaryHandItem = function() return weapon end,
+             isLocalPlayer = function() return isLocal == true end, getUsername = function() return "bob" end }
+end
+local function deathPacket(z, killer) z.attackedBy = killer; z:die() end
+CLIENT = true
+SandboxVars.RetroRayGun.DisintegrateChance = 100
+local j1 = Zombie(3.0); j1.remote = true; j1.hasMd = false
+deathPacket(j1, remotePlayer(ray))
+assert(j1.dead and j1.skel == true and j1.fx == true, "tué par un autre joueur qui tient le pistolet à rayons : squelette et effet")
+hit(j1, 1.0, true, "body")   -- le coup relayé, en retard : sort sur isDead()
+assert(j1.skel == true, "le coup en retard ne change rien")
+SandboxVars.RetroRayGun.DisintegrateChance = 0
+local j2 = Zombie(3.0); j2.remote = true
+deathPacket(j2, remotePlayer(pistol))
+assert(j2.skel == true and j2.fx == false, "pistolet de 1954 aussi ; sans désintégration : squelette seulement")
+local j3 = Zombie(3.0); j3.remote = true; j3.hasMd = false
+deathPacket(j3, remotePlayer(axe))
+assert(j3.dead and not j3.skel and j3.fx == nil and j3.mdCalls == nil, "tueur avec une hache : cadavre normal, pas de modData créée")
+local j4 = Zombie(3.0); j4.remote = true
+deathPacket(j4, remotePlayer(ray, true))
+assert(not j4.skel, "le joueur de ce jeu sans marque du rayon : pas de squelette (son propre tir pose la marque)")
+local j5 = Zombie(3.0); j5.remote = true
+deathPacket(j5, nil)
+assert(not j5.skel, "tueur inconnu (joueur invisible) : cadavre normal")
+CLIENT = false
+SERVER = true
+local j6 = Zombie(3.0); j6.hasMd = false
+deathPacket(j6, remotePlayer(ray))
+assert(not j6.skel, "serveur : seul son propre coup décide (pas de déduction par l'arme)")
+SERVER = false
+ok("chez un autre joueur : squelette si le tueur tient une arme à rayon ; pas pour une autre arme, le joueur local, un tueur inconnu, ni sur le serveur")
+
+-- Le même tirage chez le tireur et sur le serveur (« Un tir tue un zombie »), même avec des dégâts différents
+-- (1,29 contre 3,47 à l'essai local du 05/12/2026) : seul l'identifiant réseau du zombie compte (7 donne 61 sur 100).
+local savedOneHit = SandboxVars.RetroRayGun.OneHitKill
+SandboxVars.RetroRayGun.OneHitKill = nil   -- valeur par défaut : activée
+for _, chance in ipairs({ 61, 62 }) do
+    SandboxVars.RetroRayGun.DisintegrateChance = chance
+    CLIENT = true
+    local kc = Zombie(3.0); kc.remote = true
+    hit(kc, 1.29, true, "limb")
+    tick()                       -- chez le tireur : santé rendue, la marque attend la mort du serveur
+    CLIENT = false; SERVER = true
+    local ks = Zombie(3.0)
+    hit(ks, 3.47, true, "limb")
+    tick()
+    SERVER = false
+    -- le serveur tue (marque lue et effacée à la mort) ; le tireur garde la marque jusqu'à la mort reçue
+    assert((kc.md.RRG_disintegrated == true) == (ks.fx == true), "même tirage chez le tireur et au serveur (chance " .. chance .. ")")
+    assert(ks.fx == (chance > 61), "tirage 61 : désintégré à " .. chance .. " % ? " .. tostring(ks.fx))
+    tick()
+end
+SandboxVars.RetroRayGun.DisintegrateChance = nil
+SandboxVars.RetroRayGun.OneHitKill = savedOneHit
+ok("même tirage de désintégration chez le tireur et au serveur, quels que soient les dégâts")
+
+-- Coup de crosse, l'arme à rayon en main (0.5.2, sécurité ajoutée par prudence ; option désactivée, un
+-- coup de pied ne lance plus le tirage de désintégration) : pas un tir. Le jeu le reconnaît à
+-- isDoShove() de l'attaquant juste avant l'événement (IsoGameCharacter.Hit), aussi sur le serveur (le
+-- paquet de coup transmet l'état : fields.hit.Player, bit 2 de playerFlags). Debout, le jeu ignore ses
+-- dégâts (ignoreDamage) ; au sol (coup de pied, isAimAtFloor), il fait ses dégâts normaux. On pousse
+-- aussi en visant (zombie trop près, CombatManager.calculateAttackVars) : isAiming() ne dit rien.
+local function shove(z, damage, floor, aiming, w)
+    player.doShove, player.aiming = true, aiming
+    hit(z, damage, floor == true, "body", w)
+    player.doShove, player.aiming = nil, nil
+end
+SandboxVars.RetroRayGun.OneHitKill = nil   -- valeur par défaut : activée
+SandboxVars.RetroRayGun.DisintegrateChance = 100
+for _, side in ipairs({ "solo", "serveur", "tireur en multijoueur" }) do
+    SERVER, CLIENT = side == "serveur", side == "tireur en multijoueur"
+    local l1 = Zombie(1.0); l1.remote = CLIENT
+    shove(l1, 1.0, false, false)          -- coup de crosse sans viser
+    shove(l1, 1.0, false, true, pistol)   -- coup de pistolet en visant (zombie trop près), pistolet de 1954
+    tick()
+    assert(not l1.dead and l1.sets == nil and l1:getHealth() == float(1.0), side .. " : coup de crosse, santé jamais touchée")
+    assert(l1.md.RRG_rayHit == nil and l1.md.RRG_disintegrated == nil, side .. " : coup de crosse, pas de marque du rayon")
+    -- la marque d'un tir ignoré juste avant est effacée ; achevé ensuite d'un coup de pied au sol : cadavre normal
+    hit(l1, 1.0, false); tick()
+    assert(l1.md.RRG_rayHit == true, side .. " : tir ignoré, marqué")
+    shove(l1, 1.0, false, true)
+    assert(l1.md.RRG_rayHit == nil and l1.md.RRG_disintegrated == nil, side .. " : coup de crosse après un tir, marque effacée")
+    local kl = player.k
+    shove(l1, 100, true)                  -- coup de pied au sol : dégâts normaux du jeu, qui tue
+    if CLIENT then l1:Kill() end          -- chez le tireur : la mort envoyée par le serveur
+    tick()
+    assert(l1.dead and not l1.skel and l1.fx == nil, side .. " : achevé d'un coup de pied, cadavre normal")
+    assert(CLIENT or player.k == kl + 1, side .. " : compté une fois dans les tués")
+    -- un tir juste après un coup de crosse tue toujours
+    local l2 = Zombie(3.8); l2.remote = CLIENT
+    shove(l2, 1.0, false, true)
+    hit(l2, 0.9, true, "limb")
+    tick()
+    if CLIENT then
+        assert(not l2.dead and l2.md.RRG_rayHit == true, side .. " : tir après le coup de crosse, marqué en attendant le serveur")
+        l2:Kill()
+    end
+    assert(l2.dead and l2.skel == true and l2.fx == true, side .. " : tir juste après le coup de crosse, tué, squelette")
+end
+SERVER, CLIENT = false, false
+-- Option « Un tir tue » désactivée : le coup de crosse ne tente pas de désintégration (à 100 %, un coup
+-- de pied qui fait des dégâts aurait été désintégré par le Kill du mod) et ne marque pas.
+SandboxVars.RetroRayGun.OneHitKill = false
+local l3 = Zombie(3.0)
+shove(l3, 1.0, false)
+shove(l3, 1.0, true)                      -- coup de pied au sol : 0,2 de dégâts du jeu
+tick(); tick()
+assert(not l3.dead and l3.killed == nil and not l3.skel and l3.sets == nil, "option désactivée : coup de pied, pas de désintégration")
+assert(math.abs(l3:getHealth() - float(float(3.0) - 0.2)) < 1e-6 and l3.md.RRG_rayHit == nil, "option désactivée : dégâts du jeu, pas de marque")
+shove(l3, 100, true)
+assert(l3.dead and not l3.skel and l3.killed == nil, "option désactivée : achevé d'un coup de pied, cadavre normal")
+SandboxVars.RetroRayGun.OneHitKill = savedOneHit
+SandboxVars.RetroRayGun.DisintegrateChance = nil
+ok("coup de crosse ou coup de pied, arme à rayon en main (solo, serveur, tireur ; en visant ou non ; pistolet de 1954 ; "
+    .. "option désactivée) : santé jamais touchée, pas de marque (celle d'un tir d'avant effacée), pas de squelette ni de "
+    .. "désintégration ; un tir juste après tue")
 
 print("test_effect : " .. n .. " cas OK")

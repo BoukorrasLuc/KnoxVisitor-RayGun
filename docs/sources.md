@@ -6,8 +6,9 @@ Visitor), avec les sources qui ne servaient qu'à eux ; elle n'en ajoute aucune.
 nouvelle peinture : le constructeur (`make_model.py`, `texkit.py`, `icone.py`, `rendu3d.py`) et la mesure du style
 (`pz_style.py`). La 0.5.0 (le pistolet de 1954) ajoute Blender, son constructeur (`dev/blender/`), son banc et ses
 mutations, et le code du jeu vérifié le 2026-12-03 (lignes marquées 0.5.0). La 0.5.1 ajoute le code du jeu des sons
-joués seulement chez soi (ligne marquée 0.5.1) et celui des traductions. Quand elles se contredisent ou se taisent,
-c'est le code du jeu qui a raison.
+joués seulement chez soi (ligne marquée 0.5.1) et celui des traductions. La 0.5.2 ajoute le code du jeu de la mort
+vue par les autres joueurs et de l'éclair du tir chez eux (lignes marquées 0.5.2), après l'essai multijoueur local du
+2026-12-05. Quand elles se contredisent ou se taisent, c'est le code du jeu qui a raison.
 
 ## Ressources de tiers
 
@@ -77,13 +78,13 @@ carte et de tuiles (`media/maps/Muldraugh, KY/`, `media/tile_definitions/`) et l
 | La santé se change depuis le Lua (`setHealth`, `getHealth`) ; un personnage est mort quand sa santé est à 0 ou moins | `IsoGameCharacter.setHealth`, `IsoGameCharacter.isDead` ; Umbrella (`IsoGameCharacter.lua`) |
 | Un coup mortel compte le zombie tué, puis le tue : `Kill` en solo, `die()` sur un serveur, rien chez un joueur en multijoueur. `OnZombieDead` arrive avant la création du cadavre. | `IsoGameCharacter.hitConsequences`, `IsoGameCharacter.Kill`, `IsoZombie.onKilled` |
 | En multijoueur, chez un joueur, les dégâts d'un zombie qu'il ne contrôle pas sont ignorés ; la mort envoyée par le serveur tue le zombie quelle que soit sa santé | `IsoZombie.hitConsequences`, `DeadCharacterPacket.processClient`, `IsoGameCharacter.dieNetwork` |
-| L'état squelette fait partie des variables d'un zombie envoyées aux joueurs | `NetworkZombieVariables` |
+| L'état squelette fait partie des variables d'un zombie envoyées aux joueurs ; en pratique, les autres joueurs voyaient un cadavre normal jusqu'à la 0.5.1 (essai du 2026-12-05 : voir la ligne 0.5.2) | `NetworkZombieVariables` |
 | Précision : `HitChance` du script plafonné à 95 au départ, + Visée × `AimingPerkHitChanceModifier`, puis malus ; la précision d'un pistolet est sauvegardée avec lui | `CombatManager.calculateHitChanceData`, `CombatConfigKey` (`MAXIMUM_START_TO_HIT_CHANCE`), `HandWeapon.save`, `HandWeapon.load` |
 | Le cadavre copie l'état squelette du zombie et le sauvegarde | `IsoDeadBody` (constructeur, `save`, `load`) |
 | Dégâts ×3 à la tête, ×0,05 dans un bras ou une jambe, pour toute arme à feu | `CombatManager.applyRangeHitLocationDamage`, `CombatConfigKey` |
 | Tirs « ignorés » avec l'option « Chances d'infliger des dégâts » (« Zombies uniquement » ou « Toutes les cibles ») : ils ne tuent pas | `CombatManager.getHitData`, `IsoGameCharacter.hitConsequences` |
 | Une poussée utilise l'arme « mains nues » | `SwipeStatePlayer.doAttack` |
-| L'événement de coup part aussi quand un coup arrive par le réseau (multijoueur pas encore testé) | `IsoGameCharacter.Hit`, `zombie/network/fields/hit/Hit.process` |
+| L'événement de coup part aussi quand un coup arrive par le réseau ; chez les autres joueurs, il arrive après la mort envoyée par le serveur (essai du 2026-12-05) | `IsoGameCharacter.Hit`, `zombie/network/fields/hit/Hit.process` |
 | `isRemoteZombie()` vaut vrai quand le zombie n'a pas de propriétaire réseau, donc en solo ; `isLocal()` est la bonne fonction en solo. En multijoueur, le serveur reçoit aussi le propriétaire du zombie, donc `isLocal()` y vaut vrai (⏳ voir [multijoueur.md](multijoueur.md#risques-connus)) | `IsoZombie.isRemoteZombie`, `NetworkZombieComponent.isRemote`, `NetworkComponent.isLocal`, `NetworkZombieManager.moveZombie` |
 | Le Lua du jeu n'a pas `next()` | `se/krka/kahlua/stdlib/BaseLib`, `TableLib`, `stdlib.lua` |
 | Un pistolet garde ses propres dégâts dans la sauvegarde | `HandWeapon.save`, `HandWeapon.load` |
@@ -97,7 +98,7 @@ carte et de tuiles (`media/maps/Muldraugh, KY/`, `media/tile_definitions/`) et l
 | Déclarer la munition avant les scripts | `AmmoType.register` |
 | Relire le butin après un changement d'option | `ItemPickerJava.Parse` |
 | Éclairs de lumière | `IsoLightSource`, `IsoCell.addLamppost`, `IsoCell.removeLamppost` |
-| `OnWeaponSwingHitPoint` part à chaque attaque | `CombatManager.attackCollisionCheck` |
+| `OnWeaponSwingHitPoint` part à chaque attaque, chez le tireur ; chez les autres joueurs, seul `OnWeaponSwing` part (essai du 2026-12-05, 0.5.2) | `CombatManager.attackCollisionCheck`, `SwipeStatePlayer` |
 | Précision de base des pistolets du jeu (`HitChance 50`, le pistolet à rayons : 90), dégâts des armes (revolver de patrouille, modèle M625 : 0,95 à 1,4) | `media/scripts/generated/items/weapon.txt`, `models_weapons.txt` |
 | Repère et points d'attache du pistolet M9 (`Handgun03`, fichier `M9_Pistol.x`) | `models_weapons.txt`, `models_X/weapons/firearm/M9_Pistol.x` |
 | Recette apprise d'office à Électricité 8, comme la radio HAM de fortune | `recipes/recipes_radio.txt` |
@@ -110,6 +111,8 @@ carte et de tuiles (`media/maps/Muldraugh, KY/`, `media/tile_definitions/`) et l
 | Noms anglais des objets et de l'option du jeu (« Scrap Electronics », « Patrol Revolver », « Firearms Use Damage Chance ») ; noms français des options « Résistance » et « Chances d'infliger des dégâts » ; catégories de fabrication « Électricité » et « Empaquetage » (`IGUI_CraftingCategories_Electrical`, `_Packing`) | `media/lua/shared/Translate/EN/ItemName.json`, `Sandbox.json`, `media/lua/shared/Translate/FR/Sandbox.json`, `FR/IG_UI.json` |
 | Au chargement d'une sauvegarde, le jeu ne change que les options qu'elle contient : une option ajoutée depuis garde sa valeur par défaut (⏳ pas testé en jeu pour ce mod ; le mod prend aussi « activée » si la valeur manque) | `SandboxOptions.load` |
 | Conseil de l'écran de chargement : toutes les clés `UI_quick_tip*` | `GameLoadingState.loadQuickTipList` |
+| 0.5.2 — Chez les autres joueurs, la mort envoyée par le serveur (`DeadZombiePacket`, priorité « immédiate ») arrive avant le coup relayé (essai du 2026-12-05) ; `Kill` pose le tueur (`setAttackedBy`) puis appelle `onKilled`, qui déclenche `OnZombieDead` : le tueur se lit avec `getAttackedBy()` ; `IsoDeadBody` n'a pas de `setSkeleton`, et son changement `BECOME_SKELETON` vide ses vêtements, ses objets attachés et son conteneur | `DeadZombiePacket` (annotation `PacketSetting`), `IsoGameCharacter.Kill`, `IsoZombie.onKilled`, `IsoDeadBody` (`isSkeleton`, `loadChange`) |
+| 0.5.2 — Un coup sans tirer (crosse, pistolet, pied) passe aussi l'arme en main à `OnWeaponHitCharacter` ; le jeu le reconnaît à `isDoShove()` de l'attaquant et n'en fait pas de dégâts s'il ne vise pas le sol (`ignoreDamage`) ; chez le tireur, `setDoShove(true)` dès que l'animation de poussée joue ; sur le serveur, l'état vient du paquet de coup (bit 2 de `playerFlags`) | `IsoGameCharacter.Hit`, `CombatManager.attackCollisionCheck`, `IsoLivingCharacter.registerVariableCallbacks`, `zombie/network/fields/hit/Player` (`set`, `write`, `parse`, `process`), `media/lua/shared/TimedActions/ISReloadWeaponAction.lua` (`attackHook`) |
 | 0.5.1 — `emitter:playSound` d'un client envoie un paquet `PlaySound`, que le serveur relaie à chaque joueur à portée du son ; `playSoundImpl(nom, false, nil)` joue le son sans rien envoyer ; `getWorld():getFreeEmitter(x, y, z)` donne un émetteur libre posé à cette place (`setPlayRemoteEvents(false)`) ; `OnZombieDead` part chez chaque processus qui reçoit la mort du zombie | `FMODSoundEmitter.playSound`, `FMODSoundEmitter.playSoundImpl`, `PlaySoundPacket.processServer`, `IsoWorld.getFreeEmitter`, `IsoZombie.onKilled` ; Umbrella (`IsoWorld.lua`, `BaseSoundEmitter.lua`) |
 | 0.5.0 — Le Jouet pistolet à capsules est un souvenir : catégorie `Memento`, tags `base:ismemento` et `base:fakeweapon` | `scripts/generated/items/weapon.txt` (`Revolver_CapGun`) |
 | 0.5.0 — `Base.Amplifier` et `Base.ElectricWire` existent ; les radios de fortune demandent 1 Amplificateur et du fil électrique, `flags[NoBrokenItems]` ; une Multiprise se démonte en 1 fil électrique | `scripts/generated/items/normal.txt`, `recipes/recipes_radio.txt`, `recipes/recipes_electrical.txt` (`DismantlePowerBar`) |
