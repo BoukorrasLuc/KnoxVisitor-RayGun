@@ -48,9 +48,9 @@ soon
 
 ## Where to find it
 
-![Map of the county: army camps in red, labs in blue, comic stores in purple, pawn shop in orange](docs/images/carte_comte.png)
+![Map of the county: army camps in red, labs in blue, comic stores in purple, pawn shop in orange](docs/images/carte_comte.en.png)
 
-*The ray gun: army camps (red), labs (blue), comic stores (purple) and the pawn shop (orange). (Map labels in French.)*
+*The ray gun: army camps (red), labs (blue), comic stores (purple) and the pawn shop (orange).*
 
 | | Item | Where to look | Odds |
 |---|---|---|---|
@@ -68,35 +68,35 @@ container, coordinates and ingredients (in French): [docs/ou-trouver.md](docs/ou
 
 **The 1954 ray pistol**: the eight pawn shops (red) and the four comic stores (blue).
 
-![Map of the county: the eight pawn shops in red, the four comic stores in blue](docs/images/carte_pistolet1954.png)
+![Map of the county: the eight pawn shops in red, the four comic stores in blue](docs/images/carte_pistolet1954.en.png)
 
 **Downtown Louisville**: comic store and bookstore (same tower, 7th floor), pawn shop, two labs.
 
-![Map of downtown Louisville: comic store, bookstore, pawn shop and two labs](docs/images/carte_louisville_centre.png)
+![Map of downtown Louisville: comic store, bookstore, pawn shop and two labs](docs/images/carte_louisville_centre.en.png)
 
 **South Louisville**: the St. Peregrin hospital lab, the radio factory (cells).
 
-![Map of south Louisville: hospital lab and radio factory, on either side of the Dixie Highway](docs/images/carte_louisville_hopital.png)
+![Map of south Louisville: hospital lab and radio factory, on either side of the Dixie Highway](docs/images/carte_louisville_hopital.en.png)
 
 **Knox Boundary Camp**, between Louisville and Valley Station: five army storage rooms.
 
-![Map of Knox Boundary Camp: five army storage rooms along the Dixie Highway](docs/images/carte_knox_boundary_camp.png)
+![Map of Knox Boundary Camp: five army storage rooms along the Dixie Highway](docs/images/carte_knox_boundary_camp.en.png)
 
 **West Point**: comic store, bookstore, electronics store, police station with a lab in the basement.
 
-![Map of West Point: comic store, bookstore, electronics store, police station and lab](docs/images/carte_west_point.png)
+![Map of West Point: comic store, bookstore, electronics store, police station and lab](docs/images/carte_west_point.en.png)
 
 **Muldraugh**: comic store, bookstore, police station.
 
-![Map of Muldraugh: comic store, bookstore and police station](docs/images/carte_muldraugh.png)
+![Map of Muldraugh: comic store, bookstore and police station](docs/images/carte_muldraugh.en.png)
 
 **Secret underground complex**, in the woods south-east of Echo Creek: army storage and labs underground.
 
-![Map of the secret complex: a lone building in the woods, at the end of a road](docs/images/carte_complexe_secret.png)
+![Map of the secret complex: a lone building in the woods, at the end of a road](docs/images/carte_complexe_secret.en.png)
 
 **Comic store south-west of Irvington**, West St, near KY-79.
 
-![Map of the comic store near Irvington, at the corner of West St and KY-79](docs/images/carte_irvington.png)
+![Map of the comic store near Irvington, at the corner of West St and KY-79](docs/images/carte_irvington.en.png)
 
 Maps drawn from the game's map files; north is up.
 
