@@ -17,7 +17,7 @@ sons. Les bancs d'essai et les contrôles avant une version sont dans [essais.md
 | `mod/.../42/media/lua/shared/Translate/` | traductions (EN, FR, ES, ES_MX, ES_CL, PTBR, RU, CN) |
 | `make_model.py` | le constructeur du pistolet : génère le modèle 3D (`.x`), sa texture peinte et les icônes du pistolet et de la cellule ; style A « émail passé » par défaut (`--style=B` ou `--style=C` pour les deux autres variantes montrées au joueur) |
 | `texkit.py`, `icone.py`, `rendu3d.py` | utilisés par `make_model.py` : uv dépliées et peinture de la texture ; icônes en pixel art ; petit moteur de rendu des icônes |
-| `make_assets.py` | génère les icônes de la boîte et de la revue, les textures de la cellule, de la boîte et de la revue, `icon.png`, l'affiche, l'aperçu et les sons |
+| `make_assets.py` | génère les icônes de la boîte et de la revue, les textures de la cellule, de la boîte et de la revue, `icon.png`, l'affiche et les sons |
 | `preview_model.py` | dessine un modèle `.x` en image, texture lissée comme en jeu, pour le vérifier sans Blender |
 | `preview_RayGun.png` | rendu du modèle actuel (même image que `docs/images/rendu_pistolet.png`) |
 | `dev/blender/pistolet1954.py` | le constructeur du pistolet de 1954, dans Blender (0.5.0) : modèles 3D des deux états (`.x`), textures peintes, `.blend`, mesures (`pistolet1954_mesures.json`) et rendus (`dev/blender/rendus/`, non versionné) |
@@ -177,3 +177,10 @@ ne pas les modifier à la main.
 `README.md` (anglais) et `README.fr.md` (français) ont les mêmes sections, les mêmes images et les mêmes chiffres ; les
 cartes, qui contiennent du texte, sont en `.en.png` dans `README.md` (voir plus haut). Le technique va dans `docs/`, l'historique des versions et des essais au [CHANGELOG](../CHANGELOG.md). Contrôle :
 `python3 -I -B "$SKILL/scripts/check_readme.py" .` puis `python3 -I -B "$SKILL/scripts/serie_sync.py" --check KnoxVisitor-RayGun`.
+
+## Image Workshop (`mod/preview.png`)
+
+Carré 512 × 512 au style de la série Knox (gabarit B, réclame pulp de 1954), comme les bannières des README. Il est
+fait par `make_bannieres.swift`, l'outil de bannières du skill `pz-mod-docs` de l'auteur (hors dépôt), à partir de
+l'image du mod : `CARRES=1 <binaire> <sortie>`, lancé depuis le dossier du script (il charge ses polices), puis
+`B/<clé>_512.png` copié en `mod/preview.png`. Les scripts d'images du dépôt ne l'écrivent pas.

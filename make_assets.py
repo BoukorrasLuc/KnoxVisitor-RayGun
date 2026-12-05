@@ -9,8 +9,8 @@ Produit :
 - textures 3D de la cellule, de la boîte et de la revue (media/textures/RetroRayGun/*.png),
   dessinées sur la même disposition que les textures du jeu (pile, boîte de munitions, magazine)
   dont elles réutilisent les maillages ;
-- icon.png (64x64 : l'icône du pistolet agrandie deux fois sans flou), poster.png (512x512),
-  preview.png (256x256) ;
+- icon.png (64x64 : l'icône du pistolet agrandie deux fois sans flou), poster.png (512x512)
+  (mod/preview.png, image Workshop : bannieres du skill, voir docs/developper.md) ;
 - les sons .wav (media/sound/RRG_*.wav).
 
 Depuis la 0.4.1, les images suivent l'esprit graphique du jeu (pz-mod-docs/references/style-pz.md) :
@@ -735,7 +735,8 @@ def main():
     write_png(os.path.join(V42, "icon.png"), upscale(gun_icon_pixels(), 2))
     big = poster()
     write_png(os.path.join(V42, "poster.png"), big)
-    write_png(os.path.join(ROOT, "preview.png"), downscale2(big))
+    # mod/preview.png (image Workshop) : carré 512 x 512 au style de la série Knox (gabarit B), fait par
+    # make_bannieres.swift du skill pz-mod-docs de l'auteur (CARRES=1) ; ce script ne l'écrit plus (05/12/2026).
     sounds()
     print("ok")
 
