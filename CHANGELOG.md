@@ -6,6 +6,10 @@ Légende des tests : ✅ vérifié en jeu · ❌ problème trouvé · ⏳ pas en
 
 ## 0.5.2 — 05/12/2026
 
+**Le soir du 05/12/2026, le pistolet lui-même** (0.5.2, serveur dédié local, deux jeux sur le même Mac) : ✅ il tue
+d'un tir ; le squelette est vu par le tireur, l'autre joueur et le serveur ; l'autre joueur voit l'éclair vert ; une
+charge par tir.
+
 **En jeu** : même correction, vérifiée en jeu sur le Rayon du Visiteur (Knox Visitor 0.5.2) ; le pistolet lui-même
 reste ⏳ en jeu. Essai du 05/12/2026 après-midi, serveur dédié local et deux jeux : le pistolet à rayons de ce mod
 n'a pas été tiré, seulement le Rayon du Visiteur, qui porte exactement les mêmes corrections (même structure de code).

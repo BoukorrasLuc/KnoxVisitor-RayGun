@@ -12,7 +12,7 @@ une jambe, et le laisse en squelette ; certains se désintègrent dans un éclai
 d'énergie, faites avec la charge d'une pile ou d'une batterie de voiture. Et, dans la vitrine d'un prêteur sur gages,
 le pistolet à rayons inachevé d'un enfant de 1954 attend encore ses deux amplis.
 
-Version **0.5.2** · Build 42.22+ · solo et multijoueur · 6 langues · Mod ID `RetroRayGun` · Workshop : bientôt
+Version **0.5.2** · Build 42.22+ · solo · multijoueur en test · 6 langues · Mod ID `RetroRayGun` · Workshop : bientôt
 
 <!-- in-game animation: coming -->
 
@@ -230,6 +230,9 @@ Page **Knox Retro Ray Gun** des options de la partie.
 
 ## Multijoueur
 
+> **Multijoueur : en test.** Essayé sur un seul ordinateur (un serveur local et deux jeux), pas encore par des joueurs
+> sur des ordinateurs différents. Sauvegardez votre monde avant, et [signalez les bugs](#signaler-un-bug).
+
 Pour les joueurs, rien ne change : chacun a le mod, à la même version. Il est écrit pour un serveur dédié comme pour
 une partie hébergée :
 
@@ -247,8 +250,9 @@ régler.
 **État** : un essai multijoueur local réel a eu lieu le 05/12/2026 (un serveur dédié et deux jeux sur le même
 ordinateur). Ses bugs sont corrigés en 0.5.2 : un cadavre normal au lieu du squelette chez les autres joueurs, l'éclair
 du tir vu du seul tireur, un tirage de la désintégration différent entre le tireur et le serveur. Les mêmes
-corrections ont été vérifiées en jeu le même jour sur le Rayon du Visiteur de Knox Visitor 0.5.2, qui a le même code ;
-le pistolet lui-même n'a pas encore été essayé à plusieurs. Des bancs d'essai hors jeu simulent le tireur, le serveur
+corrections ont été vérifiées en jeu le même jour sur le Rayon du Visiteur de Knox Visitor 0.5.2, qui a le même code,
+puis le soir sur le pistolet lui-même (0.5.2, serveur dédié local) : il tue d'un tir, le squelette est vu par le
+tireur, l'autre joueur et le serveur, l'autre joueur voit l'éclair vert, une charge par tir. Des bancs d'essai hors jeu simulent le tireur, le serveur
 et les autres joueurs.
 Risques connus : les principaux dans « Limites connues », la liste complète dans
 [docs/multijoueur.md](docs/multijoueur.md), avec qui exécute quoi, les preuves et un essai à deux.

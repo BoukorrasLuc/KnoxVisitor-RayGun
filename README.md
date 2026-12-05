@@ -12,7 +12,7 @@ as a skeleton; some disintegrate in a green flash. It runs on energy cells, made
 battery. And somewhere in a pawn shop display case, a child's unfinished ray pistol from 1954 is still waiting for its
 two amps.
 
-Version **0.5.2** · Build 42.22+ · single player and multiplayer · 6 languages · Mod ID `RetroRayGun` · Workshop: coming
+Version **0.5.2** · Build 42.22+ · single player · multiplayer in testing · 6 languages · Mod ID `RetroRayGun` · Workshop: coming
 soon
 
 <!-- in-game animation: coming -->
@@ -223,6 +223,9 @@ The **Knox Retro Ray Gun** page of the sandbox options.
 
 ## Multiplayer
 
+> **Multiplayer: in testing.** Tried on one computer (a local server and two games), not yet by players on separate
+> computers. Back up your world first, and please [report any bug](#report-a-bug).
+
 Nothing changes for players: everyone needs the mod, at the same version. It is written for dedicated servers and
 hosted games alike:
 
@@ -239,8 +242,9 @@ options in `<server>_SandboxVars.lua`, table `RetroRayGun`. Anti-cheat: nothing 
 **Status**: a real local multiplayer test took place on 2026-12-05 (a dedicated server and two game clients on the
 same computer). Its bugs are fixed in 0.5.2: other players saw a normal corpse instead of a skeleton, only the shooter
 saw the shot flash, and the disintegration roll could differ between the shooter and the server. The same fixes were
-checked in game that day on Knox Visitor 0.5.2's Visitor's Ray, which has the same code; the ray gun itself has not
-been tried with several players yet. Off-game test benches simulate the shooter, the server and the other players.
+checked in game that day on Knox Visitor 0.5.2's Visitor's Ray, which has the same code, then that evening on the ray
+gun itself (0.5.2, local dedicated server): it kills in one shot, the shooter, the other player and the server all see
+the skeleton, the other player sees the green flash, one charge per shot. Off-game test benches simulate the shooter, the server and the other players.
 Known risks: the main ones in "Known issues", the full list in [docs/multijoueur.md](docs/multijoueur.md) (in French),
 with who runs what, the proofs and a two-player test plan.
 

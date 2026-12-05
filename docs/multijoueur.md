@@ -14,8 +14,12 @@ CHANGELOG sont en solo). Il a trouvé trois bugs, corrigés en 0.5.2 (détail da
    calcul) ;
 3. l'**éclair vert du tir** n'était vu que du tireur.
 
-**En jeu** : même correction, vérifiée en jeu sur le Rayon du Visiteur (Knox Visitor 0.5.2) ; le pistolet lui-même
-reste ⏳ en jeu. Essai du 05/12/2026 après-midi (serveur dédié local, deux jeux) : le Rayon porte exactement les mêmes
+**Le soir du 05/12/2026, le pistolet lui-même** (0.5.2, serveur dédié local, deux jeux sur le même Mac) : ✅ il tue
+d'un tir ; le squelette est vu par le tireur, l'autre joueur et le serveur ; l'autre joueur voit l'éclair vert ; une
+charge par tir.
+
+**En jeu, l'après-midi** : même correction, vérifiée en jeu sur le Rayon du Visiteur (Knox Visitor 0.5.2) ; le pistolet lui-même
+n'avait pas encore été tiré. Essai du 05/12/2026 après-midi (serveur dédié local, deux jeux) : le Rayon porte exactement les mêmes
 corrections (même structure de code) ; squelette chez l'observateur ✅ 3 sur 3, même tirage chez le tireur et au
 serveur ✅ (53, 2, 4), éclair chez l'observateur ✅ à chaque tir (`OnWeaponSwing` reçu avec la visée à vrai, 9 tirs sur
 9), aucune erreur Lua. Ces 3 zombies ont été tués par de vrais tirs (un premier constat, « tués d'un coup de crosse »,
