@@ -46,6 +46,27 @@ soon
 2. Main menu > **Mods**: tick **Knox Retro Ray Gun**. Existing save: **Load** > the save > **Choose Mods...**.
 3. It works on its own, no other mod needed. No load order.
 
+<details><summary>Install a version downloaded from GitHub</summary>
+
+To try a given version (a tag) without the Workshop:
+
+1. On GitHub, open **Tags**, pick the version (for example `v0.5.1`) and download **Source code (zip)**.
+2. Unzip it: you get a folder `KnoxVisitor-RayGun-0.5.1/`. The game only needs its `mod/` folder (`Contents/`, `preview.png`,
+   `workshop.txt`); the rest is documentation.
+3. Copy `mod/` into your `Zomboid/Workshop/` folder and rename it `KnoxVisitor-RayGun`:
+   - Windows: `C:\Users\<name>\Zomboid\Workshop\KnoxVisitor-RayGun`
+   - macOS and Linux: `~/Zomboid/Workshop/KnoxVisitor-RayGun` (on macOS: Finder > Go > Go to Folder…)
+
+   Check the path: `Zomboid/Workshop/KnoxVisitor-RayGun/Contents/mods/RetroRayGun/42/mod.info`.
+4. Main menu > Mods: tick **Knox Retro Ray Gun**, as above.
+
+One copy at a time: if you are subscribed on the Workshop, or an older copy is already in `Zomboid/Workshop/`,
+unsubscribe or remove it first, or the game sees the mod twice. Going back to an older version can break a save
+played with a newer one: back up your save first. In multiplayer, the server and every player need exactly this
+version: a copy taken from GitHub is not downloaded automatically.
+
+</details>
+
 ## Where to find it
 
 ![Map of the county: army camps in red, labs in blue, comic stores in purple, pawn shop in orange](docs/images/carte_comte.en.png)
