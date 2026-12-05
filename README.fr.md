@@ -12,7 +12,7 @@ une jambe, et le laisse en squelette ; certains se désintègrent dans un éclai
 d'énergie, faites avec la charge d'une pile ou d'une batterie de voiture. Et, dans la vitrine d'un prêteur sur gages,
 le pistolet à rayons inachevé d'un enfant de 1954 attend encore ses deux amplis.
 
-Version **0.5.2** · Build 42.22+ · solo · multijoueur en test · 6 langues · Mod ID `RetroRayGun` · Workshop : bientôt
+Version **0.5.2** · Build 42.22+ · solo · multijoueur en test · 6 langues · Mod ID `RetroRayGun` · Workshop : [3851402377](https://steamcommunity.com/sharedfiles/filedetails/?id=3851402377)
 
 <!-- in-game animation: coming -->
 
@@ -22,11 +22,13 @@ Version **0.5.2** · Build 42.22+ · solo · multijoueur en test · 6 langues ·
 
 | | Mod | |
 |---|---|---|
-| <img src="docs/images/serie/knox_visitor.png" width="48" alt=""> | **[Knox Visitor](https://github.com/fb1cc8d3/KnoxVisitor)** | 4 juillet 1993 : une soucoupe s'écrase sur un poste de l'armée. L'armée boucle la zone. L'épave n'est jamais partie. |
+| <img src="docs/images/serie/knox_visitor.png" width="48" alt=""> | **[Knox Visitor](https://steamcommunity.com/sharedfiles/filedetails/?id=3851398407)** | 4 juillet 1993 : une soucoupe s'écrase sur un poste de l'armée. L'armée boucle la zone. L'épave n'est jamais partie. |
 | <img src="docs/images/serie/retro_ray_gun.png" width="48" alt=""> | **Knox Retro Ray Gun** (ce mod) | Un pistolet à rayons des années 50, à trouver ou à fabriquer. Un tir qui porte tue le zombie et le laisse en squelette. |
-| <img src="docs/images/serie/ray_saber.png" width="48" alt=""> | **[Knox Ray Saber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)** | Un sabre à rayons des couvertures pulp. Allumé, un coup tue un zombie. Éteint, ce n'est qu'une poignée en métal. |
-| <img src="docs/images/serie/ray_generator.png" width="48" alt=""> | **[Knox Ray Generator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)** | Un générateur fait maison des années 50 qui marche aux cellules : pas de fumées toxiques, et les zombies l'entendent à peine. |
-| <img src="docs/images/serie/knox_parachute.png" width="48" alt=""> | **[Knox Parachute](https://github.com/fb1cc8d3/KnoxParachute)** | Sautez d'un toit, dirigez-vous sous la voile, posez-vous sans une égratignure. Surplus de l'armée, ou à coudre. |
+| <img src="docs/images/serie/ray_saber.png" width="48" alt=""> | **[Knox Ray Saber](https://steamcommunity.com/sharedfiles/filedetails/?id=3851404615)** | Un sabre à rayons des couvertures pulp. Allumé, un coup tue un zombie. Éteint, ce n'est qu'une poignée en métal. |
+| <img src="docs/images/serie/ray_generator.png" width="48" alt=""> | **[Knox Ray Generator](https://steamcommunity.com/sharedfiles/filedetails/?id=3851406433)** | Un générateur fait maison des années 50 qui marche aux cellules : pas de fumées toxiques, et les zombies l'entendent à peine. |
+| <img src="docs/images/serie/knox_parachute.png" width="48" alt=""> | **[Knox Parachute](https://steamcommunity.com/sharedfiles/filedetails/?id=3851407334)** | Sautez d'un toit, dirigez-vous sous la voile, posez-vous sans une égratignure. Surplus de l'armée, ou à coudre. |
+
+Les cinq d'un coup : [la collection de la série Knox](https://steamcommunity.com/sharedfiles/filedetails/?id=3851413692) sur le Workshop Steam.
 <!-- KNOX-SERIES:END -->
 
 ## En 30 secondes
@@ -42,7 +44,7 @@ Version **0.5.2** · Build 42.22+ · solo · multijoueur en test · 6 langues ·
 
 ## Installer
 
-1. Abonnez-vous sur le Workshop (bientôt). En attendant, copiez le dossier `mod` de ce dépôt dans `~/Zomboid/Workshop/`
+1. Abonnez-vous sur le [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851402377), ou copiez le dossier `mod` de ce dépôt dans `~/Zomboid/Workshop/`
    (Windows : `C:\Users\<nom>\Zomboid\Workshop\`) et renommez-le `KnoxVisitor-RayGun`.
 2. Menu principal > **Mods** : cochez **Knox Retro Ray Gun**. Partie existante : **Charger** > la partie > **Choisir
    les Mods**.
@@ -243,7 +245,7 @@ une partie hébergée :
 | Éclairs verts, crépitement | chaque joueur, pour lui seul : chacun voit l'éclair du tir d'un autre joueur et entend le crépitement une fois |
 | Butin | le serveur |
 
-**Pour l'administrateur** : `Mods=RetroRayGun` (et `WorkshopItems=` une fois publié) dans
+**Pour l'administrateur** : `Mods=RetroRayGun` (et `WorkshopItems=3851402377`) dans
 `Zomboid/Server/<serveur>.ini` ; options dans `<serveur>_SandboxVars.lua`, table `RetroRayGun`. Anti-triche : rien à
 régler.
 

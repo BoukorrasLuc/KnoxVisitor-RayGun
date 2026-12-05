@@ -12,8 +12,7 @@ as a skeleton; some disintegrate in a green flash. It runs on energy cells, made
 battery. And somewhere in a pawn shop display case, a child's unfinished ray pistol from 1954 is still waiting for its
 two amps.
 
-Version **0.5.2** · Build 42.22+ · single player · multiplayer in testing · 6 languages · Mod ID `RetroRayGun` · Workshop: coming
-soon
+Version **0.5.2** · Build 42.22+ · single player · multiplayer in testing · 6 languages · Mod ID `RetroRayGun` · Workshop: [3851402377](https://steamcommunity.com/sharedfiles/filedetails/?id=3851402377)
 
 <!-- in-game animation: coming -->
 
@@ -23,11 +22,13 @@ soon
 
 | | Mod | |
 |---|---|---|
-| <img src="docs/images/serie/knox_visitor.png" width="48" alt=""> | **[Knox Visitor](https://github.com/fb1cc8d3/KnoxVisitor)** | 4 July 1993: a saucer crashes on an army post. The army seals off the zone. The wreck never left. |
+| <img src="docs/images/serie/knox_visitor.png" width="48" alt=""> | **[Knox Visitor](https://steamcommunity.com/sharedfiles/filedetails/?id=3851398407)** | 4 July 1993: a saucer crashes on an army post. The army seals off the zone. The wreck never left. |
 | <img src="docs/images/serie/retro_ray_gun.png" width="48" alt=""> | **Knox Retro Ray Gun** (this mod) | A 1950s ray gun, found or built. A hit kills the zombie and drops it as a skeleton. |
-| <img src="docs/images/serie/ray_saber.png" width="48" alt=""> | **[Knox Ray Saber](https://github.com/fb1cc8d3/KnoxVisitor-RaySaber)** | A ray saber off a pulp cover. Lit, one blow kills a zombie. Unlit, it is just a metal hilt. |
-| <img src="docs/images/serie/ray_generator.png" width="48" alt=""> | **[Knox Ray Generator](https://github.com/fb1cc8d3/KnoxVisitor-RayGenerator)** | A home-made 1950s generator that runs on cells: no toxic fumes, and zombies barely hear it. |
-| <img src="docs/images/serie/knox_parachute.png" width="48" alt=""> | **[Knox Parachute](https://github.com/fb1cc8d3/KnoxParachute)** | Jump off a rooftop, steer under the canopy, land without a scratch. Army surplus, or sew your own. |
+| <img src="docs/images/serie/ray_saber.png" width="48" alt=""> | **[Knox Ray Saber](https://steamcommunity.com/sharedfiles/filedetails/?id=3851404615)** | A ray saber off a pulp cover. Lit, one blow kills a zombie. Unlit, it is just a metal hilt. |
+| <img src="docs/images/serie/ray_generator.png" width="48" alt=""> | **[Knox Ray Generator](https://steamcommunity.com/sharedfiles/filedetails/?id=3851406433)** | A home-made 1950s generator that runs on cells: no toxic fumes, and zombies barely hear it. |
+| <img src="docs/images/serie/knox_parachute.png" width="48" alt=""> | **[Knox Parachute](https://steamcommunity.com/sharedfiles/filedetails/?id=3851407334)** | Jump off a rooftop, steer under the canopy, land without a scratch. Army surplus, or sew your own. |
+
+All five in one click: [the Knox series collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3851413692) on the Steam Workshop.
 <!-- KNOX-SERIES:END -->
 
 ## In 30 seconds
@@ -41,7 +42,7 @@ soon
 
 ## Install
 
-1. Subscribe on the Workshop (coming soon). Until then, copy this repository's `mod` folder into `~/Zomboid/Workshop/`
+1. Subscribe on the [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851402377), or copy this repository's `mod` folder into `~/Zomboid/Workshop/`
    (Windows: `C:\Users\<name>\Zomboid\Workshop\`) and rename it `KnoxVisitor-RayGun`.
 2. Main menu > **Mods**: tick **Knox Retro Ray Gun**. Existing save: **Load** > the save > **Choose Mods...**.
 3. It works on its own, no other mod needed. No load order.
@@ -236,7 +237,7 @@ hosted games alike:
 | Green flashes, crackle | each player, for themselves: everyone sees another player's shot flash and hears the crackle once |
 | Loot | the server |
 
-**For the server admin**: `Mods=RetroRayGun` (and `WorkshopItems=` once published) in `Zomboid/Server/<server>.ini`;
+**For the server admin**: `Mods=RetroRayGun` (and `WorkshopItems=3851402377`) in `Zomboid/Server/<server>.ini`;
 options in `<server>_SandboxVars.lua`, table `RetroRayGun`. Anti-cheat: nothing to set.
 
 **Status**: a real local multiplayer test took place on 2026-12-05 (a dedicated server and two game clients on the
